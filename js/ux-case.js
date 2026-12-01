@@ -128,6 +128,51 @@
   }
 
   /* ============================================================
+     ADAPTIVE RECOVERY WEAR — password gate
+     There is no password yet and nothing leaves the page: every
+     attempt gets the same answer, after a short check.
+     ============================================================ */
+  var gate = document.querySelector('[data-arw-form]');
+
+  if (gate) {
+    var field = gate.querySelector('input');
+    var button = gate.querySelector('button');
+    var error = document.getElementById('arw-error');
+    var checking = false;
+
+    var say = function (msg) {
+      error.textContent = msg;
+      error.classList.toggle('is-shown', !!msg);
+      field.setAttribute('aria-invalid', String(!!msg));
+    };
+
+    gate.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (checking) return;
+      if (!field.value) {
+        say('Enter the password to continue.');
+        field.focus();
+        return;
+      }
+      checking = true;
+      button.setAttribute('aria-busy', 'true');
+      button.textContent = 'Checking…';
+      setTimeout(function () {
+        checking = false;
+        button.removeAttribute('aria-busy');
+        button.textContent = 'View project';
+        field.value = '';
+        say('That password isn’t right. Try again.');
+        field.focus();
+      }, still ? 0 : 600);
+    });
+
+    field.addEventListener('input', function () {
+      if (field.getAttribute('aria-invalid') === 'true') say('');
+    });
+  }
+
+  /* ============================================================
      SMART STEPS — From pressure to insight
      ============================================================ */
   var ss = document.querySelector('[data-ss]');

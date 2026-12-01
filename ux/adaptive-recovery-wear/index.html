@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="museum">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adaptive Recovery Wear — Keegan O'Neill</title>
+  <meta name="description" content="Recovery wear designed for easier IV access. The full project is password protected.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../../css/museum.css">
+  <link rel="stylesheet" href="../../css/ux-case.css">
+  <script>document.documentElement.classList.add('uc-js');</script>
+</head>
+<body class="uc uc--arw">
+
+  <nav class="ex-nav">
+    <div class="ex-nav__inner">
+      <a href="../../index.html" class="ex-nav__mark">K.O.</a>
+
+      <button class="ex-nav__toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+
+      <ul class="ex-nav__links">
+        <li><a href="../../projects/index.html" class="ex-nav__link">Products</a></li>
+        <li><a href="../index.html" class="ex-nav__link" aria-current="page">UX</a></li>
+        <li><a href="../../VIZ/index.html" class="ex-nav__link">VIZ</a></li>
+        <li><a href="../../about/index.html" class="ex-nav__link">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Hero: the wordmark on the plate -->
+    <div class="uc-hero arw-hero">
+      <div class="uc-wordmark uc-wordmark--lg" role="img" aria-label="ARW, Adaptive Recovery Wear">
+        <b aria-hidden="true">ARW</b><span aria-hidden="true">Adaptive Recovery Wear</span>
+      </div>
+    </div>
+
+    <section class="arw-gate" aria-labelledby="title">
+      <div class="ex-shell uc-grid">
+        <div class="arw-gate__left">
+          <h1 class="uc-intro" id="title">Adaptive Recovery Wear</h1>
+          <dl class="arw-gate__meta">
+            <dt>Status</dt>
+            <dd>Password protected</dd>
+          </dl>
+        </div>
+
+        <div class="arw-gate__right">
+          <p class="uc-intro">Recovery wear designed for easier IV access. I worked on product development and the digital tools.</p>
+
+          <div class="arw-access">
+            <p class="arw-access__message" id="arw-message">The full project isn&rsquo;t public. Enter the password to view it.</p>
+
+            <!-- Nothing is submitted anywhere: there is no password yet,
+                 so every attempt is answered here in the page. -->
+            <form class="arw-form" data-arw-form novalidate aria-describedby="arw-message">
+              <label class="uc-sr" for="arw-password">Password</label>
+              <input class="arw-form__field" id="arw-password" name="password" type="password"
+                     placeholder="Password" autocomplete="current-password"
+                     aria-describedby="arw-error" aria-invalid="false">
+              <button class="arw-form__button" type="submit">View project</button>
+            </form>
+            <p class="arw-form__error" id="arw-error" role="alert" aria-live="assertive"></p>
+
+            <a class="arw-back" href="../index.html"><span class="arw-back__cue" aria-hidden="true">&larr;</span>Back to UX/UI</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="ex-foot">
+    <div class="ex-shell ex-foot__inner">
+      <span class="ex-annot ex-annot--ink">Keegan O&rsquo;Neill</span>
+      <span class="ex-annot">Industrial, product &amp; UX design</span>
+      <span class="ex-annot">2026</span>
+    </div>
+  </footer>
+
+  <script src="../../js/museum.js"></script>
+  <script src="../../js/ux-case.js"></script>
+</body>
+</html>

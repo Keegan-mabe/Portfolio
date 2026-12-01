@@ -277,8 +277,11 @@
   object-fit: cover;
   transition: transform var(--dur-3) var(--uc-ease);
 }
+.uc-next__media .uc-wordmark { transition: transform var(--dur-3) var(--uc-ease); }
 a.uc-next__card:hover .uc-next__media img,
-a.uc-next__card:focus-visible .uc-next__media img { transform: scale(1.03); }
+a.uc-next__card:focus-visible .uc-next__media img,
+a.uc-next__card:hover .uc-next__media .uc-wordmark,
+a.uc-next__card:focus-visible .uc-next__media .uc-wordmark { transform: scale(1.03); }
 a.uc-next__card:hover .uc-next__arrow,
 a.uc-next__card:focus-visible .uc-next__arrow { opacity: 1; transform: none; }
 a.uc-next__card:focus-visible { outline-offset: 8px; }
@@ -870,6 +873,37 @@ a.ux-card:focus-visible { outline-offset: 8px; }
 }
 .ux-card .uc-caption { max-width: none; }
 
+/* Locked project: the wordmark gives way to a short note on hover */
+.ux-media--locked::after { display: none; }
+.ux-media--locked .uc-wordmark { transition: opacity var(--dur-2) var(--uc-ease), transform var(--dur-2) var(--uc-ease); }
+.ux-lock {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--dur-2) var(--uc-ease), transform var(--dur-2) var(--uc-ease);
+}
+.ux-lock__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.ux-lock__title::before { content: ''; width: 6px; height: 6px; background: var(--uc-accent); }
+.ux-lock__line { font-size: var(--uc-small); line-height: 1.45; color: var(--uc-fg-2); }
+a.ux-card:hover .ux-media--locked .uc-wordmark,
+a.ux-card:focus-visible .ux-media--locked .uc-wordmark { opacity: 0; transform: translateY(-6px); }
+a.ux-card:hover .ux-lock,
+a.ux-card:focus-visible .ux-lock { opacity: 1; transform: none; }
+
 .uc-wordmark--sm b { font-size: clamp(40px, 3.9vw, 56px); letter-spacing: -0.03em; }
 .uc-wordmark--sm span { font-size: 8px; font-weight: var(--fw-medium); letter-spacing: 0.22em; }
 
@@ -894,6 +928,120 @@ a.ux-card:focus-visible { outline-offset: 8px; }
   .ux-media img, .ux-arrow { transition: none; }
   a.ux-feature:hover .ux-media img,
   a.ux-card:hover .ux-media img { transform: none; }
+}
+
+/* ------------------------------------------------------------
+   6c. ADAPTIVE RECOVERY WEAR — password gate
+   ------------------------------------------------------------ */
+.arw-hero { display: grid; place-items: center; }
+.uc-wordmark--lg { background: none; gap: clamp(14px, 1.8vw, 26px); }
+.uc-wordmark--lg b { font-size: clamp(72px, 10vw, 144px); letter-spacing: -0.03em; }
+.uc-wordmark--lg span { font-size: clamp(11px, 1.42vw, 20px); font-weight: var(--fw-medium); letter-spacing: 0.22em; }
+
+.arw-gate { padding-block: 96px 192px; }
+.arw-gate__left {
+  grid-column: 1 / span 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+}
+.arw-gate__meta {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  column-gap: 24px;
+  font-size: var(--uc-text);
+  line-height: 1.5;
+}
+.arw-gate__meta dt { color: var(--uc-fg-3); }
+.arw-gate__meta dd { color: var(--uc-fg-2); }
+
+.arw-gate__right {
+  grid-column: 7 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.arw-access { max-width: 436px; display: flex; flex-direction: column; }
+.arw-access__message { font-size: var(--uc-text); line-height: 1.5; color: var(--uc-fg-2); }
+
+.arw-form { display: flex; gap: 12px; margin-top: 24px; }
+.arw-form__field {
+  flex: 1 1 300px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--uc-fg-3);
+  border-radius: 0;
+  background: #fff;
+  font: inherit;
+  font-size: var(--uc-small);
+  color: var(--uc-fg);
+  transition: border-color var(--dur-1) var(--uc-ease), box-shadow var(--dur-1) var(--uc-ease);
+}
+.arw-form__field::placeholder { color: var(--uc-fg-3); }
+.arw-form__field:hover { border-color: var(--uc-fg-2); }
+.arw-form__field:focus { outline: none; border-color: var(--uc-fg); box-shadow: inset 0 0 0 1px var(--uc-fg); }
+.arw-form__field[aria-invalid='true'] { border-color: var(--uc-accent); box-shadow: inset 0 0 0 1px var(--uc-accent); }
+
+.arw-form__button {
+  flex: none;
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 0;
+  background: var(--uc-fg);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--uc-ease);
+}
+.arw-form__button:hover { background: var(--uc-accent); }
+.arw-form__button:active { background: #d94400; }
+.arw-form__button:focus-visible { outline: 2px solid var(--uc-accent); outline-offset: 3px; }
+.arw-form__button[aria-busy='true'] { background: var(--uc-fg-2); cursor: progress; }
+
+.arw-form__error {
+  min-height: 0;
+  margin-top: 0;
+  font-size: var(--uc-small);
+  line-height: 1.45;
+  color: var(--uc-accent);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity var(--dur-2) var(--uc-ease), transform var(--dur-2) var(--uc-ease), margin-top var(--dur-2) var(--uc-ease);
+}
+.arw-form__error.is-shown { margin-top: 12px; opacity: 1; transform: none; }
+
+.arw-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: var(--fw-medium);
+  transition: color var(--dur-1) var(--uc-ease);
+}
+.arw-back__cue { color: var(--uc-accent); transition: transform var(--dur-1) var(--uc-ease); }
+.arw-back:hover { color: var(--uc-accent); }
+.arw-back:hover .arw-back__cue { transform: translateX(-5px); }
+
+@media (max-width: 1023px) {
+  .arw-gate__left,
+  .arw-gate__right { grid-column: 1 / -1; }
+  .arw-gate__right { margin-top: 40px; }
+}
+@media (max-width: 767px) {
+  .arw-gate { padding-block: 48px 96px; }
+  .arw-gate__left { gap: 24px; }
+  .arw-form { flex-direction: column; }
+  .arw-form__field { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arw-form__error, .arw-back__cue { transition: none; }
 }
 
 /* ------------------------------------------------------------
