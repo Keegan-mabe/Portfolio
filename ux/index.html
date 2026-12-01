@@ -87,19 +87,33 @@
           </a>
 
           <!-- Hush: the real popup, on the plate -->
-          <a class="ux-card uc-reveal" href="hush/index.html">
+          <a class="ux-card uc-reveal" href="hush/index.html" data-hush-card>
             <div class="ux-media ux-media--hush" aria-hidden="true">
-              <div class="hush-ui">
-                <div class="popup is-on">
+              <!-- Fake, deliberately loud ads. Hover (or focus) turns Hush on and clears them. -->
+              <div class="hc-ads">
+                <div class="hc-ad hc-ad--leader"><i>Ad</i><b>FLASH SALE</b><span>70% OFF EVERYTHING</span><em>Shop now</em></div>
+                <div class="hc-ad hc-ad--sky"><i>Ad</i><b>YOU&rsquo;VE<br>WON!</b><span>Claim your prize before midnight</span><em>Claim</em></div>
+                <div class="hc-ad hc-ad--warn"><i>Sponsored</i><b>Your Mac may be slow</b><span>Scan now for free</span></div>
+                <div class="hc-ad hc-ad--square"><i>Ad</i><b>VOLT</b><span>The e-bike for every hill</span><em>Test ride</em></div>
+                <div class="hc-ad hc-ad--native"><i>Sponsored &middot; You may like</i><span><s></s>7 gadgets chefs swear by</span><span><s></s>The mattress everyone&rsquo;s talking about</span></div>
+                <div class="hc-ad hc-ad--sticky"><i>Promoted</i><span>Download our app for 3 free articles</span><em>Get the app</em></div>
+                <div class="hc-ad hc-ad--timer"><b>00:04:59</b><span>left at this price</span></div>
+              </div>
+
+              <div class="hush-ui hc-popup">
+                <div class="popup">
                   <header class="top">
                     <div class="brand"><svg class="mark" viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" rx="5.5" fill="currentColor"/><circle cx="10" cy="10" r="4.25" fill="none" stroke="var(--bg)" stroke-width="1.75"/><circle cx="10" cy="10" r="1.6" fill="#FA5000"/></svg><span>Hush</span></div>
                   </header>
                   <section class="site">
-                    <div class="site-text"><div class="host">readingroom.example</div><div class="status"><span class="dot"></span><span>Protection on</span></div></div>
-                    <span class="switch"><input type="checkbox" checked tabindex="-1"><span class="track"></span></span>
+                    <div class="site-text">
+                      <div class="host">readingroom.example</div>
+                      <div class="status"><span class="dot"></span><span class="hc-swap"><span class="hc-off">Paused on this site</span><span class="hc-on">Protection on</span></span></div>
+                    </div>
+                    <span class="switch"><span class="track"></span></span>
                   </section>
                   <section class="page-count">
-                    <div class="big">6</div>
+                    <div class="big hc-swap hc-swap--num"><span class="hc-off">0</span><span class="hc-on">6</span></div>
                     <div class="big-label">blocked on this page</div>
                   </section>
                 </div>

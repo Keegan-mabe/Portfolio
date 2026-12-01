@@ -1637,14 +1637,121 @@ a.ux-card:focus-visible .ux-lock { opacity: 1; transform: none; }
   a.uc-next__card:hover .uc-next__media img { transform: none; }
 }
 
-/* Index thumbnail for Hush (the real popup) and icon plates */
-.ux-media--hush { display: grid; place-items: center; }
+/* ------------------------------------------------------------
+   Index thumbnail for Hush: the real popup, buried in loud fake
+   ads. Hover or focus turns it on: the switch slides, the count
+   ticks, and each ad first empties, then collapses, the same two
+   steps the extension uses. Leaving reloads the clutter.
+   ------------------------------------------------------------ */
+.ux-media--hush { display: grid; place-items: center; container-type: inline-size; }
 .ux-media--hush::after { display: none; }
-.ux-media--hush .hush-ui { transform: scale(var(--hush-card-scale, 1)); transition: transform var(--dur-3) var(--uc-ease); }
-a.ux-card:hover .ux-media--hush .hush-ui,
-a.ux-card:focus-visible .ux-media--hush .hush-ui { transform: scale(calc(var(--hush-card-scale, 1) * 1.03)); }
-@media (max-width: 1100px) { .ux-media--hush { --hush-card-scale: 0.8; } }
-@media (max-width: 767px) { .ux-media--hush { --hush-card-scale: 0.85; } }
+
+.hc-popup { position: relative; z-index: 2; transform: scale(var(--hush-card-scale, 0.9)); transition: transform var(--dur-3) var(--uc-ease); }
+@media (max-width: 1100px) { .ux-media--hush { --hush-card-scale: 0.7; } }
+@media (max-width: 767px) { .ux-media--hush { --hush-card-scale: 0.5; } }
+
+/* Popup off by default */
+.hc-popup .dot { background: var(--fg-3); transition: background-color 240ms ease; }
+.hc-popup .track { background: var(--bg-3); }
+.hc-popup .big { color: var(--fg-3); }
+.hc-swap { display: inline-grid; }
+.hc-swap > span { grid-area: 1 / 1; transition: opacity 240ms ease, transform 240ms ease; }
+.hc-swap .hc-on { opacity: 0; transform: translateY(4px); }
+.hc-swap--num { justify-content: center; }
+
+/* The ads */
+.hc-ads { position: absolute; inset: 0; z-index: 1; }
+.hc-ad {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35em;
+  padding: 0.9cqw 1.4cqw;
+  overflow: hidden;
+  font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1.5cqw;
+  line-height: 1.1;
+  color: #111;
+  transition: background-color 180ms ease, opacity 320ms var(--uc-ease), transform 420ms var(--uc-ease);
+  transition-delay: 0ms;
+}
+.hc-ad > * { transition: opacity 160ms ease; }
+.hc-ad i {
+  position: absolute;
+  top: 0.4cqw;
+  right: 0.7cqw;
+  font: 400 1.1cqw/1 'Helvetica Neue', Arial, sans-serif;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+.hc-ad b { font-size: 2.6cqw; letter-spacing: -0.01em; }
+.hc-ad span { font: 700 1.35cqw/1.25 'Helvetica Neue', Arial, sans-serif; }
+.hc-ad em {
+  align-self: flex-start;
+  margin-top: 0.3em;
+  padding: 0.45cqw 1cqw;
+  border-radius: 3px;
+  background: #111;
+  color: #fff;
+  font: 700 1.2cqw/1 'Helvetica Neue', Arial, sans-serif;
+  font-style: normal;
+}
+
+.hc-ad--leader { left: 3.5%; top: 5%; width: 55%; height: 13%; flex-direction: row; align-items: center; gap: 1.4cqw; background: #ffe600; }
+.hc-ad--leader b { font-size: 2.4cqw; }
+.hc-ad--leader em { margin: 0 0 0 auto; align-self: center; }
+.hc-ad--sky { left: 3.5%; top: 22%; width: 17%; height: 58%; background: #ff2e88; color: #fff; justify-content: flex-start; padding-top: 3cqw; }
+.hc-ad--sky b { font-size: 3.6cqw; line-height: 0.95; }
+.hc-ad--sky em { background: #fff; color: #ff2e88; margin-top: auto; }
+.hc-ad--warn { right: 3.5%; top: 5%; width: 34%; height: 14%; background: #ff3b30; color: #fff; }
+.hc-ad--warn b { font-size: 1.9cqw; }
+.hc-ad--warn::before { content: '!'; position: absolute; right: 1.6cqw; top: 50%; transform: translateY(-50%); width: 3cqw; height: 3cqw; border-radius: 50%; background: #fff; color: #ff3b30; font-size: 2.2cqw; line-height: 3cqw; text-align: center; }
+.hc-ad--square { right: 3.5%; top: 24%; width: 21%; height: 38%; background: #2d5bff; color: #fff; align-items: center; text-align: center; }
+.hc-ad--square b { font-size: 3.4cqw; letter-spacing: 0.06em; }
+.hc-ad--square em { align-self: center; background: #fff; color: #2d5bff; }
+.hc-ad--native { left: 23%; bottom: 5%; width: 41%; height: 19%; flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 1cqw; padding-top: 2.6cqw; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08); }
+.hc-ad--native i { left: 1.4cqw; right: auto; top: 0.8cqw; color: #8a8a8a; text-transform: uppercase; }
+.hc-ad--native span { flex: 1; display: flex; align-items: center; gap: 0.8cqw; font: 400 1.25cqw/1.25 Georgia, serif; }
+.hc-ad--native s { flex: none; width: 4.4cqw; aspect-ratio: 4 / 3; background: #f2c94c; }
+.hc-ad--native span + span s { background: #56ccf2; }
+.hc-ad--sticky { right: 3.5%; bottom: 5%; width: 30%; height: 12%; flex-direction: row; align-items: center; gap: 1cqw; background: #c6ff3d; }
+.hc-ad--sticky em { margin: 0 0 0 auto; align-self: center; }
+.hc-ad--timer { right: 24%; top: 21%; z-index: 3; padding: 0.8cqw 1.2cqw; background: #111; color: #ff3b30; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
+.hc-ad--timer b { font: 700 2.2cqw/1 ui-monospace, Menlo, monospace; letter-spacing: 0.02em; }
+.hc-ad--timer span { color: #fff; font-size: 1.1cqw; }
+.hc-ad--timer { transform: rotate(-3deg); }
+
+/* On: switch slides, status and count swap, ads empty then go */
+a.ux-card:is(:hover, :focus-visible, .is-on) .hc-popup .track { background: #000; }
+a.ux-card:is(:hover, :focus-visible, .is-on) .hc-popup .track::after { transform: translateX(18px); background: #fff; }
+a.ux-card:is(:hover, :focus-visible, .is-on) .hc-popup .dot { background: var(--accent); }
+a.ux-card:is(:hover, :focus-visible, .is-on) .hc-popup .big { color: var(--fg); }
+a.ux-card:is(:hover, :focus-visible, .is-on) .hc-swap .hc-off { opacity: 0; transform: translateY(-4px); }
+a.ux-card:is(:hover, :focus-visible, .is-on) .hc-swap .hc-on { opacity: 1; transform: none; transition-delay: 160ms; }
+a.ux-card:is(:hover, :focus-visible, .is-on) .hc-popup { transform: scale(calc(var(--hush-card-scale, 0.9) * 1.03)); }
+
+a.ux-card:is(:hover, :focus-visible, .is-on) .hc-ad > * { opacity: 0; transition-delay: calc(var(--i) * 70ms + 180ms); }
+a.ux-card:is(:hover, :focus-visible, .is-on) .hc-ad {
+  background-color: #e8e8e6;
+  box-shadow: none;
+  opacity: 0;
+  transform: scale(0.94);
+  transition-delay: calc(var(--i) * 70ms + 260ms), calc(var(--i) * 70ms + 560ms), calc(var(--i) * 70ms + 560ms);
+}
+a.ux-card:is(:hover, :focus-visible, .is-on) .hc-ad--warn::before { opacity: 0; }
+.hc-ad:nth-child(1) { --i: 0; }
+.hc-ad:nth-child(2) { --i: 2; }
+.hc-ad:nth-child(3) { --i: 1; }
+.hc-ad:nth-child(4) { --i: 3; }
+.hc-ad:nth-child(5) { --i: 5; }
+.hc-ad:nth-child(6) { --i: 6; }
+.hc-ad:nth-child(7) { --i: 4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-ad, .hc-ad > *, .hc-swap > span, .hc-popup, .hc-popup .track, .hc-popup .track::after { transition: none !important; }
+}
 .uc-wordmark--icon svg { width: clamp(72px, 9vw, 128px); height: auto; }
 
 /* Index thumbnail for Claude2Blender: the render with the real sidebar on it */
@@ -1661,4 +1768,4 @@ a.ux-card:hover .ux-media--c2b .ux-c2b-panel,
 a.ux-card:focus-visible .ux-media--c2b .ux-c2b-panel { transform: translateY(-50%) scale(calc(var(--c2b-card-scale, 0.82) * 1.02)); }
 @media (max-width: 1280px) { .ux-media--c2b { --c2b-card-scale: 0.66; } }
 @media (max-width: 1023px) { .ux-media--c2b { --c2b-card-scale: 0.5; } }
-@media (max-width: 767px) { .ux-media--c2b { --c2b-card-scale: 0.58; } }
+@media (max-width: 767px) { .ux-media--c2b { --c2b-card-scale: 0.46; } }

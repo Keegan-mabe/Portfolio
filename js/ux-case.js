@@ -247,6 +247,23 @@
   }
 
   /* ============================================================
+     UX INDEX — Hush card. Hover and focus are handled in CSS; on
+     touch screens, with no hover, Hush switches on by itself once
+     the card is mostly in view.
+     ============================================================ */
+  var hushCard = document.querySelector('[data-hush-card]');
+  if (hushCard && window.matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+    var hushIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        setTimeout(function () { hushCard.classList.add('is-on'); }, still ? 0 : 700);
+        hushIo.disconnect();
+      });
+    }, { threshold: 0.6 });
+    hushIo.observe(hushCard);
+  }
+
+  /* ============================================================
      ADAPTIVE RECOVERY WEAR — password gate
      There is no password yet and nothing leaves the page: every
      attempt gets the same answer, after a short check.
