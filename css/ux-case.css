@@ -1,0 +1,903 @@
+/* ============================================================
+   UX CASE STUDIES — Study Abroad Assistant, Smart Steps
+   ------------------------------------------------------------
+   Layered on museum.css (nav, footer, shell, reveals). Values
+   follow the Figma case-study frames (KO / Color, KO / Space).
+
+   Prefix: .uc-  shared case-study parts
+           .saa- Study Abroad Assistant graphic
+           .ss-  Smart Steps graphic
+
+   Contents
+     1  Tokens
+     2  Page frame + type
+     3  Hero, intro, sections
+     4  Figures, closing, next project
+     5  Study Abroad — How it works
+     6  Smart Steps — From pressure to insight
+     7  Motion
+     8  Responsive
+     9  Reduced motion
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. TOKENS
+   ------------------------------------------------------------ */
+.uc {
+  --uc-fg:     #000000;
+  --uc-fg-2:   #3c3e3b;
+  --uc-fg-3:   #767676;   /* Figma #8c8c8c, darkened to pass AA at 14px */
+  --uc-rule:   #e2e2e0;
+  --uc-plate:  #f3f3f1;
+  --uc-accent: #fa5000;
+  --uc-red:    #c8102e;   /* Iowa State cardinal — Study Abroad only */
+
+  --uc-display: clamp(56px, 6.67vw, 96px);
+  --uc-h1:      clamp(40px, 4.45vw, 64px);
+  --uc-intro:   clamp(24px, 2.23vw, 32px);
+  --uc-body:    clamp(16px, 1.25vw, 18px);
+  --uc-small:   14px;
+  --uc-text:    16px;
+
+  --uc-sec:     clamp(96px, 8.9vw, 128px);
+  --uc-sec-xl:  clamp(120px, 13.3vw, 192px);
+  --uc-gap:     var(--col-gap);
+
+  --uc-ease:    var(--ease);
+}
+
+/* ------------------------------------------------------------
+   2. PAGE FRAME + TYPE
+   ------------------------------------------------------------ */
+.uc main { padding-top: var(--nav-h); }
+
+.uc-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--uc-gap);
+}
+
+.uc-h1 {
+  font-size: var(--uc-h1);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-weight: var(--fw-regular);
+}
+.uc-intro {
+  font-size: var(--uc-intro);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: var(--fw-regular);
+}
+.uc-body {
+  font-size: var(--uc-body);
+  line-height: 1.52;
+}
+.uc-small {
+  font-size: var(--uc-small);
+  line-height: 1.45;
+}
+.uc-label {
+  font-size: var(--uc-small);
+  line-height: 1.45;
+  color: var(--uc-fg-3);
+}
+.uc-caption {
+  font-size: var(--uc-small);
+  line-height: 1.45;
+  color: var(--uc-fg-2);
+  max-width: 39em;
+}
+
+/* Visually hidden, still read aloud */
+.uc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.uc-rule {
+  height: 1px;
+  border: 0;
+  background: var(--uc-rule);
+}
+
+/* Small square marker — the portfolio's status tick */
+.uc-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--uc-small);
+  line-height: 1.45;
+}
+.uc-marker::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: var(--uc-accent);
+}
+
+/* ------------------------------------------------------------
+   3. HERO, INTRO, SECTIONS
+   ------------------------------------------------------------ */
+.uc-hero {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100svh - var(--nav-h));
+  width: 100%;
+  background: var(--uc-plate);
+}
+.uc-hero img,
+.uc-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.uc-section { padding-bottom: var(--uc-sec); }
+
+/* Intro: title left, lede + meta right, then problem/solution/role */
+.uc-intro-block { padding-block: var(--uc-sec); }
+
+.uc-spread__left {
+  grid-column: 1 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.uc-spread__right {
+  grid-column: 7 / span 6;
+  padding-top: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.uc-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px var(--uc-gap);
+}
+.uc-meta div { display: flex; flex-direction: column; gap: 4px; }
+.uc-meta dt { font-size: var(--uc-small); line-height: 1.45; color: var(--uc-fg-3); }
+.uc-meta dd { font-size: var(--uc-small); line-height: 1.45; }
+
+.uc-pillars {
+  margin-top: 96px;
+  padding-top: 24px;
+  border-top: 1px solid var(--uc-rule);
+}
+.uc-pillar { grid-column: span 4; display: flex; flex-direction: column; gap: 12px; }
+
+/* Section head: heading left, note right, hairline under */
+.uc-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--uc-rule);
+  margin-bottom: 32px;
+}
+.uc-head .uc-label { text-align: right; max-width: 432px; }
+
+/* ------------------------------------------------------------
+   4. FIGURES, CLOSING, NEXT PROJECT
+   ------------------------------------------------------------ */
+.uc-figure { display: flex; flex-direction: column; gap: 16px; }
+.uc-figure__frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--uc-plate);
+}
+.uc-figure__frame--16x9 { aspect-ratio: 16 / 9; }
+.uc-figure__frame--2x1  { aspect-ratio: 2 / 1; }
+.uc-figure__frame--3x2  { aspect-ratio: 3 / 2; }
+.uc-figure__frame--16x9 img,
+.uc-figure__frame--2x1 img,
+.uc-figure__frame--3x2 img { width: 100%; height: 100%; object-fit: cover; }
+.uc-figure .uc-caption { max-width: calc(5 / 12 * 100%); }
+
+/* Full-bleed photograph with its caption back on the grid */
+.uc-bleed { padding-bottom: var(--uc-sec); }
+.uc-bleed .uc-figure__frame { aspect-ratio: 16 / 9; max-height: 100svh; }
+.uc-bleed figcaption { margin-top: 16px; }
+.uc-bleed__caption.ex-shell { max-width: var(--page); }
+.uc-section--xl { padding-bottom: var(--uc-sec-xl); }
+
+/* Three numbered screens */
+.uc-screens { row-gap: 48px; }
+.uc-screen { grid-column: span 4; display: flex; flex-direction: column; gap: 16px; }
+.uc-screen__title { display: flex; gap: 12px; font-size: var(--uc-small); line-height: 1.45; }
+.uc-screen__title span { color: var(--uc-fg-3); }
+.uc-screen .uc-caption { margin-top: 4px; max-width: 384px; }
+
+/* Closing statement */
+.uc-closing { padding-block: var(--uc-sec-xl); }
+.uc-closing__text {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.uc-closing__text .uc-body { max-width: 432px; }
+.uc-closing__figure { grid-column: 7 / span 6; }
+
+/* Next project */
+.uc-next {
+  border-top: 1px solid var(--uc-rule);
+  padding-block: 40px 96px;
+}
+.uc-next__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 48px;
+  font-size: var(--uc-text);
+  line-height: 1.5;
+}
+.uc-next__back { color: var(--uc-fg-3); transition: color var(--dur-1) var(--uc-ease); }
+.uc-next__back:hover { color: var(--uc-fg); }
+
+.uc-next__card { align-items: start; }
+.uc-next__title {
+  grid-column: 1 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.uc-next__index { font-size: var(--uc-text); line-height: 1.5; color: var(--uc-fg-3); }
+.uc-next__name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.uc-next__arrow {
+  font-size: 0.75em;
+  color: var(--uc-accent);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity var(--dur-2) var(--uc-ease), transform var(--dur-2) var(--uc-ease);
+}
+.uc-next__media {
+  grid-column: 7 / span 6;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--uc-plate);
+}
+.uc-next__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-3) var(--uc-ease);
+}
+a.uc-next__card:hover .uc-next__media img,
+a.uc-next__card:focus-visible .uc-next__media img { transform: scale(1.03); }
+a.uc-next__card:hover .uc-next__arrow,
+a.uc-next__card:focus-visible .uc-next__arrow { opacity: 1; transform: none; }
+a.uc-next__card:focus-visible { outline-offset: 8px; }
+
+/* The ARW wordmark plate used where that project has no photograph */
+.uc-wordmark {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: var(--uc-plate);
+}
+.uc-wordmark b {
+  font-size: clamp(48px, 5vw, 72px);
+  line-height: 1;
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
+}
+.uc-wordmark span {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--uc-fg-2);
+}
+
+.uc .ex-foot { border-top: 1px solid var(--uc-rule); padding-block: 28px 40px; }
+
+/* ------------------------------------------------------------
+   5. STUDY ABROAD — HOW IT WORKS
+   ------------------------------------------------------------
+   Three stages on one row. Row 1 holds the words, row 2 the
+   illustrations on a full-bleed plate. Stages are subgrids so
+   the band can span all three without breaking the list.
+   ------------------------------------------------------------ */
+.saa-how { position: relative; }
+
+.saa-how__stages {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  column-gap: var(--uc-gap);
+  row-gap: 48px;
+}
+
+.saa-stage {
+  grid-row: 1 / span 2;   /* explicit, so the band can share row 2 */
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  z-index: 1;
+}
+.saa-stage:nth-child(1) { grid-column: 1; }
+.saa-stage:nth-child(2) { grid-column: 2; }
+.saa-stage:nth-child(3) { grid-column: 3; }
+.saa-stage__text { display: flex; flex-direction: column; }
+.saa-stage__num { font-size: var(--uc-small); line-height: 1.45; color: var(--uc-red); }
+.saa-stage__word {
+  margin-top: 4px;
+  font-size: var(--uc-display);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: var(--fw-regular);
+}
+.saa-stage__desc {
+  margin-top: 16px;
+  max-width: 360px;
+  font-size: var(--uc-body);
+  line-height: 1.52;
+  color: var(--uc-fg-2);
+}
+
+.saa-stage__art {
+  position: relative;
+  padding-block: 40px 44px;
+}
+
+/* The plate behind all three illustrations, full bleed */
+.saa-how__band {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  margin-inline: calc((100% - 100vw) / 2);
+  background: var(--uc-plate);
+  z-index: 0;
+}
+
+/* ---- Shared UI pieces (all illustrative) ---- */
+.saa-ui { font-family: var(--font); color: var(--uc-fg); }
+.saa-ui * { box-sizing: border-box; }
+
+.saa-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: var(--uc-red);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.saa-badge--sm { height: 20px; padding: 0 6px; }
+
+/* ---- 01 Input: application sheet ---- */
+.saa-sheet {
+  width: min(320px, 100%);
+  background: #fff;
+  border: 1px solid var(--uc-rule);
+  transition: box-shadow var(--dur-2) var(--uc-ease);
+}
+.saa-sheet__bar {
+  height: 40px;
+  padding: 10px 20px;
+  background: var(--uc-red);
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+}
+.saa-sheet__body { padding: 19px 19px 19px; }
+.saa-sheet__step { font-size: 12px; line-height: 17px; color: var(--uc-fg-3); letter-spacing: 0.02em; }
+.saa-sheet__progress {
+  position: relative;
+  height: 3px;
+  margin: 5px 0 15px;
+}
+.saa-sheet__progress::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 1px;
+  height: 1px;
+  background: var(--uc-rule);
+}
+.saa-sheet__progress span {
+  position: absolute;
+  left: 0; top: 0;
+  height: 3px;
+  width: 60%;              /* step 9 of 15 */
+  background: var(--uc-red);
+}
+.saa-sheet__title { font-size: 18px; line-height: 25px; font-weight: var(--fw-medium); }
+.saa-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 11px 0 18px;
+  padding: 6px 10px;
+  border: 1px solid var(--uc-red);
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 20px;
+  background: #fff;
+  transition: background-color var(--dur-2) var(--uc-ease), box-shadow var(--dur-2) var(--uc-ease);
+}
+.saa-field { font-size: 12px; line-height: 17px; color: var(--uc-fg-2); }
+.saa-input {
+  height: 30px;
+  margin: 3px 0 12px;
+  border: 1px solid var(--uc-fg-3);
+  border-radius: 3px;
+}
+.saa-input--area { height: 52px; margin-bottom: 0; }
+
+.saa-voice {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 12px 20px 12px 16px;
+  border-radius: 22px;
+  background: var(--uc-fg);
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+}
+.saa-wave { display: flex; align-items: center; gap: 3px; height: 20px; }
+.saa-wave i { display: block; width: 2px; border-radius: 1px; background: var(--uc-red); }
+.saa-wave i:nth-child(1), .saa-wave i:nth-child(5) { height: 6px; }
+.saa-wave i:nth-child(2), .saa-wave i:nth-child(4) { height: 13px; }
+.saa-wave i:nth-child(3) { height: 20px; }
+
+/* ---- 02 Assist: the three AI Assist panels ---- */
+.saa-assist {
+  list-style: none;
+  width: min(400px, 100%);
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.saa-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid var(--uc-rule);
+  border-radius: 6px;
+  transition: border-color var(--dur-2) var(--uc-ease), transform var(--dur-2) var(--uc-ease);
+}
+.saa-panel__row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.saa-panel__name { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.4; font-weight: var(--fw-medium); }
+.saa-panel__btn {
+  padding: 6px 12px;
+  border: 1px solid var(--uc-fg-3);
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--uc-fg-2);
+}
+
+/* ---- 03 Output: the three generated documents ---- */
+.saa-docs { position: relative; width: min(400px, 100%); height: 352px; }
+.saa-docs__stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 400px;
+  height: 352px;
+  transform-origin: 0 0;
+}
+.saa-doc {
+  position: absolute;
+  background: #fff;
+  border: 1px solid var(--uc-rule);
+  overflow: hidden;
+  transition: transform var(--dur-2) var(--uc-ease), box-shadow var(--dur-2) var(--uc-ease);
+}
+.saa-doc--form    { left: 0;     top: 0;     width: 208px; height: 272px; }
+.saa-doc--summary { left: 88px;  top: 64px;  width: 208px; height: 272px; }
+.saa-doc--brochure{ left: 152px; top: 176px; width: 248px; height: 176px; }
+
+.saa-doc__body { padding: 14px; }
+.saa-doc__body--head { padding-bottom: 0; }
+.saa-doc__kind { font-size: 12px; line-height: 17px; color: var(--uc-red); }
+.saa-doc__kind + .saa-doc__title { margin-top: 4px; }
+.saa-doc__title { font-size: 18px; line-height: 25px; font-weight: var(--fw-medium); }
+.saa-doc__section {
+  margin-top: 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--uc-rule);
+  font-size: 12px;
+  line-height: 17px;
+}
+.saa-doc--form .saa-doc__title { font-size: 12px; line-height: 17px; font-weight: var(--fw-regular); }
+
+/* Placeholder content lines, drawn with CSS so they stay crisp */
+.saa-lines { display: flex; flex-direction: column; }
+.saa-lines i {
+  display: block;
+  height: 2px;
+  background: var(--uc-rule);
+}
+
+/* Approval form table */
+.saa-table {
+  position: absolute;
+  left: 14px; right: 14px; top: 58px;
+  border-top: 1px solid var(--uc-fg-3);
+}
+.saa-table div {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  height: 22px;
+  border-bottom: 1px solid var(--uc-rule);
+}
+.saa-table div > * { display: flex; align-items: center; padding-left: 4px; font-size: 12px; color: var(--uc-fg-2); }
+.saa-table div > *:last-child { border-left: 1px solid var(--uc-rule); padding-left: 6px; }
+.saa-table i { position: relative; }
+.saa-table i::after { content: ''; height: 2px; width: var(--w, 70%); background: var(--uc-rule); }
+.saa-table i.is-dark::after { background: var(--uc-fg-3); }
+
+/* Program summary rows */
+.saa-kv { display: flex; flex-direction: column; margin-top: 4px; }
+.saa-kv span {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  column-gap: 10%;
+  align-items: center;
+  height: 20px;
+}
+.saa-kv span::before,
+.saa-kv span::after { content: ''; height: 2px; background: var(--uc-rule); }
+.saa-kv span::after { background: var(--uc-fg-3); width: var(--w, 60%); }
+
+/* Brochure */
+.saa-doc--brochure::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--uc-red);
+}
+.saa-tabs {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--uc-rule);
+}
+.saa-tabs i { width: 32px; height: 4px; background: var(--uc-rule); }
+.saa-tabs i:first-child { background: var(--uc-red); }
+.saa-cta {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: var(--uc-red);
+  color: #fff;
+  font-size: 12px;
+  line-height: 17px;
+}
+.saa-dates { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.saa-dates span { display: grid; grid-template-columns: 1fr 1fr 26px; gap: 12px; align-items: center; }
+.saa-dates span::before { content: ''; height: 2px; width: 70%; background: var(--uc-rule); }
+.saa-dates span i { height: 2px; width: 70%; background: var(--uc-fg-3); }
+.saa-dates span b { height: 10px; border-radius: 5px; background: var(--uc-red); }
+
+/* ---- Connector: application panel -> three assist panels ---- */
+.saa-how__link {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+.saa-how__link path {
+  fill: none;
+  stroke: var(--uc-red);
+  stroke-width: 2;
+  stroke-linecap: square;
+  transition: stroke-width var(--dur-1) var(--uc-ease), opacity var(--dur-2) var(--uc-ease);
+}
+.saa-how__link .is-dim { opacity: 0.25; }
+
+/* Hover / focus: a panel lights up its branch and the source field */
+.saa-panel:hover,
+.saa-panel:focus-visible,
+.saa-panel.is-active { border-color: var(--uc-red); }
+.saa-panel:focus-visible { outline: 2px solid var(--uc-red); outline-offset: 3px; }
+.saa-how.is-linking .saa-mini { background: #fdf2f4; box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.12); }
+
+.saa-docs__stage:hover .saa-doc--form,
+.saa-docs__stage:focus-within .saa-doc--form { transform: translate(-6px, -4px); }
+.saa-docs__stage:hover .saa-doc--brochure,
+.saa-docs__stage:focus-within .saa-doc--brochure { transform: translate(6px, 4px); }
+
+/* ------------------------------------------------------------
+   6. SMART STEPS — FROM PRESSURE TO INSIGHT
+   ------------------------------------------------------------
+   One reading, the inside toe, is lit across all four panels.
+   Choosing another sensor moves that light; the static page
+   shows the inside toe.
+   ------------------------------------------------------------ */
+.ss-panels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--uc-gap);
+  row-gap: 64px;
+}
+.ss-panel { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.ss-panel__head { display: flex; flex-direction: column; gap: 6px; }
+.ss-panel__title { font-size: var(--uc-body); line-height: 1.52; }
+.ss-panel__head .uc-caption { max-width: none; }
+
+/* Pressure map */
+.ss-map { position: relative; width: 100%; max-width: 318px; aspect-ratio: 318 / 240; }
+.ss-map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ss-heat ellipse { fill: var(--uc-accent); transition: opacity var(--dur-2) var(--uc-ease); }
+.ss-heat g { transition: opacity var(--dur-2) var(--uc-ease); }
+.ss-scale rect { fill: var(--uc-accent); }
+.ss-scale text { font-size: 14px; fill: var(--uc-fg-3); font-family: var(--font); }
+
+.ss-sensor {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.ss-sensor::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--uc-fg);
+  transition: transform var(--dur-1) var(--uc-ease), background-color var(--dur-1) var(--uc-ease);
+}
+.ss-sensor::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--uc-fg);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity var(--dur-1) var(--uc-ease), transform var(--dur-1) var(--uc-ease);
+}
+.ss-sensor:hover::after,
+.ss-sensor:focus-visible::after,
+.ss-sensor[aria-pressed='true']::after { opacity: 1; transform: none; }
+.ss-sensor[aria-pressed='true']::before { background: #fff; }
+.ss-sensor:focus-visible { outline: none; }
+.ss-sensor:focus-visible::after { border-color: var(--uc-accent); }
+
+/* Readings */
+.ss-readings { width: 100%; }
+.ss-readings__head {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--uc-fg);
+}
+.ss-reading {
+  width: 100%;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  border-bottom: 1px solid var(--uc-rule);
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ss-reading:last-child { border-bottom: 0; }
+.ss-reading__label { font-size: var(--uc-small); color: var(--uc-fg-2); transition: color var(--dur-1) var(--uc-ease); }
+.ss-reading__value {
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur-1) var(--uc-ease);
+}
+.ss-reading:hover .ss-reading__label { color: var(--uc-fg); }
+.ss-reading.is-active .ss-reading__label,
+.ss-reading.is-active .ss-reading__value { color: var(--uc-accent); }
+.ss-reading:focus-visible { outline-offset: -2px; }
+
+/* Chart */
+.ss-chart { width: 100%; max-width: 318px; }
+.ss-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ss-chart text { font-size: 14px; fill: var(--uc-fg-3); font-family: var(--font); }
+.ss-chart .ss-grid { stroke: var(--uc-rule); stroke-width: 1; }
+.ss-series {
+  fill: none;
+  stroke: #bfbfbd;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  transition: stroke var(--dur-2) var(--uc-ease), stroke-width var(--dur-2) var(--uc-ease);
+}
+.ss-series.is-active { stroke: var(--uc-accent); stroke-width: 2.5; }
+
+/* Insights + sessions */
+.ss-insights { display: flex; flex-direction: column; gap: 10px; font-size: var(--uc-small); line-height: 1.45; }
+.ss-insights ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.ss-insights li { display: flex; align-items: center; gap: 10px; transition: color var(--dur-2) var(--uc-ease); }
+.ss-insight::before { content: ''; width: 6px; height: 6px; flex: none; background: var(--uc-fg); transition: background-color var(--dur-2) var(--uc-ease); }
+.ss-insight.is-active::before { background: var(--uc-accent); }
+.ss-insights[data-dim] .ss-insight:not(.is-active) { color: var(--uc-fg-3); }
+.ss-insights hr { border: 0; height: 1px; background: var(--uc-rule); margin: 14px 0 4px; }
+.ss-session::before { content: ''; width: 8px; height: 8px; flex: none; border-radius: 50%; border: 1px solid var(--uc-fg); box-sizing: border-box; margin-right: 2px; }
+.ss-session.is-current::before { background: var(--uc-fg); }
+.ss-session:not(.is-current) { color: var(--uc-fg-2); }
+
+/* Dashboard spread */
+.ss-dash { align-items: end; }
+.ss-dash__media { grid-column: 1 / span 8; aspect-ratio: 888 / 549; }
+.ss-dash__text { grid-column: 9 / span 4; display: flex; flex-direction: column; gap: 16px; }
+.ss-dash__text .uc-body { color: var(--uc-fg-2); }
+.ss-principle { padding-top: 16px; display: flex; flex-direction: column; gap: 4px; }
+
+.uc-pair .uc-figure { grid-column: span 6; gap: 14px; }
+.uc-pair .uc-figure__frame { aspect-ratio: 660 / 371; }
+.uc-pair .uc-figure__frame img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ------------------------------------------------------------
+   7. MOTION
+   ------------------------------------------------------------
+   Content is visible by default. The .uc-js class (set by
+   ux-case.js) arms the reveals, so nothing waits on script.
+   ------------------------------------------------------------ */
+.uc-js .uc-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-3) var(--uc-ease), transform var(--dur-3) var(--uc-ease);
+}
+.uc-js .uc-reveal.is-visible { opacity: 1; transform: none; }
+
+/* How it works: the three stages arrive in order, then the link
+   draws, then the documents settle into a stack */
+.uc-js .saa-how .saa-stage__text,
+.uc-js .saa-how .saa-stage__art > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 700ms var(--uc-ease), transform 700ms var(--uc-ease);
+}
+.uc-js .saa-how.is-visible .saa-stage__text,
+.uc-js .saa-how.is-visible .saa-stage__art > * { opacity: 1; transform: none; }
+.uc-js .saa-how.is-visible .saa-stage:nth-child(2) .saa-stage__text { transition-delay: 120ms; }
+.uc-js .saa-how.is-visible .saa-stage:nth-child(3) .saa-stage__text { transition-delay: 240ms; }
+.uc-js .saa-how.is-visible .saa-stage:nth-child(1) .saa-stage__art > * { transition-delay: 240ms; }
+.uc-js .saa-how.is-visible .saa-stage:nth-child(2) .saa-stage__art > * { transition-delay: 600ms; }
+.uc-js .saa-how.is-visible .saa-stage:nth-child(3) .saa-stage__art > * { transition-delay: 960ms; }
+
+.uc-js .saa-how .saa-assist .saa-panel { opacity: 0; transform: translateX(-10px); transition: opacity 600ms var(--uc-ease), transform 600ms var(--uc-ease), border-color var(--dur-2) var(--uc-ease); }
+.uc-js .saa-how.is-visible .saa-assist .saa-panel { opacity: 1; transform: none; }
+.uc-js .saa-how.is-visible .saa-assist .saa-panel:nth-child(1) { transition-delay: 760ms, 760ms, 0ms; }
+.uc-js .saa-how.is-visible .saa-assist .saa-panel:nth-child(2) { transition-delay: 860ms, 860ms, 0ms; }
+.uc-js .saa-how.is-visible .saa-assist .saa-panel:nth-child(3) { transition-delay: 960ms, 960ms, 0ms; }
+
+.uc-js .saa-how .saa-doc { opacity: 0; transform: translateY(18px); }
+.uc-js .saa-how.is-visible .saa-doc { opacity: 1; transform: none; transition: opacity 700ms var(--uc-ease), transform 700ms var(--uc-ease), box-shadow var(--dur-2) var(--uc-ease); }
+.uc-js .saa-how.is-visible .saa-doc--form { transition-delay: 1100ms, 1100ms, 0ms; }
+.uc-js .saa-how.is-visible .saa-doc--summary { transition-delay: 1240ms, 1240ms, 0ms; }
+.uc-js .saa-how.is-visible .saa-doc--brochure { transition-delay: 1380ms, 1380ms, 0ms; }
+.uc-js .saa-how.is-settled .saa-doc { transition: transform var(--dur-2) var(--uc-ease); transition-delay: 0ms; }
+
+.uc-js .saa-how .saa-how__link path { stroke-dasharray: var(--len, 600); stroke-dashoffset: var(--len, 600); }
+.uc-js .saa-how.is-visible .saa-how__link path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 900ms var(--uc-ease) 560ms, stroke-width var(--dur-1) var(--uc-ease), opacity var(--dur-2) var(--uc-ease);
+}
+
+/* Smart Steps: the timeline draws once */
+.uc-js .ss-chart .ss-series { stroke-dasharray: var(--len, 1200); stroke-dashoffset: var(--len, 1200); }
+.uc-js .ss-chart.is-visible .ss-series {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1600ms var(--uc-ease-io, cubic-bezier(0.4, 0, 0.2, 1)), stroke var(--dur-2) var(--uc-ease), stroke-width var(--dur-2) var(--uc-ease);
+}
+.uc-js .ss-chart.is-visible .ss-series.is-active { transition-delay: 200ms, 0ms, 0ms; }
+
+/* ------------------------------------------------------------
+   8. RESPONSIVE
+   ------------------------------------------------------------ */
+@media (max-width: 1100px) {
+  .ss-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1023px) {
+  .uc-spread__left,
+  .uc-spread__right { grid-column: 1 / -1; }
+  .uc-spread__right { padding-top: 40px; }
+  .uc-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* How it works: one stage per row, each on its own plate */
+  .saa-how__stages { grid-template-columns: minmax(0, 1fr); row-gap: 64px; }
+  .saa-stage,
+  .saa-stage:nth-child(n) { grid-row: auto; grid-column: 1; grid-template-rows: auto auto; row-gap: 32px; }
+  .saa-how__band { display: none; }
+  .saa-stage__art::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc((100% - 100vw) / 2);
+    background: var(--uc-plate);
+    z-index: -1;
+  }
+  .saa-stage__art { padding-block: 32px; }
+  .saa-how__link { display: none; }
+
+  .ss-dash__media,
+  .ss-dash__text { grid-column: 1 / -1; }
+  .ss-dash__text { margin-top: 32px; }
+  .uc-closing__text { grid-column: 1 / span 6; }
+  .uc-closing__figure { grid-column: 7 / span 6; }
+}
+
+@media (max-width: 767px) {
+  .uc-hero { aspect-ratio: 3 / 2; }
+  .uc-pillars { margin-top: 48px; padding-top: 24px; }
+  .uc-pillar { grid-column: 1 / -1; }
+  .uc-pillars { row-gap: 32px; }
+  .uc-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .uc-head .uc-label { text-align: left; }
+  .uc-figure .uc-caption { max-width: none; }
+  .uc-screen { grid-column: 1 / -1; }
+  .uc-closing__text,
+  .uc-closing__figure { grid-column: 1 / -1; }
+  .uc-closing__figure { margin-top: 48px; }
+  .uc-bleed .uc-figure__frame { aspect-ratio: 16 / 9; }
+  .uc-bleed figcaption { margin-top: 12px; }
+  .uc-next__title,
+  .uc-next__media { grid-column: 1 / -1; }
+  .uc-next__media { margin-top: 28px; }
+  .uc-next { padding-block: 28px 56px; }
+  .uc-next__top { margin-bottom: 28px; }
+  .uc-pair .uc-figure { grid-column: 1 / -1; }
+  .uc-pair { row-gap: 32px; }
+  .ss-panels { grid-template-columns: minmax(0, 1fr); row-gap: 56px; }
+  .ss-panel { padding-top: 20px; border-top: 1px solid var(--uc-rule); }
+  .ss-map, .ss-chart { max-width: 350px; }
+  .saa-stage__desc { max-width: none; }
+}
+
+/* ------------------------------------------------------------
+   9. REDUCED MOTION
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .uc-js .uc-reveal,
+  .uc-js .saa-how .saa-stage__text,
+  .uc-js .saa-how .saa-stage__art > *,
+  .uc-js .saa-how .saa-assist .saa-panel,
+  .uc-js .saa-how .saa-doc { opacity: 1; transform: none; transition: none; }
+  .uc-js .saa-how .saa-how__link path,
+  .uc-js .ss-chart .ss-series { stroke-dasharray: none; stroke-dashoffset: 0; transition: none; }
+  .uc-next__media img,
+  .saa-doc,
+  .saa-panel { transition: none; }
+  a.uc-next__card:hover .uc-next__media img { transform: none; }
+}

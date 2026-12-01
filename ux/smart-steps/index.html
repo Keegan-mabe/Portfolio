@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="museum">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Steps — Keegan O'Neill</title>
+  <meta name="description" content="Software for a smart insole. It tracks how a patient walks over time and shows clinicians what is changing.">
+  <link rel="stylesheet" href="../../css/museum.css">
+  <link rel="stylesheet" href="../../css/ux-case.css">
+  <script>document.documentElement.classList.add('uc-js');</script>
+</head>
+<body class="uc uc--ss">
+
+  <nav class="ex-nav">
+    <div class="ex-nav__inner">
+      <a href="../../index.html" class="ex-nav__mark">K.O.</a>
+
+      <button class="ex-nav__toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+
+      <ul class="ex-nav__links">
+        <li><a href="../../projects/index.html" class="ex-nav__link">Products</a></li>
+        <li><a href="../index.html" class="ex-nav__link" aria-current="page">UX</a></li>
+        <li><a href="../../VIZ/index.html" class="ex-nav__link">VIZ</a></li>
+        <li><a href="../../about/index.html" class="ex-nav__link">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Hero -->
+    <div class="uc-hero">
+      <img src="images/web/hero-1652.webp"
+           srcset="images/web/hero-960.webp 960w, images/web/hero-1600.webp 1600w, images/web/hero-1652.webp 1652w"
+           sizes="100vw" width="1652" height="922"
+           alt="A clinician reviewing a walking session in the Smart Steps dashboard"
+           fetchpriority="high" decoding="async">
+    </div>
+
+    <!-- Intro -->
+    <section class="uc-intro-block" aria-labelledby="title">
+      <div class="ex-shell">
+        <div class="uc-grid uc-spread">
+          <div class="uc-spread__left">
+            <p class="uc-marker">With Designables and the smart insole developer</p>
+            <h1 class="uc-h1" id="title">Smart Steps</h1>
+          </div>
+          <div class="uc-spread__right">
+            <p class="uc-intro">Software for a smart insole. It tracks how a patient walks over time and shows clinicians what is changing.</p>
+            <dl class="uc-meta">
+              <div><dt>Role</dt><dd>UI/UX, AI and development</dd></div>
+              <div><dt>Partners</dt><dd>Designables, smart insole developer</dd></div>
+              <div><dt>Year</dt><dd>2026</dd></div>
+              <div><dt>For</dt><dd>Healthcare professionals</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="uc-grid uc-pillars uc-reveal">
+          <div class="uc-pillar">
+            <h2 class="uc-label">The problem</h2>
+            <p class="uc-body">The insole records foot pressure from four sensors with every step. As raw numbers that is hard to interpret, and harder still when the question is how someone&rsquo;s walking changes over time.</p>
+          </div>
+          <div class="uc-pillar">
+            <h2 class="uc-label">What it does</h2>
+            <p class="uc-body">The software turns the data into a pressure map, sensor readings, pressure over time and AI-assisted insights, and keeps a history of each patient&rsquo;s sessions.</p>
+          </div>
+          <div class="uc-pillar">
+            <h2 class="uc-label">My part</h2>
+            <p class="uc-body">With Designables and the insole developer, I designed the interface and worked on the AI features and the development of the software.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- System -->
+    <section class="uc-section uc-reveal">
+      <div class="ex-shell">
+        <figure class="uc-figure">
+          <div class="uc-figure__frame uc-figure__frame--2x1">
+            <img src="images/web/system-workflow-1327.webp"
+                 srcset="images/web/system-workflow-960.webp 960w, images/web/system-workflow-1327.webp 1327w"
+                 sizes="(max-width: 1560px) 92vw, 1416px" width="1327" height="664" loading="lazy" decoding="async"
+                 alt="The Smart Steps system in three stages: the smart insole, data analysis and the clinical dashboard">
+          </div>
+          <figcaption class="uc-caption">The system, from insole to clinician: capture, analyze, review.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="uc-section">
+      <div class="ex-shell">
+        <div class="uc-grid ss-dash">
+          <div class="ss-dash__media uc-figure__frame uc-reveal">
+            <img class="uc-cover" src="images/web/dashboard-detail-892.webp" width="892" height="551" loading="lazy" decoding="async"
+                 alt="The Smart Steps dashboard on a monitor: pressure map, replay, four sensor readings, pressure over time, patient details and session history">
+          </div>
+          <div class="ss-dash__text uc-reveal">
+            <h2 class="uc-intro">The clinical dashboard</h2>
+            <p class="uc-body">One session on one screen. The pressure map and replay sit at the top, the four sensor readings and pressure over time below, and patient details and session history on the right.</p>
+            <div class="ss-principle">
+              <h3 class="uc-label">Principle</h3>
+              <p class="uc-small">Clear data visualization and navigation that doesn&rsquo;t need learning, so complex gait data is easier to interpret.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- From pressure to insight -->
+    <section class="uc-section" aria-labelledby="insight-title">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="insight-title">From pressure to insight.</h2>
+          <p class="uc-label">Illustrative breakdown, not a screenshot or clinical data.</p>
+        </header>
+
+        <div class="ss-panels" data-ss data-active="inside-toe">
+          <p class="uc-sr">Choose a sensor on the pressure map or in the readings to follow it through all four panels. The inside toe is shown by default.</p>
+          <p class="uc-sr" aria-live="polite" data-ss-status></p>
+
+          <!-- 1 Pressure map -->
+          <article class="ss-panel uc-reveal">
+            <header class="ss-panel__head">
+              <p class="uc-label">Where is the load?</p>
+              <h3 class="ss-panel__title">Pressure map</h3>
+              <p class="uc-caption">Load across the sole on a heat scale, with a replay of the walk.</p>
+            </header>
+            <div class="ss-map">
+              <svg viewBox="0 0 318 240" aria-hidden="true" focusable="false">
+                <defs>
+                  <clipPath id="insole-clip">
+                    <path transform="translate(111.4 5.4)" d="M39.6 0C63.8 0 79.2 19.8 81.4 50.6C83.6 81.4 77 105.6 72.6 132C68.2 160.6 72.6 182.6 70.4 204.6C68.2 224.4 55 233.2 39.6 233.2C22 233.2 11 222.2 11 202.4C11 180.4 17.6 160.6 15.4 134.2C13.2 110 0 88 0 57.2C0 22 17.6 0 39.6 0Z"/>
+                  </clipPath>
+                </defs>
+                <path transform="translate(111.4 5.4)" fill="#f3f3f1" d="M39.6 0C63.8 0 79.2 19.8 81.4 50.6C83.6 81.4 77 105.6 72.6 132C68.2 160.6 72.6 182.6 70.4 204.6C68.2 224.4 55 233.2 39.6 233.2C22 233.2 11 222.2 11 202.4C11 180.4 17.6 160.6 15.4 134.2C13.2 110 0 88 0 57.2C0 22 17.6 0 39.6 0Z"/>
+                <g class="ss-heat" clip-path="url(#insole-clip)">
+                  <g data-heat="outside-toe">
+                    <ellipse cx="171" cy="82" rx="26" ry="30" opacity="0.14"/>
+                    <ellipse cx="171" cy="82" rx="16" ry="19" opacity="0.28"/>
+                  </g>
+                  <g data-heat="inside-toe">
+                    <ellipse cx="143" cy="52" rx="44" ry="52" opacity="0.14"/>
+                    <ellipse cx="143" cy="52" rx="34" ry="40" opacity="0.28"/>
+                    <ellipse cx="143" cy="52" rx="25" ry="30" opacity="0.46"/>
+                    <ellipse cx="143" cy="52" rx="16" ry="20" opacity="0.7"/>
+                    <ellipse cx="143" cy="52" rx="8"  ry="10" opacity="1"/>
+                  </g>
+                  <g data-heat="inside-heel">
+                    <ellipse cx="141" cy="201" rx="12" ry="14" opacity="0.14"/>
+                  </g>
+                  <g data-heat="outside-heel"></g>
+                </g>
+                <path transform="translate(111.4 5.4)" fill="none" stroke="#000" stroke-width="1" d="M39.6 0C63.8 0 79.2 19.8 81.4 50.6C83.6 81.4 77 105.6 72.6 132C68.2 160.6 72.6 182.6 70.4 204.6C68.2 224.4 55 233.2 39.6 233.2C22 233.2 11 222.2 11 202.4C11 180.4 17.6 160.6 15.4 134.2C13.2 110 0 88 0 57.2C0 22 17.6 0 39.6 0Z"/>
+                <g class="ss-scale">
+                  <rect x="262" y="33"  width="8" height="28" opacity="1"/>
+                  <rect x="262" y="61"  width="8" height="28" opacity="0.7"/>
+                  <rect x="262" y="89"  width="8" height="28" opacity="0.46"/>
+                  <rect x="262" y="117" width="8" height="28" opacity="0.28"/>
+                  <rect x="262" y="145" width="8" height="28" opacity="0.14"/>
+                  <text x="278" y="45">High</text>
+                  <text x="278" y="170">Low</text>
+                </g>
+              </svg>
+              <button class="ss-sensor" style="left:44.97%;top:21.67%" data-sensor-button="inside-toe"   aria-pressed="true"  aria-label="Inside toe sensor"></button>
+              <button class="ss-sensor" style="left:53.77%;top:34.17%" data-sensor-button="outside-toe"  aria-pressed="false" aria-label="Outside toe sensor"></button>
+              <button class="ss-sensor" style="left:44.34%;top:83.75%" data-sensor-button="inside-heel"  aria-pressed="false" aria-label="Inside heel sensor"></button>
+              <button class="ss-sensor" style="left:51.26%;top:83.75%" data-sensor-button="outside-heel" aria-pressed="false" aria-label="Outside heel sensor"></button>
+            </div>
+          </article>
+
+          <!-- 2 Sensor readings -->
+          <article class="ss-panel uc-reveal">
+            <header class="ss-panel__head">
+              <p class="uc-label">How much, at each sensor?</p>
+              <h3 class="ss-panel__title">Sensor readings</h3>
+              <p class="uc-caption">The current pressure reading at each of the four sensors. The dashboard also shows its average and peak.</p>
+            </header>
+            <div class="ss-readings">
+              <div class="ss-readings__head uc-label" aria-hidden="true"><span>Sensor</span><span>Current reading</span></div>
+              <button class="ss-reading" data-reading="inside-heel"  aria-pressed="false" aria-label="Inside heel, current reading 9"><span class="ss-reading__label">Inside heel</span><span class="ss-reading__value">9</span></button>
+              <button class="ss-reading" data-reading="outside-heel" aria-pressed="false" aria-label="Outside heel, current reading 0"><span class="ss-reading__label">Outside heel</span><span class="ss-reading__value">0</span></button>
+              <button class="ss-reading is-active" data-reading="inside-toe" aria-pressed="true" aria-label="Inside toe, current reading 576"><span class="ss-reading__label">Inside toe</span><span class="ss-reading__value">576</span></button>
+              <button class="ss-reading" data-reading="outside-toe"  aria-pressed="false" aria-label="Outside toe, current reading 180"><span class="ss-reading__label">Outside toe</span><span class="ss-reading__value">180</span></button>
+            </div>
+          </article>
+
+          <!-- 3 Pressure over time -->
+          <article class="ss-panel uc-reveal">
+            <header class="ss-panel__head">
+              <p class="uc-label">How does it change?</p>
+              <h3 class="ss-panel__title">Pressure over time</h3>
+              <p class="uc-caption">All four sensors on one timeline, across the last 150 frames.</p>
+            </header>
+            <div class="ss-chart">
+              <svg viewBox="0 0 318 222" aria-hidden="true" focusable="false">
+                <text x="0" y="15">600</text>
+                <text x="0" y="105">300</text>
+                <text x="0" y="195">0</text>
+                <line class="ss-grid" x1="32" y1="10.5" x2="318" y2="10.5"/>
+                <line class="ss-grid" x1="32" y1="100.5" x2="318" y2="100.5"/>
+                <line class="ss-grid" x1="32" y1="190.5" x2="318" y2="190.5"/>
+                <g>
+                  <path class="ss-series" data-series="inside-heel"/>
+                  <path class="ss-series" data-series="outside-heel"/>
+                  <path class="ss-series" data-series="outside-toe"/>
+                  <path class="ss-series is-active" data-series="inside-toe"/>
+                </g>
+                <text x="32" y="217">Last 150 frames</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- 4 Insights and history -->
+          <article class="ss-panel uc-reveal">
+            <header class="ss-panel__head">
+              <p class="uc-label">What does it mean?</p>
+              <h3 class="ss-panel__title">Insights and history</h3>
+              <p class="uc-caption">AI-assisted notes in plain language, and earlier sessions to compare against.</p>
+            </header>
+            <div class="ss-insights">
+              <p class="uc-label">Insights</p>
+              <ul>
+                <li class="ss-insight" data-insight="inside-heel outside-heel">Heel pressure is evenly distributed</li>
+                <li class="ss-insight" data-insight="outside-toe">Higher forefoot loading detected</li>
+                <li class="ss-insight is-active" data-insight="inside-toe">Higher inside toe pressure detected</li>
+              </ul>
+              <hr>
+              <p class="uc-label">Sessions</p>
+              <ul>
+                <li class="ss-session is-current">Demo session</li>
+                <li class="ss-session">Baseline walk</li>
+                <li class="ss-session">Comparison</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware -->
+    <section class="uc-section uc-section--xl">
+      <div class="ex-shell">
+        <div class="uc-grid uc-pair">
+          <figure class="uc-figure uc-reveal">
+            <div class="uc-figure__frame">
+              <img src="images/web/insole-prototype-836.webp" width="836" height="471" loading="lazy" decoding="async"
+                   alt="The smart insole prototype with its four sensors and wiring">
+            </div>
+            <figcaption class="uc-caption">The insole prototype.</figcaption>
+          </figure>
+          <figure class="uc-figure uc-reveal">
+            <div class="uc-figure__frame">
+              <img src="images/web/treadmill-960.webp"
+                   srcset="images/web/treadmill-960.webp 960w, images/web/treadmill-1600.webp 1600w, images/web/treadmill-2400.webp 2400w"
+                   sizes="(max-width: 767px) 92vw, 46vw" width="2528" height="1696" loading="lazy" decoding="async"
+                   alt="The sensor module strapped to an ankle while walking on a treadmill">
+            </div>
+            <figcaption class="uc-caption">Testing on a treadmill.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Next project -->
+    <section class="uc-next" aria-label="Next project">
+      <div class="ex-shell">
+        <div class="uc-next__top">
+          <span>Next project</span>
+          <a class="uc-next__back" href="../index.html">All UX work&nbsp;&nbsp;&uarr;</a>
+        </div>
+        <div class="uc-grid uc-next__card">
+          <div class="uc-next__title">
+            <span class="uc-next__index">03 / 03</span>
+            <span class="uc-intro uc-next__name">Adaptive Recovery Wear</span>
+          </div>
+          <div class="uc-next__media">
+            <div class="uc-wordmark" aria-hidden="true"><b>ARW</b><span>Adaptive Recovery Wear</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="ex-foot">
+    <div class="ex-shell ex-foot__inner">
+      <span class="ex-annot ex-annot--ink">Keegan O&rsquo;Neill</span>
+      <span class="ex-annot">Industrial, product &amp; UX design</span>
+      <span class="ex-annot">2026</span>
+    </div>
+  </footer>
+
+  <script src="../../js/museum.js"></script>
+  <script src="../../js/ux-case.js"></script>
+</body>
+</html>
