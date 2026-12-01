@@ -14,6 +14,7 @@
           data-small="03"           nums at one third
           data-wide="05"            nums at a panorama's own ratio
           data-priority="01"        num to load eagerly
+          data-order="01 04 03 02"  optional: page order (rest follow)
           data-numbers="off">       hide the catalogue number in the UI
      </div>
 
@@ -141,6 +142,16 @@
     VARIANTS.forEach(function (name) {
       list(el, name).forEach(function (num) { assigned[num] = name; });
     });
+
+    /* Optional page order: data-order="01 04 03" puts those first, in
+       that order; anything not named follows in catalogue order. */
+    var order = list(el, 'order');
+    if (order.length) {
+      projects = projects.slice().sort(function (a, b) {
+        var ia = order.indexOf(a.num), ib = order.indexOf(b.num);
+        return (ia < 0 ? order.length : ia) - (ib < 0 ? order.length : ib);
+      });
+    }
 
     el.innerHTML = projects.map(function (project) {
       var variant = assigned[project.num] || 'standard';
