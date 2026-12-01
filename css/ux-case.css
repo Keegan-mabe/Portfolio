@@ -768,6 +768,135 @@ a.uc-next__card:focus-visible { outline-offset: 8px; }
 .uc-pair .uc-figure__frame img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ------------------------------------------------------------
+   6b. UX INDEX — Selected UX/UI work
+   ------------------------------------------------------------ */
+.ux-index__head { padding-block: 96px 56px; }
+.ux-index__title { grid-column: 5 / span 8; letter-spacing: -0.03em; }
+.ux-index__gallery { padding-bottom: 160px; }
+
+.ux-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: var(--uc-plate);
+}
+.ux-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-3) var(--uc-ease);
+}
+.ux-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--uc-fg);
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--uc-ease);
+  pointer-events: none;
+}
+
+.ux-arrow {
+  display: inline-block;
+  margin-left: 14px;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity var(--dur-2) var(--uc-ease), transform var(--dur-2) var(--uc-ease);
+}
+
+a.ux-feature:hover .ux-media img,
+a.ux-card:hover .ux-media img,
+a.ux-feature:focus-visible .ux-media img,
+a.ux-card:focus-visible .ux-media img { transform: scale(1.03); }
+a.ux-feature:hover .ux-media::after,
+a.ux-card:hover .ux-media::after { opacity: 0.04; }
+a.ux-feature:hover .ux-arrow,
+a.ux-card:hover .ux-arrow,
+a.ux-feature:focus-visible .ux-arrow,
+a.ux-card:focus-visible .ux-arrow { opacity: 1; transform: none; }
+a.ux-feature:focus-visible,
+a.ux-card:focus-visible { outline-offset: 8px; }
+
+/* Feature row: text in columns 1–4, picture in 5–12 */
+.ux-feature { align-items: stretch; }
+.ux-feature__text {
+  grid-column: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+.ux-feature__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--uc-rule);
+  font-size: var(--uc-small);
+  line-height: 1.45;
+  color: var(--uc-fg-3);
+}
+.ux-feature__bottom { display: flex; flex-direction: column; gap: 16px; }
+.ux-feature__title {
+  font-size: clamp(30px, 2.8vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: var(--fw-regular);
+}
+.ux-feature__summary { color: var(--uc-fg-2); max-width: 372px; }
+.ux-feature__media { grid-column: 5 / span 8; }
+
+/* Pair of cards */
+.ux-pair { margin-top: 96px; row-gap: 48px; }
+.ux-card { grid-column: span 6; display: flex; flex-direction: column; }
+.ux-card__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 18px;
+  border-top: 1px solid var(--uc-rule);
+}
+.ux-card__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.ux-card__title {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.006em;
+}
+.ux-card .uc-caption { max-width: none; }
+
+.uc-wordmark--sm b { font-size: clamp(40px, 3.9vw, 56px); letter-spacing: -0.03em; }
+.uc-wordmark--sm span { font-size: 8px; font-weight: var(--fw-medium); letter-spacing: 0.22em; }
+
+@media (max-width: 767px) {
+  .ux-index__head { padding-block: 40px 32px; }
+  .ux-index__title { grid-column: 1 / -1; }
+  .ux-index__gallery { padding-bottom: 96px; }
+  .ux-feature__text,
+  .ux-feature__media,
+  .ux-card { grid-column: 1 / -1; }
+  .ux-feature__media { order: -1; margin-bottom: 0; }
+  .ux-feature__text { gap: 16px; }
+  .ux-feature__meta { margin-top: 0; padding-top: 18px; }
+  .ux-feature__title { font-size: 18px; line-height: 1.4; font-weight: var(--fw-medium); letter-spacing: -0.006em; }
+  .ux-feature__summary { font-size: var(--uc-small); line-height: 1.45; max-width: none; }
+  .ux-feature__bottom { gap: 4px; }
+  .ux-pair { margin-top: 48px; }
+  .ux-arrow { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ux-media img, .ux-arrow { transition: none; }
+  a.ux-feature:hover .ux-media img,
+  a.ux-card:hover .ux-media img { transform: none; }
+}
+
+/* ------------------------------------------------------------
    7. MOTION
    ------------------------------------------------------------
    Content is visible by default. The .uc-js class (set by
