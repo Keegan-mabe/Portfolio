@@ -28,7 +28,7 @@
   <main>
 
     <!-- Hero: a render with the Claude sidebar beside it -->
-    <div class="uc-hero c2b-hero" role="img" aria-label="A product render lit as a soft studio scene, with the Claude2Blender sidebar showing a completed Environment match staged for review">
+    <div class="uc-hero c2b-hero" role="img" aria-label="A walnut and aluminium record player on a travertine plinth in late-afternoon window light, with the Claude2Blender sidebar showing the applied Environment match that set up the scene">
       <img class="c2b-hero__img" src="images/web/hero-2400.webp"
            srcset="images/web/hero-960.webp 960w, images/web/hero-1600.webp 1600w, images/web/hero-2400.webp 2400w"
            sizes="100vw" width="2400" height="1350" alt="" fetchpriority="high" decoding="async">
@@ -39,19 +39,24 @@
             <div class="bp__row bp__mute"><span class="bp__ico bp__ico--link"></span>Blender MCP connected &middot; port 9876</div>
             <div class="bp__label">Mode</div>
             <div class="bp__seg"><span>Material</span><span class="is-on">Environment</span><span>Composition</span></div>
-            <div class="bp__row bp__mute bp__allowed"><span class="bp__tri"></span>Allowed: Lighting, World, Backdrop</div>
+            <div class="bp__row bp__mute bp__allowed"><span class="bp__tri"></span>Allowed: Lighting, World, Backdrop, Camera</div>
             <div class="bp__label">Prompt</div>
-            <div class="bp__field">Match the lighting and background of this photo</div>
+            <div class="bp__field">Late-afternoon sun through a window onto a travertine plinth, sage limewash wall behind. Warm and quiet, shallow focus on the record.</div>
             <div class="bp__toggle is-on"><span class="bp__ico bp__ico--lock"></span>Preserve Geometry</div>
             <div class="bp__btn bp__btn--big"><span class="bp__sun bp__sun--sm"></span>Refine with Claude</div>
             <div class="bp__card">
-              <div class="bp__row"><span class="bp__ico bp__ico--check"></span>Completed<span class="bp__right">41s</span></div>
+              <div class="bp__row"><span class="bp__ico bp__ico--check"></span>Applied<span class="bp__right">48s</span></div>
               <div class="bp__card-title">Environment match</div>
-              <div class="bp__row bp__mute"><span class="bp__ico bp__ico--obj"></span>Base, Deck, Platter, Knob</div>
-              <div class="bp__row bp__mute"><span class="bp__ico bp__ico--time"></span>Staged for review</div>
-              <div class="bp__line">Large soft key upper left, 3:1 fill, cool rim</div>
-              <div class="bp__btns"><span class="bp__btn">Review Code</span><span class="bp__btn bp__btn--primary">Apply</span></div>
+              <div class="bp__lines">
+                <div class="bp__row bp__mute"><span class="bp__ico bp__ico--light"></span>Low warm sun through a window, cool fill</div>
+                <div class="bp__row bp__mute"><span class="bp__ico bp__ico--world"></span>Dim blue-grey sky for the shadows</div>
+                <div class="bp__row bp__mute"><span class="bp__ico bp__ico--plane"></span>Travertine plinth, sage limewash wall</div>
+                <div class="bp__row bp__mute"><span class="bp__ico bp__ico--cam"></span>85 mm, f/4, focus on the record</div>
+              </div>
+              <div class="bp__row bp__mute"><span class="bp__ico bp__ico--obj"></span>Base, Deck, Platter, Record, Tonearm</div>
+              <div class="bp__row"><span class="bp__ico bp__ico--check"></span>Applied</div>
             </div>
+            <div class="bp__btns"><span class="bp__btn">Undo</span><span class="bp__btn">Redo</span></div>
           </div>
         </div>
       </div>

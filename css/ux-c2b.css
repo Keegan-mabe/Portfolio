@@ -134,6 +134,17 @@ button.bp__btn--primary:hover:not(:disabled) { background: #5680c2; }
 .bp__ico--spin::before { content: ''; position: absolute; inset: 1px; border: 1.6px solid var(--b-mute); border-top-color: #e6e6e6; border-radius: 50%; animation: bp-spin 900ms linear infinite; }
 @keyframes bp-spin { to { transform: rotate(360deg); } }
 
+/* Scene-summary icons (light, world, backdrop, camera) as in the add-on's status card */
+.bp__lines { display: flex; flex-direction: column; gap: 2px; font-size: 11px; }
+.bp__lines .bp__row { min-height: 16px; }
+.bp__ico--light::before { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #e8c25a; }
+.bp__ico--light::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px dashed #e8c25a; }
+.bp__ico--world::before { content: ''; position: absolute; inset: 1px; border: 1.4px solid #6aa8f0; border-radius: 50%; }
+.bp__ico--world::after { content: ''; position: absolute; left: 1px; right: 1px; top: 5.3px; height: 1.4px; background: #6aa8f0; }
+.bp__ico--plane::before { content: ''; position: absolute; left: 1px; right: 1px; top: 3px; bottom: 3px; border: 1.4px solid #f2a24b; transform: skewX(-20deg); }
+.bp__ico--cam::before { content: ''; position: absolute; left: 1px; top: 3px; width: 7px; height: 6px; border: 1.4px solid var(--b-mute); border-radius: 1px; }
+.bp__ico--cam::after { content: ''; position: absolute; right: 0; top: 4px; border-right: 3px solid var(--b-mute); border-top: 2px solid transparent; border-bottom: 2px solid transparent; }
+
 .bp__allow { display: flex; flex-wrap: wrap; gap: 3px; }
 .bp__allow span { padding: 2px 7px; border-radius: 3px; background: var(--b-widget); color: var(--b-mute); font-size: 10.5px; }
 .bp__allow span.is-on { background: var(--b-blue); color: #fff; }

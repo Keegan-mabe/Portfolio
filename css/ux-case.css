@@ -1755,6 +1755,8 @@ a.ux-card:is(:hover, :focus-visible, .is-on) .hc-ad--warn::before { opacity: 0; 
 .uc-wordmark--icon svg { width: clamp(72px, 9vw, 128px); height: auto; }
 
 /* Index thumbnail for Claude2Blender: the render with the real sidebar on it */
+/* 3:2 crop of a 16:9 render: keep the record player clear of the sidebar */
+.ux-media--c2b img { object-position: 15% 50%; }
 .ux-media--c2b .ux-c2b-panel {
   position: absolute;
   left: 6%;
