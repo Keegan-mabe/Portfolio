@@ -52,8 +52,11 @@
 .home-sec:first-child { padding-top: var(--s-6); }
 .home-sec + .home-sec { padding-top: var(--s-8); }
 
-/* No section heads: the switch already names what leads */
+/* No head on the leading section: the switch already names it.
+   The second section gets one quiet word where the work changes. */
 .home-sec .ex-work__grid { margin-top: 0; }
+.home-divider { display: none; margin-bottom: var(--s-6); }
+.home-sec + .home-sec .home-divider { display: flex; }
 
 /* ---- UI/UX grid ---------------------------------------------- */
 .home-ux {
