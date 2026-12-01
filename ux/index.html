@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../css/museum.css">
   <link rel="stylesheet" href="../css/ux-case.css">
   <link rel="stylesheet" href="../css/ux-hush.css">
+  <link rel="stylesheet" href="../css/ux-c2b.css">
   <script>
     /* Dev theme switch — ?theme=classic opens the previous UX page. */
     if (new URLSearchParams(location.search).get('theme') === 'classic') {
@@ -118,7 +119,25 @@
         <div class="uc-grid ux-pair">
           <!-- Claude2Blender -->
           <a class="ux-card uc-reveal" href="claude2blender/index.html">
-            <div class="ux-media">
+            <div class="ux-media ux-media--c2b">
+              <div class="ux-c2b-panel" aria-hidden="true">
+                <div class="bp">
+                  <div class="bp__head"><span class="bp__chev"></span><span class="bp__sun"></span>Claude2Blender</div>
+                  <div class="bp__body">
+                    <div class="bp__row bp__mute"><span class="bp__ico bp__ico--link"></span>Blender MCP connected &middot; port 9876</div>
+                    <div class="bp__label">Mode</div>
+                    <div class="bp__seg"><span>Material</span><span class="is-on">Environment</span><span>Composition</span></div>
+                    <div class="bp__label">Prompt</div>
+                    <div class="bp__field">Match the lighting and background of this photo</div>
+                    <div class="bp__btn bp__btn--big"><span class="bp__sun bp__sun--sm"></span>Refine with Claude</div>
+                    <div class="bp__card">
+                      <div class="bp__row"><span class="bp__ico bp__ico--check"></span>Completed<span class="bp__right">41s</span></div>
+                      <div class="bp__card-title">Environment match</div>
+                      <div class="bp__row bp__mute"><span class="bp__ico bp__ico--time"></span>Staged for review</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
               <img src="claude2blender/images/web/hero-960.webp"
                    srcset="claude2blender/images/web/hero-960.webp 960w, claude2blender/images/web/hero-1600.webp 1600w"
                    sizes="(max-width: 767px) 92vw, 46vw" width="1600" height="900"
