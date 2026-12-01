@@ -76,14 +76,175 @@
     </section>
 
     <!-- System -->
-    <section class="uc-section uc-reveal">
+    <section class="uc-section">
       <div class="ex-shell">
         <figure class="uc-figure">
-          <div class="uc-figure__frame uc-figure__frame--2x1">
-            <img src="images/web/system-workflow-1327.webp"
-                 srcset="images/web/system-workflow-960.webp 960w, images/web/system-workflow-1327.webp 1327w"
-                 sizes="(max-width: 1560px) 92vw, 1416px" width="1327" height="664" loading="lazy" decoding="async"
-                 alt="The Smart Steps system in three stages: the smart insole, data analysis and the clinical dashboard">
+          <!-- System workflow, rebuilt from the original graphic. Drawn at
+               1295 × 628 and scaled to its column by ux-case.js. -->
+          <div class="ssw" data-ssw>
+            <div class="ssw__canvas" role="img" aria-label="The Smart Steps system in three stages. 01 Smart insole: captures walking patterns. 02 Data analysis: tracks changes over time. 03 Clinical dashboard: supports professional review.">
+
+              <div class="ssw__label" aria-hidden="true">Smart Steps / System workflow</div>
+              <div class="ssw__count" aria-hidden="true">01 &mdash; 03</div>
+
+              <!-- 01 Smart insole -->
+              <div class="ssw-stage ssw-stage--1">
+                <div class="ssw-card" aria-hidden="true">
+                  <span class="ssw-card__num">01</span>
+                  <span class="ssw-card__title">Smart insole</span>
+                  <img class="ssw-insole" src="images/web/insole-cutout.webp" width="474" height="535" alt="" loading="lazy" decoding="async">
+                </div>
+                <p class="ssw-stage__caption" aria-hidden="true">Captures walking patterns</p>
+              </div>
+
+              <div class="ssw-link ssw-link--1" aria-hidden="true"><i></i><b></b></div>
+
+              <!-- 02 Data analysis -->
+              <div class="ssw-stage ssw-stage--2">
+                <div class="ssw-card">
+                  <span class="ssw-card__num" aria-hidden="true">02</span>
+                  <span class="ssw-card__title" aria-hidden="true">Data analysis</span>
+
+                  <div class="ssw-tile ssw-map" aria-hidden="true">
+                    <span class="ssw-tile__label">Foot pressure map</span>
+                    <svg class="ssw-foot" viewBox="0 0 100 250"><use href="#ssw-foot"/></svg>
+                    <span class="ssw-scale"></span>
+                    <span class="ssw-scale__hi">High</span>
+                    <span class="ssw-scale__lo">Low</span>
+                  </div>
+
+                  <button class="ssw-tile ssw-sensor ssw-sensor--a" type="button" data-ssw-sensor="ih" aria-label="Inside heel, 9">
+                    <span class="ssw-sensor__name">Inside Heel</span>
+                    <span class="ssw-sensor__value">9</span>
+                    <svg class="ssw-spark" viewBox="0 0 80 22" preserveAspectRatio="none"><path data-ssw-spark="ih"/></svg>
+                  </button>
+                  <button class="ssw-tile ssw-sensor ssw-sensor--b" type="button" data-ssw-sensor="it" aria-label="Inside toe, 576">
+                    <span class="ssw-sensor__name">Inside Toe</span>
+                    <span class="ssw-sensor__value">576</span>
+                    <svg class="ssw-spark" viewBox="0 0 80 22" preserveAspectRatio="none"><path data-ssw-spark="it"/></svg>
+                  </button>
+                  <button class="ssw-tile ssw-sensor ssw-sensor--c" type="button" data-ssw-sensor="oh" aria-label="Outside heel, 0">
+                    <span class="ssw-sensor__name">Outside Heel</span>
+                    <span class="ssw-sensor__value">0</span>
+                    <svg class="ssw-spark" viewBox="0 0 80 22" preserveAspectRatio="none"><path data-ssw-spark="oh"/></svg>
+                  </button>
+                  <button class="ssw-tile ssw-sensor ssw-sensor--d" type="button" data-ssw-sensor="ot" aria-label="Outside toe, 180">
+                    <span class="ssw-sensor__name">Outside Toe</span>
+                    <span class="ssw-sensor__value">180</span>
+                    <svg class="ssw-spark" viewBox="0 0 80 22" preserveAspectRatio="none"><path data-ssw-spark="ot"/></svg>
+                  </button>
+
+                  <span class="ssw-chart__label" aria-hidden="true">Pressure over time</span>
+                  <svg class="ssw-chart" viewBox="0 0 346 116" aria-hidden="true">
+                    <g class="ssw-chart__axis">
+                      <text x="0" y="6">600</text><text x="0" y="30">450</text><text x="0" y="54">300</text><text x="0" y="78">150</text><text x="10" y="101">0</text>
+                      <line x1="27.5" y1="0" x2="27.5" y2="98"/>
+                    </g>
+                    <g class="ssw-chart__lines">
+                      <path data-ssw-series="ih"/><path data-ssw-series="oh"/><path data-ssw-series="ot"/><path data-ssw-series="it"/>
+                    </g>
+                    <line class="ssw-chart__base" x1="28" y1="98.5" x2="346" y2="98.5"/>
+                  </svg>
+                  <div class="ssw-legend">
+                    <button type="button" data-ssw-sensor="ih" aria-label="Show inside heel">Inside Heel</button>
+                    <button type="button" data-ssw-sensor="oh" aria-label="Show outside heel">Outside Heel</button>
+                    <button type="button" data-ssw-sensor="it" aria-label="Show inside toe">Inside Toe</button>
+                    <button type="button" data-ssw-sensor="ot" aria-label="Show outside toe">Outside Toe</button>
+                  </div>
+                </div>
+                <p class="ssw-stage__caption" aria-hidden="true">Tracks changes over time</p>
+              </div>
+
+              <div class="ssw-link ssw-link--2" aria-hidden="true"><i></i><b></b></div>
+
+              <!-- 03 Clinical dashboard -->
+              <div class="ssw-stage ssw-stage--3">
+                <div class="ssw-card">
+                  <span class="ssw-card__num" aria-hidden="true">03</span>
+                  <span class="ssw-card__title" aria-hidden="true">Clinical dashboard</span>
+
+                  <div class="ssw-app">
+                    <div class="ssw-app__head" aria-hidden="true">
+                      <span class="ssw-app__logo"><i></i><i></i><i></i></span>
+                      <span class="ssw-app__brand"><b>SmartStep</b><span>Gait Analysis</span></span>
+                      <span class="ssw-app__search">Search patients or sessions&hellip;</span>
+                    </div>
+
+                    <ul class="ssw-app__nav" aria-hidden="true">
+                      <li class="is-current"><i class="ssw-ico ssw-ico--bars"></i>Dashboard</li>
+                      <li><i class="ssw-ico ssw-ico--people"></i>Patients</li>
+                      <li><i class="ssw-ico ssw-ico--check"></i>Sessions</li>
+                      <li><i class="ssw-ico ssw-ico--doc"></i>Reports</li>
+                      <li><i class="ssw-ico ssw-ico--compare"></i>Compare</li>
+                      <li><i class="ssw-ico ssw-ico--gear"></i>Settings</li>
+                    </ul>
+
+                    <div class="ssw-app__session">
+                      <span class="ssw-app__title" aria-hidden="true">Demo Session</span>
+                      <span class="ssw-app__live" aria-hidden="true">Live Demo</span>
+                      <svg class="ssw-foot ssw-foot--sm" viewBox="0 0 100 250" aria-hidden="true"><use href="#ssw-foot"/></svg>
+                      <span class="ssw-scale ssw-scale--sm" aria-hidden="true"></span>
+                      <ul class="ssw-app__insights" aria-hidden="true">
+                        <li>Heel pressure is evenly distributed</li>
+                        <li>Higher forefoot loading detected</li>
+                        <li>Higher inside toe pressure detected</li>
+                      </ul>
+                      <div class="ssw-replay">
+                        <span class="ssw-replay__label" aria-hidden="true">Replay</span>
+                        <span class="ssw-replay__time" aria-hidden="true">01:29:49.515</span>
+                        <span class="ssw-replay__pos" aria-hidden="true" data-ssw-pos>0:34 / 0:58</span>
+                        <span class="ssw-replay__track" aria-hidden="true"><span data-ssw-fill></span></span>
+                        <span class="ssw-replay__back" aria-hidden="true">&ndash;</span>
+                        <button class="ssw-replay__play" type="button" data-ssw-play aria-label="Play the replay preview"><i></i></button>
+                        <span class="ssw-replay__speeds" aria-hidden="true"><span>0.25x</span><span>0.5x</span><span class="is-on">1x</span><span>2x</span></span>
+                      </div>
+                    </div>
+
+                    <div class="ssw-app__tiles" aria-hidden="true">
+                      <div class="ssw-stat" data-ssw-stat="ih"><span class="ssw-sensor__name">Inside Heel</span><b>9</b><i style="--fill:22%"></i><small>Avg 42 &middot; Peak 494</small></div>
+                      <div class="ssw-stat" data-ssw-stat="oh"><span class="ssw-sensor__name">Outside Heel</span><b>0</b><i style="--fill:100%"></i><small>Avg 85 &middot; Peak 586</small></div>
+                      <div class="ssw-stat" data-ssw-stat="it"><span class="ssw-sensor__name">Inside Toe</span><b>576</b><i style="--fill:100%"></i><small>Avg 193 &middot; Peak 603</small></div>
+                    </div>
+                  </div>
+                </div>
+                <p class="ssw-stage__caption" aria-hidden="true">Supports professional review</p>
+              </div>
+
+              <!-- Shared foot heat map -->
+              <svg width="0" height="0" class="ssw-defs" aria-hidden="true" focusable="false">
+                <defs>
+                  <clipPath id="ssw-foot-clip">
+                    <path d="M46 48C70 46 88 62 88 98C88 130 76 156 74 184C72 214 64 244 46 245C28 246 20 224 22 198C24 172 12 150 10 118C8 80 22 50 46 48Z"/>
+                    <ellipse cx="71" cy="37" rx="15" ry="19"/>
+                    <ellipse cx="51" cy="34" rx="9" ry="11"/>
+                    <ellipse cx="36" cy="39" rx="8" ry="10"/>
+                    <ellipse cx="24" cy="47" rx="7" ry="9"/>
+                    <ellipse cx="15" cy="59" rx="6" ry="8"/>
+                  </clipPath>
+                  <filter id="ssw-heat-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+                  <radialGradient id="ssw-hot">
+                    <stop offset="0" stop-color="#e3121b"/><stop offset="0.28" stop-color="#f7a21b"/><stop offset="0.5" stop-color="#d9e021"/><stop offset="0.72" stop-color="#3ed3c3"/><stop offset="1" stop-color="#3ed3c3" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="ssw-warm">
+                    <stop offset="0" stop-color="#46d9c9"/><stop offset="1" stop-color="#46d9c9" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="ssw-base" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#4f8ff7"/><stop offset="1" stop-color="#5a9bf8"/>
+                  </linearGradient>
+                  <g id="ssw-foot">
+                    <g clip-path="url(#ssw-foot-clip)">
+                      <rect width="100" height="250" fill="url(#ssw-base)"/>
+                      <g filter="url(#ssw-heat-blur)">
+                        <ellipse cx="74" cy="34" rx="20" ry="24" fill="#86bcfb"/>
+                        <ellipse cx="50" cy="128" rx="40" ry="62" fill="url(#ssw-warm)" opacity="0.85"/>
+                        <ellipse cx="38" cy="96" rx="31" ry="35" fill="url(#ssw-hot)"/>
+                        <ellipse cx="46" cy="218" rx="24" ry="26" fill="#3b7bf0" opacity="0.75"/>
+                      </g>
+                    </g>
+                  </g>
+                </defs>
+              </svg>
+            </div>
           </div>
           <figcaption class="uc-caption">The system, from insole to clinician: capture, analyze, review.</figcaption>
         </figure>

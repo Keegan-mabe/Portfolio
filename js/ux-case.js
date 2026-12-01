@@ -128,6 +128,125 @@
   }
 
   /* ============================================================
+     SMART STEPS — system workflow
+     ============================================================ */
+  var ssw = document.querySelector('[data-ssw]');
+
+  if (ssw) {
+    var canvas = ssw.querySelector('.ssw__canvas');
+    var stages = ssw.querySelectorAll('.ssw-stage');
+    var STAGE_W = [327, 412, 395];
+
+    /* Drawn at 1295 px; zoomed to the column, or stacked on phones */
+    function fitWorkflow() {
+      var w = ssw.clientWidth;
+      var stacked = w < 700;
+      ssw.classList.toggle('is-stacked', stacked);
+      if (stacked) {
+        canvas.style.zoom = '';
+        stages.forEach(function (s, i) {
+          s.style.zoom = Math.min(1.1, (w - 40) / STAGE_W[i]).toFixed(4);
+        });
+      } else {
+        stages.forEach(function (s) { s.style.zoom = ''; });
+        canvas.style.zoom = (w / 1295).toFixed(4);
+      }
+    }
+    fitWorkflow();
+    onResize(fitWorkflow);
+
+    /* The chart reproduces the look of the original's pressure trace:
+       a quiet baseline with bursts of load. Seeded, so it is the same
+       on every visit. Illustrative, not recorded data. */
+    var seed = 7;
+    var rand = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    var N = 140;
+    var PROFILE = {
+      ih: { base: 30, noise: 70,  bursts: 9, peak: 250 },
+      oh: { base: 20, noise: 40,  bursts: 7, peak: 560 },
+      it: { base: 25, noise: 50,  bursts: 7, peak: 600 },
+      ot: { base: 60, noise: 80,  bursts: 8, peak: 220 }
+    };
+    var data = {};
+    Object.keys(PROFILE).forEach(function (k) {
+      var p = PROFILE[k];
+      var v = [];
+      for (var i = 0; i < N; i++) v.push(p.base + rand() * p.noise);
+      for (var b = 0; b < p.bursts; b++) {
+        var at = Math.floor(rand() * (N - 12)) + 2;
+        var len = 2 + Math.floor(rand() * 6);
+        var top = p.peak * (0.55 + rand() * 0.45);
+        for (var j = 0; j < len + 6; j++) {
+          /* soft shoulders, a slightly uneven top */
+          var t = j < 3 ? Math.sin(((j + 1) / 4) * Math.PI / 2) :
+                  j > len + 2 ? Math.sin(((len + 6 - j) / 4) * Math.PI / 2) : 0.92 + rand() * 0.08;
+          if (at + j < N) v[at + j] = Math.max(v[at + j], top * t);
+        }
+      }
+      data[k] = v;
+    });
+
+    /* Smoothed with a Catmull-Rom spline, as charting libraries do */
+    function line(v, x0, w, h, max) {
+      var pts = v.map(function (y, i) {
+        return [x0 + (i / (v.length - 1)) * w, h - (Math.min(y, max) / max) * h];
+      });
+      var f = function (n) { return n.toFixed(1); };
+      var d = 'M' + f(pts[0][0]) + ' ' + f(pts[0][1]);
+      for (var i = 0; i < pts.length - 1; i++) {
+        var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        var c1y = Math.min(h, Math.max(0, p1[1] + (p2[1] - p0[1]) / 6));
+        var c2y = Math.min(h, Math.max(0, p2[1] - (p3[1] - p1[1]) / 6));
+        d += 'C' + f(p1[0] + (p2[0] - p0[0]) / 6) + ' ' + f(c1y) + ' ' +
+             f(p2[0] - (p3[0] - p1[0]) / 6) + ' ' + f(c2y) + ' ' + f(p2[0]) + ' ' + f(p2[1]);
+      }
+      return d;
+    }
+    ssw.querySelectorAll('[data-ssw-series]').forEach(function (p) {
+      p.setAttribute('d', line(data[p.dataset.sswSeries], 29, 315, 98, 600));
+      p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 2);
+    });
+    ssw.querySelectorAll('[data-ssw-spark]').forEach(function (p) {
+      var v = data[p.dataset.sswSpark].slice(-36);
+      var max = Math.max.apply(null, v) || 1;
+      p.setAttribute('d', line(v, 0, 80, 20, max));
+      p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 2);
+    });
+
+    /* One sensor, followed through tile, trace, legend and dashboard */
+    var sensorEls = ssw.querySelectorAll('[data-ssw-sensor]');
+    var traceEls = ssw.querySelectorAll('[data-ssw-series]');
+    var statEls = ssw.querySelectorAll('[data-ssw-stat]');
+    function focusSensor(key) {
+      if (key) ssw.dataset.active = key; else delete ssw.dataset.active;
+      sensorEls.forEach(function (el) {
+        var on = el.dataset.sswSensor === key;
+        el.classList.toggle('is-active', on);
+        el.setAttribute('aria-pressed', String(on));
+      });
+      traceEls.forEach(function (el) {
+        var on = el.dataset.sswSeries === key;
+        el.classList.toggle('is-active', on);
+        if (on) el.parentNode.appendChild(el);
+      });
+      statEls.forEach(function (el) { el.classList.toggle('is-active', el.dataset.sswStat === key); });
+    }
+    sensorEls.forEach(function (el) {
+      var key = el.dataset.sswSensor;
+      el.setAttribute('aria-pressed', 'false');
+      el.addEventListener('mouseenter', function () { focusSensor(key); });
+      el.addEventListener('focus', function () { focusSensor(key); });
+      el.addEventListener('click', function () {
+        focusSensor(ssw.dataset.active === key && el.matches(':focus-visible') ? null : key);
+      });
+      el.addEventListener('mouseleave', function () { if (document.activeElement !== el) focusSensor(null); });
+      el.addEventListener('blur', function () { focusSensor(null); });
+    });
+
+    reveal(ssw);
+  }
+
+  /* ============================================================
      ADAPTIVE RECOVERY WEAR — password gate
      There is no password yet and nothing leaves the page: every
      attempt gets the same answer, after a short check.
