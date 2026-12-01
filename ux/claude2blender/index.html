@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Claude2Blender — Keegan O'Neill</title>
-  <meta name="description" content="A Blender add-on I designed and built: show Claude a reference photo and it rebuilds the material, lighting or camera as a real, editable scene, staged for review.">
+  <meta name="description" content="A Claude assistant inside Blender that I designed and built. Prompt anything from one selected material to a full animation, then review and apply it as one undo step.">
   <link rel="stylesheet" href="../../css/museum.css">
   <link rel="stylesheet" href="../../css/ux-case.css">
   <link rel="stylesheet" href="../../css/ux-c2b.css">
@@ -66,7 +66,7 @@
             <h1 class="uc-h1" id="title">Claude2Blender</h1>
           </div>
           <div class="uc-spread__right">
-            <p class="uc-intro">A sidebar inside Blender for working with Claude. Show it a reference photo and it rebuilds the material, lighting or camera angle as a real, editable scene.</p>
+            <p class="uc-intro">Claude, inside Blender. Type what you want, from changing one selected material to setting up a whole animation, and review it before it touches your scene.</p>
             <dl class="uc-meta">
               <div><dt>Role</dt><dd>Design and development</dd></div>
               <div><dt>Built with</dt><dd>Blender Python, Claude Code</dd></div>
@@ -79,11 +79,11 @@
         <div class="uc-grid uc-pillars uc-reveal">
           <div class="uc-pillar">
             <h2 class="uc-label">Why I built it</h2>
-            <p class="uc-body">Matching a render to a reference means a lot of small changes to lights, materials and the camera. Claude could already reach Blender through an MCP server, but only from a separate chat app, away from the scene.</p>
+            <p class="uc-body">A lot of Blender work is small, fiddly steps across menus and node editors. Claude could already reach Blender through an MCP server, but only from a separate chat app, away from your selection and the viewport.</p>
           </div>
           <div class="uc-pillar">
             <h2 class="uc-label">What it does</h2>
-            <p class="uc-body">Select an object, add a reference and press Generate. Claude&rsquo;s change waits in the sidebar until you preview it and press Apply, and every change can be undone.</p>
+            <p class="uc-body">Select something, type a prompt and press Generate. Claude writes the Blender Python for it, and the change waits until you preview it and press Apply. Match modes can also rebuild a material, lighting or camera from a photo.</p>
           </div>
           <div class="uc-pillar">
             <h2 class="uc-label">My part</h2>
@@ -97,20 +97,20 @@
     <section class="uc-section" aria-labelledby="how-title">
       <div class="ex-shell">
         <header class="uc-head">
-          <h2 class="uc-intro" id="how-title">From reference to scene</h2>
+          <h2 class="uc-intro" id="how-title">From prompt to scene</h2>
           <p class="uc-label">How one request travels, verified against the add-on&rsquo;s code</p>
         </header>
         <ol class="c2b-flow" data-c2b-flow>
           <li class="c2b-step">
             <span class="c2b-step__num">01</span>
-            <h3 class="c2b-step__word">Reference</h3>
-            <p class="c2b-step__desc">You pick a mode, select the parts and add a photo of the look you want.</p>
+            <h3 class="c2b-step__word">Prompt</h3>
+            <p class="c2b-step__desc">You select what to change, type what you want and, if it helps, add a reference photo.</p>
             <div class="c2b-step__art"><img src="images/web/ref-studio-480.webp" width="480" height="480" alt="" loading="lazy"><span class="c2b-tagline">studio.png &middot; Environment</span></div>
           </li>
           <li class="c2b-step">
             <span class="c2b-step__num">02</span>
             <h3 class="c2b-step__word">Claude</h3>
-            <p class="c2b-step__desc">Blender runs your own Claude Code in the background. Claude sees the photo and the scene, and can only read.</p>
+            <p class="c2b-step__desc">Blender runs your own Claude Code in the background. Claude sees your prompt, the scene and any photos, and can only read.</p>
             <div class="c2b-step__art c2b-step__art--code" aria-hidden="true">
               <pre><span class="c-k">request</span>  prompt, mode, selection,
          faces, scene, references
@@ -136,7 +136,7 @@
           <li class="c2b-step">
             <span class="c2b-step__num">04</span>
             <h3 class="c2b-step__word">Scene</h3>
-            <p class="c2b-step__desc">Real lights, a studio world and a backdrop, built around your product and kept in History.</p>
+            <p class="c2b-step__desc">The change lands as real, editable Blender data, here a studio lighting setup, and is kept in History.</p>
             <div class="c2b-step__art"><img src="images/web/env-studio-960.webp" width="960" height="600" alt="" loading="lazy"></div>
           </li>
         </ol>
@@ -148,7 +148,7 @@
       <div class="ex-shell">
         <header class="uc-head">
           <h2 class="uc-intro" id="demo-title">Pick a reference.</h2>
-          <p class="uc-label">A simulation for this portfolio. The renders were made in Blender with the add-on&rsquo;s own studio helpers.</p>
+          <p class="uc-label">One example, Environment mode, simulated for this portfolio. The renders were made in Blender with the add-on&rsquo;s own studio helpers.</p>
         </header>
 
         <div class="c2b-demo" data-c2b-demo>
@@ -286,7 +286,7 @@
         <div class="uc-grid">
           <div class="uc-closing__text uc-reveal">
             <h2 class="uc-label">Where it is now</h2>
-            <p class="uc-intro">Version 0.5, with Material, Environment and Composition matching.</p>
+            <p class="uc-intro">Version 0.5. Prompt for anything, or use the Material, Environment and Composition match modes.</p>
             <p class="uc-body">It runs on your own Claude subscription through the official CLI, so there&rsquo;s no separate API key. The automated tests pass headless on Blender 4.2 LTS and 5.3.</p>
           </div>
           <div class="uc-closing__figure uc-figure__frame uc-figure__frame--3x2 uc-reveal">
