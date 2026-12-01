@@ -65,8 +65,20 @@
 .home-sections { display: flex; flex-direction: column; }
 .home-sec,
 .home-sec.ex-work { padding: 0; }
-.home-sec:first-child { padding-top: var(--s-8); }
-.home-sec + .home-sec { padding-top: clamp(120px, 13.9vw, 200px); }
+.home-sec:first-child { padding-top: var(--s-6); }
+.home-sec + .home-sec { padding-top: var(--s-8); }
+
+/* No section heads: the switch already names what leads */
+.home-sec .ex-work__grid { margin-top: 0; }
+
+/* ---- UI/UX grid ---------------------------------------------- */
+.home-ux {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--s-7);
+}
+.home-ux .ux-card { grid-column: auto; }
 .home-sections + .ex-shell { padding-top: var(--s-8); }
 
 .home-sec.is-entering {
@@ -77,58 +89,6 @@
   to   { opacity: 1; transform: none; }
 }
 
-.home-head {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  column-gap: var(--col-gap);
-  align-items: end;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--rule);
-}
-.home-head__num {
-  grid-column: 1 / span 1;
-  align-self: start;
-  padding-top: 0.9em;
-  font-size: 14px;
-  color: #fa5000;
-}
-.home-head__title {
-  grid-column: 2 / span 8;
-  margin: 0;
-  font-size: clamp(56px, 7.8vw, 112px);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-}
-.home-head__side {
-  grid-column: 10 / span 3;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  font-size: 14px;
-  line-height: 1.45;
-  color: #3c3e3b;
-}
-.home-head__side b { font-weight: 400; color: #767676; }
-
-/* The existing work grid keeps its own spacing below the head */
-.home-sec .ex-work__grid { margin-top: 56px; }
-
-/* ---- UI/UX grid ---------------------------------------------- */
-.home-ux {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--grid-gap);
-  row-gap: var(--s-7);
-  margin-top: 56px;
-}
-.home-ux .ux-card { grid-column: auto; }
-
-/* ---- Smaller screens ----------------------------------------- */
-@media (max-width: 1024px) {
-  .home-head__title { grid-column: 2 / span 11; }
-  .home-head__side { grid-column: 2 / span 11; flex-direction: row; justify-content: space-between; margin-top: 20px; }
-}
 
 @media (max-width: 768px) {
   .home-lead { flex-wrap: wrap; gap: var(--s-3) var(--s-4); }
@@ -136,14 +96,7 @@
   .home-lead__switch { margin-left: auto; }
   .home-lead__switch button { min-width: 88px; }
 
-  .home-head { display: block; }
-  .home-head__num { display: block; padding: 0 0 12px; }
-  .home-head__title { font-size: clamp(44px, 12vw, 64px); }
-  .home-head__side { flex-direction: column; gap: 8px; margin-top: 20px; }
-
   .home-ux { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); }
-  .home-ux,
-  .home-sec .ex-work__grid { margin-top: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
