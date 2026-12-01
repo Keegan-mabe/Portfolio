@@ -84,31 +84,4 @@
   wrap.addEventListener('animationend', function (e) {
     if (e.target.parentNode === wrap) e.target.classList.remove('is-entering');
   });
-
-  /* Fit the fixed 660px SAA / Smart Steps compositions to their cards. */
-  var thumbs = document.querySelectorAll('.home-thumb');
-  function fit() {
-    Array.prototype.forEach.call(thumbs, function (t) {
-      var w = t.clientWidth;
-      if (w) t.style.setProperty('--thumb-scale', Math.min(1, w / 700).toFixed(3));
-    });
-  }
-  var hoverReady = false;
-  function fitThenEase() {
-    fit();
-    if (hoverReady) return;
-    hoverReady = true;
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        Array.prototype.forEach.call(thumbs, function (t) { t.classList.add('is-fit'); });
-      });
-    });
-  }
-  if ('ResizeObserver' in window) {
-    var ro = new ResizeObserver(fitThenEase);
-    Array.prototype.forEach.call(thumbs, function (t) { ro.observe(t); });
-  } else {
-    fitThenEase();
-    window.addEventListener('resize', fit);
-  }
 }());

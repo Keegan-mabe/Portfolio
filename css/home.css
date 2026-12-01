@@ -124,55 +124,6 @@
 }
 .home-ux .ux-card { grid-column: auto; }
 
-/* SAA and Smart Steps thumbnails: a fixed 660 x 440 composition,
-   scaled to the card by js/home.js (--thumb-scale). */
-.home-thumb { --thumb-scale: 0.9; }
-.home-thumb__stage {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 660px;
-  height: 440px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: translate(-50%, -50%) scale(var(--thumb-scale));
-}
-
-.home-thumb--saa .home-thumb__stage { padding-right: 72px; }
-.home-thumb--saa .saa-sheet {
-  position: relative;
-  z-index: 1;
-  width: 300px;
-  transform: translateX(26px);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.08);
-}
-.home-thumb--saa .saa-assist {
-  position: relative;
-  z-index: 2;
-  width: 300px;
-  margin: 0;
-  gap: 10px;
-  transform: translateX(-10px);
-}
-.home-thumb--saa .saa-panel { padding: 12px 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); }
-.home-thumb--saa .saa-panel__name { font-size: 15px; }
-.home-thumb--saa .saa-panel:nth-child(2) { transform: translateX(26px); }
-.home-thumb--saa .saa-panel:nth-child(3) { transform: translateX(52px); }
-
-.home-thumb--ss .home-thumb__stage { display: grid; grid-template-columns: 240px 260px; gap: 40px; align-content: center; justify-content: center; }
-.home-thumb--ss .ss-map { max-width: 240px; }
-.home-thumb--ss .ss-readings { padding: 18px 20px 6px; background: #fff; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.06); }
-.home-thumb--ss .ss-reading { height: 54px; }
-.home-thumb--ss .ss-reading__value { font-size: 34px; }
-
-a.ux-card:hover .home-thumb__stage,
-a.ux-card:focus-visible .home-thumb__stage {
-  transform: translate(-50%, -50%) scale(calc(var(--thumb-scale) * 1.03));
-}
-/* Hover ease only once the first fit has landed, so resizing never animates */
-.home-thumb.is-fit .home-thumb__stage { transition: transform var(--dur-3) var(--ease); }
-
 /* ---- Smaller screens ----------------------------------------- */
 @media (max-width: 1024px) {
   .home-head__title { grid-column: 2 / span 11; }
@@ -197,7 +148,6 @@ a.ux-card:focus-visible .home-thumb__stage {
 
 @media (prefers-reduced-motion: reduce) {
   .home-lead__knob,
-  .home-lead__switch button,
-  .home-thumb__stage { transition: none; }
+  .home-lead__switch button { transition: none; }
   .home-sec.is-entering { animation: none; }
 }
