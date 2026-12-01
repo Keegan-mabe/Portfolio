@@ -59,11 +59,30 @@
            '</div>';
   }
 
+  /* Display width per card variant, for the browser's srcset pick.
+     Deliberately generous: a cover crop can need more than the
+     card's own width, and a soft image is worse than a few KB.  */
+  var SIZES = {
+    featured: '(max-width: 768px) 120vw, 100vw',
+    wide:     '(max-width: 768px) 220vw, 100vw',   /* panorama cropped to cover on phones */
+    large:    '(max-width: 768px) 120vw, 70vw',
+    standard: '(max-width: 768px) 120vw, 55vw',
+    small:    '(max-width: 768px) 120vw, 40vw'
+  };
+
+  function sources(img, opts) {
+    if (!img.srcset || img.srcset.length < 2) return '';
+    return ' srcset="' + esc(img.srcset.map(function (s) {
+             return opts.base + s[0] + ' ' + s[1] + 'w';
+           }).join(', ')) + '"' +
+           ' sizes="' + esc(SIZES[opts.variant] || SIZES.standard) + '"';
+  }
+
   function picture(project, opts) {
     var img = (opts.wide && project.imageWide) || project.image;
     if (!img) return surface(project);
 
-    return '<img src="' + esc(opts.base + img.src) + '"' +
+    return '<img src="' + esc(opts.base + img.src) + '"' + sources(img, opts) +
              ' alt="' + esc(img.alt) + '"' +
              ' class="' + CLASSES.img + '"' +
              ' style="object-position: ' + esc(img.focal || '50% 50%') + '"' +
