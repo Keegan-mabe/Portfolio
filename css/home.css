@@ -1,0 +1,203 @@
+/* ============================================================
+   HOME — lead switch + discipline sections
+   ------------------------------------------------------------
+   Additions to the museum homepage only. The product grid is
+   the existing one; this adds a UI/UX section beside it and a
+   switch that decides which of the two the page opens with.
+   ============================================================ */
+
+/* ---- Lead switch -------------------------------------------- */
+.home-lead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-6);
+  padding: 16px 0;
+  border-top: 1px solid var(--ink, #000);
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.home-lead__hint { margin-left: auto; color: #767676; }
+
+.home-lead__switch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border: 1px solid #000;
+}
+.home-lead__switch button {
+  position: relative;
+  z-index: 1;
+  min-width: 104px;
+  padding: 7px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: #000;
+  cursor: pointer;
+  transition: color var(--dur-1, 200ms) var(--ease);
+}
+.home-lead__switch button[aria-checked="true"] { color: #fff; cursor: default; }
+.home-lead__switch button:focus-visible { outline: 2px solid #fa5000; outline-offset: 2px; }
+
+.home-lead__knob {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 50%;
+  width: calc(50% - 3px);
+  background: #000;
+  transition: left 200ms var(--ease);
+}
+.home-lead[data-on="physical"] .home-lead__knob { left: 3px; }
+
+.home-sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- Sections ------------------------------------------------ */
+.home-sections { display: flex; flex-direction: column; }
+.home-sec,
+.home-sec.ex-work { padding: 0; }
+.home-sec:first-child { padding-top: var(--s-8); }
+.home-sec + .home-sec { padding-top: clamp(120px, 13.9vw, 200px); }
+.home-sections + .ex-shell { padding-top: var(--s-8); }
+
+.home-sec.is-entering {
+  animation: home-enter 500ms var(--ease) both;
+}
+@keyframes home-enter {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.home-head {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--col-gap);
+  align-items: end;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+.home-head__num {
+  grid-column: 1 / span 1;
+  align-self: start;
+  padding-top: 0.9em;
+  font-size: 14px;
+  color: #fa5000;
+}
+.home-head__title {
+  grid-column: 2 / span 8;
+  margin: 0;
+  font-size: clamp(56px, 7.8vw, 112px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+.home-head__side {
+  grid-column: 10 / span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #3c3e3b;
+}
+.home-head__side b { font-weight: 400; color: #767676; }
+
+/* The existing work grid keeps its own spacing below the head */
+.home-sec .ex-work__grid { margin-top: 56px; }
+
+/* ---- UI/UX grid ---------------------------------------------- */
+.home-ux {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--s-7);
+  margin-top: 56px;
+}
+.home-ux .ux-card { grid-column: auto; }
+
+/* SAA and Smart Steps thumbnails: a fixed 660 x 440 composition,
+   scaled to the card by js/home.js (--thumb-scale). */
+.home-thumb { --thumb-scale: 0.9; }
+.home-thumb__stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 660px;
+  height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%) scale(var(--thumb-scale));
+}
+
+.home-thumb--saa .home-thumb__stage { padding-right: 72px; }
+.home-thumb--saa .saa-sheet {
+  position: relative;
+  z-index: 1;
+  width: 300px;
+  transform: translateX(26px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.08);
+}
+.home-thumb--saa .saa-assist {
+  position: relative;
+  z-index: 2;
+  width: 300px;
+  margin: 0;
+  gap: 10px;
+  transform: translateX(-10px);
+}
+.home-thumb--saa .saa-panel { padding: 12px 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); }
+.home-thumb--saa .saa-panel__name { font-size: 15px; }
+.home-thumb--saa .saa-panel:nth-child(2) { transform: translateX(26px); }
+.home-thumb--saa .saa-panel:nth-child(3) { transform: translateX(52px); }
+
+.home-thumb--ss .home-thumb__stage { display: grid; grid-template-columns: 240px 260px; gap: 40px; align-content: center; justify-content: center; }
+.home-thumb--ss .ss-map { max-width: 240px; }
+.home-thumb--ss .ss-readings { padding: 18px 20px 6px; background: #fff; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.06); }
+.home-thumb--ss .ss-reading { height: 54px; }
+.home-thumb--ss .ss-reading__value { font-size: 34px; }
+
+a.ux-card:hover .home-thumb__stage,
+a.ux-card:focus-visible .home-thumb__stage {
+  transform: translate(-50%, -50%) scale(calc(var(--thumb-scale) * 1.03));
+}
+/* Hover ease only once the first fit has landed, so resizing never animates */
+.home-thumb.is-fit .home-thumb__stage { transition: transform var(--dur-3) var(--ease); }
+
+/* ---- Smaller screens ----------------------------------------- */
+@media (max-width: 1024px) {
+  .home-head__title { grid-column: 2 / span 11; }
+  .home-head__side { grid-column: 2 / span 11; flex-direction: row; justify-content: space-between; margin-top: 20px; }
+}
+
+@media (max-width: 768px) {
+  .home-lead { flex-wrap: wrap; gap: var(--s-3) var(--s-4); }
+  .home-lead__hint { display: none; }
+  .home-lead__switch { margin-left: auto; }
+  .home-lead__switch button { min-width: 88px; }
+
+  .home-head { display: block; }
+  .home-head__num { display: block; padding: 0 0 12px; }
+  .home-head__title { font-size: clamp(44px, 12vw, 64px); }
+  .home-head__side { flex-direction: column; gap: 8px; margin-top: 20px; }
+
+  .home-ux { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); }
+  .home-ux,
+  .home-sec .ex-work__grid { margin-top: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-lead__knob,
+  .home-lead__switch button,
+  .home-thumb__stage { transition: none; }
+  .home-sec.is-entering { animation: none; }
+}

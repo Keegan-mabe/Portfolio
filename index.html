@@ -6,6 +6,10 @@
   <title>Keegan O'Neill — Industrial &amp; Product Design</title>
   <meta name="description" content="Selected product, industrial, and brand design work by Keegan O'Neill.">
   <link rel="stylesheet" href="css/museum.css">
+  <link rel="stylesheet" href="css/ux-case.css">
+  <link rel="stylesheet" href="css/ux-hush.css">
+  <link rel="stylesheet" href="css/ux-c2b.css">
+  <link rel="stylesheet" href="css/home.css">
   <script>
     /* Dev theme switch — ?theme=classic opens the previous homepage. */
     if (new URLSearchParams(location.search).get('theme') === 'classic') {
@@ -90,17 +94,168 @@
          Work — two columns, one gutter, one ratio. The closing
          work spans both because the panorama needs the width.
          ======================================================== -->
-    <section class="ex-work">
+    <!-- ========================================================
+         Lead switch: which discipline the page opens with.
+         Both sections always show; only their order changes.
+         UI/UX leads by default; ?lead=physical opens with products.
+         ======================================================== -->
+    <div class="ex-shell">
+      <div class="home-lead" data-home-lead>
+        <span class="home-lead__label" id="home-lead-label">Show first</span>
+        <div class="home-lead__switch" role="radiogroup" aria-labelledby="home-lead-label">
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-lead="physical">Physical</button>
+          <button type="button" role="radio" aria-checked="true" tabindex="0" data-lead="digital">Digital</button>
+          <i class="home-lead__knob" aria-hidden="true"></i>
+        </div>
+        <span class="home-lead__hint">Product design and UI/UX, in the order you want</span>
+        <span class="home-sr" aria-live="polite" data-home-status></span>
+      </div>
+    </div>
+
+    <div class="home-sections" data-home-sections data-lead="digital">
+
+    <!-- UI/UX Design (added) -->
+    <section class="home-sec uc" data-sec="digital" aria-labelledby="home-ux-title">
+      <div class="ex-shell">
+        <div class="home-head"><span class="home-head__num" data-sec-num>01</span><h2 class="home-head__title" id="home-ux-title">UI/UX Design</h2><div class="home-head__side"><span>Software I design and build, from AI tools to a browser extension.</span><b>4 case studies</b></div></div>
+        <div class="home-ux">
+          <a class="ux-card uc-reveal" href="ux/study-abroad-assistant/index.html"><div class="ux-media home-thumb home-thumb--saa saa-ui" aria-hidden="true"><div class="home-thumb__stage"><div class="saa-sheet">
+                  <div class="saa-sheet__bar">Iowa State University</div>
+                  <div class="saa-sheet__body">
+                    <div class="saa-sheet__step">STEP 9 OF 15</div>
+                    <div class="saa-sheet__progress"><span></span></div>
+                    <div class="saa-sheet__title">Health and Safety Risks</div>
+                    <div class="saa-mini" data-saa-source>
+                      <span class="saa-badge saa-badge--sm">AI ASSIST</span>
+                      <span>Destination Research</span>
+                    </div>
+                    <div class="saa-field">Risk Description</div>
+                    <div class="saa-input"></div>
+                    <div class="saa-field">Response / Mitigation</div>
+                    <div class="saa-input saa-input--area"></div>
+                  </div>
+                </div><ul class="saa-assist">
+                  <li class="saa-panel">
+                    <span class="saa-panel__row"><span class="saa-badge" aria-hidden="true">AI ASSIST</span><span class="saa-panel__name">Destination Research</span></span>
+                    <span class="saa-panel__btn" aria-hidden="true">Research Destination Risks</span>
+                  </li>
+                  <li class="saa-panel">
+                    <span class="saa-panel__row"><span class="saa-badge" aria-hidden="true">AI ASSIST</span><span class="saa-panel__name">Activity Risk Research</span></span>
+                    <span class="saa-panel__btn" aria-hidden="true">Research Activity Risks</span>
+                  </li>
+                  <li class="saa-panel">
+                    <span class="saa-panel__row"><span class="saa-badge" aria-hidden="true">AI ASSIST</span><span class="saa-panel__name">Cost Estimator</span></span>
+                    <span class="saa-panel__btn" aria-hidden="true">Estimate Costs</span>
+                  </li>
+                </ul></div></div><div class="ux-card__caption"><div class="ux-card__row"><h3 class="ux-card__title">Study Abroad Assistant <span class="ux-arrow" aria-hidden="true">&rarr;</span></h3><span class="uc-label">UX / AI</span></div><p class="uc-caption">An AI assistant that helps faculty plan study abroad programs and get them approved.</p><p class="uc-label">Iowa State University, 2026</p></div></a><a class="ux-card uc-reveal" href="ux/smart-steps/index.html"><div class="ux-media home-thumb home-thumb--ss" aria-hidden="true"><div class="home-thumb__stage"><div class="ss-map"><svg viewBox="0 0 318 240" aria-hidden="true" focusable="false">
+                <defs>
+                  <clipPath id="insole-clip">
+                    <path transform="translate(111.4 5.4)" d="M39.6 0C63.8 0 79.2 19.8 81.4 50.6C83.6 81.4 77 105.6 72.6 132C68.2 160.6 72.6 182.6 70.4 204.6C68.2 224.4 55 233.2 39.6 233.2C22 233.2 11 222.2 11 202.4C11 180.4 17.6 160.6 15.4 134.2C13.2 110 0 88 0 57.2C0 22 17.6 0 39.6 0Z"/>
+                  </clipPath>
+                </defs>
+                <path transform="translate(111.4 5.4)" fill="#f3f3f1" d="M39.6 0C63.8 0 79.2 19.8 81.4 50.6C83.6 81.4 77 105.6 72.6 132C68.2 160.6 72.6 182.6 70.4 204.6C68.2 224.4 55 233.2 39.6 233.2C22 233.2 11 222.2 11 202.4C11 180.4 17.6 160.6 15.4 134.2C13.2 110 0 88 0 57.2C0 22 17.6 0 39.6 0Z"/>
+                <g class="ss-heat" clip-path="url(#insole-clip)">
+                  <g data-heat="outside-toe">
+                    <ellipse cx="171" cy="82" rx="26" ry="30" opacity="0.14"/>
+                    <ellipse cx="171" cy="82" rx="16" ry="19" opacity="0.28"/>
+                  </g>
+                  <g data-heat="inside-toe">
+                    <ellipse cx="143" cy="52" rx="44" ry="52" opacity="0.14"/>
+                    <ellipse cx="143" cy="52" rx="34" ry="40" opacity="0.28"/>
+                    <ellipse cx="143" cy="52" rx="25" ry="30" opacity="0.46"/>
+                    <ellipse cx="143" cy="52" rx="16" ry="20" opacity="0.7"/>
+                    <ellipse cx="143" cy="52" rx="8"  ry="10" opacity="1"/>
+                  </g>
+                  <g data-heat="inside-heel">
+                    <ellipse cx="141" cy="201" rx="12" ry="14" opacity="0.14"/>
+                  </g>
+                  <g data-heat="outside-heel"></g>
+                </g>
+                <path transform="translate(111.4 5.4)" fill="none" stroke="#000" stroke-width="1" d="M39.6 0C63.8 0 79.2 19.8 81.4 50.6C83.6 81.4 77 105.6 72.6 132C68.2 160.6 72.6 182.6 70.4 204.6C68.2 224.4 55 233.2 39.6 233.2C22 233.2 11 222.2 11 202.4C11 180.4 17.6 160.6 15.4 134.2C13.2 110 0 88 0 57.2C0 22 17.6 0 39.6 0Z"/>
+                <g class="ss-scale">
+                  <rect x="262" y="33"  width="8" height="28" opacity="1"/>
+                  <rect x="262" y="61"  width="8" height="28" opacity="0.7"/>
+                  <rect x="262" y="89"  width="8" height="28" opacity="0.46"/>
+                  <rect x="262" y="117" width="8" height="28" opacity="0.28"/>
+                  <rect x="262" y="145" width="8" height="28" opacity="0.14"/>
+                  <text x="278" y="45">High</text>
+                  <text x="278" y="170">Low</text>
+                </g>
+              </svg></div><div class="ss-readings">
+              <div class="ss-readings__head uc-label" aria-hidden="true"><span>Sensor</span><span>Current reading</span></div>
+              <span class="ss-reading" ><span class="ss-reading__label">Inside heel</span><span class="ss-reading__value">9</span></span>
+              <span class="ss-reading"><span class="ss-reading__label">Outside heel</span><span class="ss-reading__value">0</span></span>
+              <span class="ss-reading is-active"><span class="ss-reading__label">Inside toe</span><span class="ss-reading__value">576</span></span>
+              <span class="ss-reading" ><span class="ss-reading__label">Outside toe</span><span class="ss-reading__value">180</span></span>
+            </div></div></div><div class="ux-card__caption"><div class="ux-card__row"><h3 class="ux-card__title">Smart Steps <span class="ux-arrow" aria-hidden="true">&rarr;</span></h3><span class="uc-label">UI/UX + hardware</span></div><p class="uc-caption">Software that turns smart insole data into gait insights for clinicians.</p><p class="uc-label">Designables, 2026</p></div></a><a class="ux-card uc-reveal" href="ux/hush/index.html" data-hush-card><div class="ux-media ux-media--hush" aria-hidden="true">
+              <!-- Fake, deliberately loud ads. Hover (or focus) turns Hush on and clears them. -->
+              <div class="hc-ads">
+                <div class="hc-ad hc-ad--leader"><i>Ad</i><b>FLASH SALE</b><span>70% OFF EVERYTHING</span><em>Shop now</em></div>
+                <div class="hc-ad hc-ad--sky"><i>Ad</i><b>YOU&rsquo;VE<br>WON!</b><span>Claim your prize before midnight</span><em>Claim</em></div>
+                <div class="hc-ad hc-ad--warn"><i>Sponsored</i><b>Your Mac may be slow</b><span>Scan now for free</span></div>
+                <div class="hc-ad hc-ad--square"><i>Ad</i><b>VOLT</b><span>The e-bike for every hill</span><em>Test ride</em></div>
+                <div class="hc-ad hc-ad--native"><i>Sponsored &middot; You may like</i><span><s></s>7 gadgets chefs swear by</span><span><s></s>The mattress everyone&rsquo;s talking about</span></div>
+                <div class="hc-ad hc-ad--sticky"><i>Promoted</i><span>Download our app for 3 free articles</span><em>Get the app</em></div>
+                <div class="hc-ad hc-ad--timer"><b>00:04:59</b><span>left at this price</span></div>
+              </div>
+
+              <div class="hush-ui hc-popup">
+                <div class="popup">
+                  <header class="top">
+                    <div class="brand"><svg class="mark" viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" rx="5.5" fill="currentColor"/><circle cx="10" cy="10" r="4.25" fill="none" stroke="var(--bg)" stroke-width="1.75"/><circle cx="10" cy="10" r="1.6" fill="#FA5000"/></svg><span>Hush</span></div>
+                  </header>
+                  <section class="site">
+                    <div class="site-text">
+                      <div class="host">readingroom.example</div>
+                      <div class="status"><span class="dot"></span><span class="hc-swap"><span class="hc-off">Paused on this site</span><span class="hc-on">Protection on</span></span></div>
+                    </div>
+                    <span class="switch"><span class="track"></span></span>
+                  </section>
+                  <section class="page-count">
+                    <div class="big hc-swap hc-swap--num"><span class="hc-off">0</span><span class="hc-on">6</span></div>
+                    <div class="big-label">blocked on this page</div>
+                  </section>
+                </div>
+              </div>
+            </div><div class="ux-card__caption"><div class="ux-card__row"><h3 class="ux-card__title">Hush <span class="ux-arrow" aria-hidden="true">&rarr;</span></h3><span class="uc-label">UI/UX + development</span></div><p class="uc-caption">An ad and tracker blocker for Safari that keeps everything on the Mac.</p><p class="uc-label">Personal project, 2026</p></div></a><a class="ux-card uc-reveal" href="ux/claude2blender/index.html"><div class="ux-media ux-media--c2b">
+              <div class="ux-c2b-panel" aria-hidden="true">
+                <div class="bp">
+                  <div class="bp__head"><span class="bp__chev"></span><span class="bp__sun"></span>Claude2Blender</div>
+                  <div class="bp__body">
+                    <div class="bp__row bp__mute"><span class="bp__ico bp__ico--link"></span>Blender MCP connected &middot; port 9876</div>
+                    <div class="bp__label">Mode</div>
+                    <div class="bp__seg"><span>Material</span><span class="is-on">Environment</span><span>Composition</span></div>
+                    <div class="bp__label">Prompt</div>
+                    <div class="bp__field">Match the lighting and background of this photo</div>
+                    <div class="bp__btn bp__btn--big"><span class="bp__sun bp__sun--sm"></span>Refine with Claude</div>
+                    <div class="bp__card">
+                      <div class="bp__row"><span class="bp__ico bp__ico--check"></span>Completed<span class="bp__right">41s</span></div>
+                      <div class="bp__card-title">Environment match</div>
+                      <div class="bp__row bp__mute"><span class="bp__ico bp__ico--time"></span>Staged for review</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <img src="ux/claude2blender/images/web/hero-960.webp"
+                   srcset="ux/claude2blender/images/web/hero-960.webp 960w, ux/claude2blender/images/web/hero-1600.webp 1600w"
+                   sizes="(max-width: 767px) 92vw, 46vw" width="1600" height="900"
+                   alt="A product render lit as a soft studio scene" loading="lazy" decoding="async">
+            </div><div class="ux-card__caption"><div class="ux-card__row"><h3 class="ux-card__title">Claude2Blender <span class="ux-arrow" aria-hidden="true">&rarr;</span></h3><span class="uc-label">UI/UX + AI + 3D</span></div><p class="uc-caption">Claude inside Blender: prompt anything from one material to a full animation.</p><p class="uc-label">Personal project, 2026</p></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ex-work home-sec" data-sec="physical" aria-labelledby="home-pd-title">
       <div class="ex-shell">
 
-        <div class="ex-head">
-          <span class="ex-annot ex-annot--ink">Selected work</span>
-        </div>
+        <div class="home-head"><span class="home-head__num" data-sec-num>02</span><h2 class="home-head__title" id="home-pd-title">Product Design</h2><div class="home-head__side"><span>Physical products, from first sketch to finished object.</span><b>6 projects</b></div></div>
 
         <div class="ex-work__grid" data-projects data-base="" data-wide="05" data-featured="06" data-priority="01" data-numbers="off"></div>
 
       </div>
     </section>
+
+    </div>
 
     <!-- ========================================================
          Onward
@@ -139,5 +294,7 @@
   <script src="data/projects.js"></script>
   <script src="js/museum.js"></script>
   <script src="js/render.js"></script>
+  <script src="js/ux-case.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
