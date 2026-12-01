@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="museum">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude2Blender — Keegan O'Neill</title>
+  <meta name="description" content="A Blender add-on I designed and built: show Claude a reference photo and it rebuilds the material, lighting or camera as a real, editable scene, staged for review.">
+  <link rel="stylesheet" href="../../css/museum.css">
+  <link rel="stylesheet" href="../../css/ux-case.css">
+  <link rel="stylesheet" href="../../css/ux-c2b.css">
+  <script>document.documentElement.classList.add('uc-js');</script>
+</head>
+<body class="uc uc--c2b">
+
+  <nav class="ex-nav">
+    <div class="ex-nav__inner">
+      <a href="../../index.html" class="ex-nav__mark">K.O.</a>
+      <button class="ex-nav__toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      <ul class="ex-nav__links">
+        <li><a href="../../projects/index.html" class="ex-nav__link">Products</a></li>
+        <li><a href="../index.html" class="ex-nav__link" aria-current="page">UX</a></li>
+        <li><a href="../../VIZ/index.html" class="ex-nav__link">VIZ</a></li>
+        <li><a href="../../about/index.html" class="ex-nav__link">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Hero: a render with the Claude sidebar beside it -->
+    <div class="uc-hero c2b-hero" role="img" aria-label="A product render lit as a soft studio scene, with the Claude2Blender sidebar showing a completed Environment match staged for review">
+      <img class="c2b-hero__img" src="images/web/hero-2400.webp"
+           srcset="images/web/hero-960.webp 960w, images/web/hero-1600.webp 1600w, images/web/hero-2400.webp 2400w"
+           sizes="100vw" width="2400" height="1350" alt="" fetchpriority="high" decoding="async">
+      <div class="c2b-hero__panel" aria-hidden="true">
+        <div class="bp">
+          <div class="bp__head"><span class="bp__chev"></span><span class="bp__sun"></span>Claude2Blender</div>
+          <div class="bp__body">
+            <div class="bp__row bp__mute"><span class="bp__ico bp__ico--link"></span>Blender MCP connected &middot; port 9876</div>
+            <div class="bp__label">Mode</div>
+            <div class="bp__seg"><span>Material</span><span class="is-on">Environment</span><span>Composition</span></div>
+            <div class="bp__row bp__mute bp__allowed"><span class="bp__tri"></span>Allowed: Lighting, World, Backdrop</div>
+            <div class="bp__label">Prompt</div>
+            <div class="bp__field">Match the lighting and background of this photo</div>
+            <div class="bp__toggle is-on"><span class="bp__ico bp__ico--lock"></span>Preserve Geometry</div>
+            <div class="bp__btn bp__btn--big"><span class="bp__sun bp__sun--sm"></span>Refine with Claude</div>
+            <div class="bp__card">
+              <div class="bp__row"><span class="bp__ico bp__ico--check"></span>Completed<span class="bp__right">41s</span></div>
+              <div class="bp__card-title">Environment match</div>
+              <div class="bp__row bp__mute"><span class="bp__ico bp__ico--obj"></span>Base, Deck, Platter, Knob</div>
+              <div class="bp__row bp__mute"><span class="bp__ico bp__ico--time"></span>Staged for review</div>
+              <div class="bp__line">Large soft key upper left, 3:1 fill, cool rim</div>
+              <div class="bp__btns"><span class="bp__btn">Review Code</span><span class="bp__btn bp__btn--primary">Apply</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <section class="uc-intro-block" aria-labelledby="title">
+      <div class="ex-shell">
+        <div class="uc-grid uc-spread">
+          <div class="uc-spread__left">
+            <p class="uc-marker">Personal project &middot; Blender add-on</p>
+            <h1 class="uc-h1" id="title">Claude2Blender</h1>
+          </div>
+          <div class="uc-spread__right">
+            <p class="uc-intro">A sidebar inside Blender for working with Claude. Show it a reference photo and it rebuilds the material, lighting or camera angle as a real, editable scene.</p>
+            <dl class="uc-meta">
+              <div><dt>Role</dt><dd>Design and development</dd></div>
+              <div><dt>Built with</dt><dd>Blender Python, Claude Code</dd></div>
+              <div><dt>Year</dt><dd>2026</dd></div>
+              <div><dt>Status</dt><dd>Version 0.5</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="uc-grid uc-pillars uc-reveal">
+          <div class="uc-pillar">
+            <h2 class="uc-label">Why I built it</h2>
+            <p class="uc-body">Matching a render to a reference means a lot of small changes to lights, materials and the camera. Claude could already reach Blender through an MCP server, but only from a separate chat app, away from the scene.</p>
+          </div>
+          <div class="uc-pillar">
+            <h2 class="uc-label">What it does</h2>
+            <p class="uc-body">Select an object, add a reference and press Generate. Claude&rsquo;s change waits in the sidebar until you preview it and press Apply, and every change can be undone.</p>
+          </div>
+          <div class="uc-pillar">
+            <h2 class="uc-label">My part</h2>
+            <p class="uc-body">I designed and built the add-on: the sidebar, what Claude receives, the review and history system, and the checks that keep Claude to what you allowed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="uc-section" aria-labelledby="how-title">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="how-title">From reference to scene</h2>
+          <p class="uc-label">How one request travels, verified against the add-on&rsquo;s code</p>
+        </header>
+        <ol class="c2b-flow" data-c2b-flow>
+          <li class="c2b-step">
+            <span class="c2b-step__num">01</span>
+            <h3 class="c2b-step__word">Reference</h3>
+            <p class="c2b-step__desc">You pick a mode, select the parts and add a photo of the look you want.</p>
+            <div class="c2b-step__art"><img src="images/web/ref-studio-480.webp" width="480" height="480" alt="" loading="lazy"><span class="c2b-tagline">studio.png &middot; Environment</span></div>
+          </li>
+          <li class="c2b-step">
+            <span class="c2b-step__num">02</span>
+            <h3 class="c2b-step__word">Claude</h3>
+            <p class="c2b-step__desc">Blender runs your own Claude Code in the background. Claude sees the photo and the scene, and can only read.</p>
+            <div class="c2b-step__art c2b-step__art--code" aria-hidden="true">
+              <pre><span class="c-k">request</span>  prompt, mode, selection,
+         faces, scene, references
+<span class="c-k">tools</span>    Read (reference folders only)
+<span class="c-k">returns</span>  { summary, code, message }</pre>
+            </div>
+          </li>
+          <li class="c2b-step">
+            <span class="c2b-step__num">03</span>
+            <h3 class="c2b-step__word">Review</h3>
+            <p class="c2b-step__desc">The change is staged, not run. Preview flips between Original and Proposed before you commit.</p>
+            <div class="c2b-step__art c2b-step__art--review" aria-hidden="true">
+              <div class="bp bp--mini">
+                <div class="bp__body">
+                  <div class="bp__row"><span class="bp__ico bp__ico--info"></span>Claude staged a change</div>
+                  <div class="bp__seg"><span>Original</span><span class="is-on">Proposed</span></div>
+                  <div class="bp__allow"><span class="is-on">Lighting</span><span class="is-on">World</span><span class="is-on">Backdrop</span><span>Camera</span><span>Positions</span></div>
+                  <div class="bp__btns"><span class="bp__btn">Discard</span><span class="bp__btn bp__btn--primary">Apply</span></div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="c2b-step">
+            <span class="c2b-step__num">04</span>
+            <h3 class="c2b-step__word">Scene</h3>
+            <p class="c2b-step__desc">Real lights, a studio world and a backdrop, built around your product and kept in History.</p>
+            <div class="c2b-step__art"><img src="images/web/env-studio-960.webp" width="960" height="600" alt="" loading="lazy"></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Interactive demonstration -->
+    <section class="uc-section" aria-labelledby="demo-title">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="demo-title">Pick a reference.</h2>
+          <p class="uc-label">A simulation for this portfolio. The renders were made in Blender with the add-on&rsquo;s own studio helpers.</p>
+        </header>
+
+        <div class="c2b-demo" data-c2b-demo>
+          <div class="c2b-view">
+            <div class="c2b-view__frame">
+              <img class="c2b-view__img is-shown" data-view="before" src="images/web/env-before-1600.webp" srcset="images/web/env-before-960.webp 960w, images/web/env-before-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, 62vw" width="1600" height="1000" alt="The product in Blender's default gray, lit by a single light on black">
+              <img class="c2b-view__img" data-view="studio" src="images/web/env-studio-1600.webp" srcset="images/web/env-studio-960.webp 960w, images/web/env-studio-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, 62vw" width="1600" height="1000" alt="The product lit as a soft studio scene on a light gray sweep" loading="lazy">
+              <img class="c2b-view__img" data-view="daylight" src="images/web/env-daylight-1600.webp" srcset="images/web/env-daylight-960.webp 960w, images/web/env-daylight-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, 62vw" width="1600" height="1000" alt="The product in warm, directional light on a beige sweep" loading="lazy">
+              <img class="c2b-view__img" data-view="dark" src="images/web/env-dark-1600.webp" srcset="images/web/env-dark-960.webp 960w, images/web/env-dark-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, 62vw" width="1600" height="1000" alt="The product on a dark backdrop with two strip lights" loading="lazy">
+              <span class="c2b-view__badge" data-view-badge>Original</span>
+            </div>
+            <p class="c2b-view__hint" data-c2b-hint aria-live="polite">Choose a reference in the sidebar, then press Generate.</p>
+          </div>
+
+          <div class="bp bp--demo">
+            <div class="bp__head"><span class="bp__chev"></span><span class="bp__sun"></span>Claude2Blender</div>
+            <div class="bp__body">
+              <div class="bp__row bp__mute"><span class="bp__ico bp__ico--link"></span>Blender MCP connected &middot; port 9876</div>
+              <div class="bp__label">Mode</div>
+              <div class="bp__seg" aria-hidden="true"><span>Material</span><span class="is-on">Environment</span><span>Composition</span></div>
+              <div class="bp__label">Prompt</div>
+              <div class="bp__field">Match the lighting and background of this photo</div>
+            </div>
+            <div class="bp__head bp__head--sub"><span class="bp__chev"></span>References</div>
+            <div class="bp__body">
+              <div class="bp__refs" role="radiogroup" aria-label="Reference image">
+                <button type="button" class="bp__ref" role="radio" aria-checked="false" data-ref="studio"><img src="images/web/ref-studio-480.webp" width="480" height="480" alt=""><span>studio.png</span></button>
+                <button type="button" class="bp__ref" role="radio" aria-checked="false" data-ref="daylight"><img src="images/web/ref-daylight-480.webp" width="480" height="480" alt=""><span>window.png</span></button>
+                <button type="button" class="bp__ref" role="radio" aria-checked="false" data-ref="dark"><img src="images/web/ref-dark-480.webp" width="480" height="480" alt=""><span>night.png</span></button>
+              </div>
+              <button type="button" class="bp__btn bp__btn--big" data-c2b-generate disabled><span class="bp__sun bp__sun--sm"></span><span data-c2b-generate-label>Generate with Claude</span></button>
+              <div class="bp__card" data-c2b-card hidden>
+                <div class="bp__row"><span class="bp__ico" data-c2b-status-ico></span><span data-c2b-status>Connecting</span><span class="bp__right" data-c2b-time></span></div>
+                <div class="bp__mute bp__detail" data-c2b-detail></div>
+                <div data-c2b-done hidden>
+                  <div class="bp__card-title">Environment match</div>
+                  <div class="bp__row bp__mute"><span class="bp__ico bp__ico--obj"></span>Base, Deck, Platter, Knob</div>
+                  <div class="bp__line" data-c2b-summary></div>
+                </div>
+              </div>
+            </div>
+            <div class="bp__head bp__head--sub"><span class="bp__chev"></span>Review &amp; Apply</div>
+            <div class="bp__body">
+              <div class="bp__empty" data-c2b-empty><span class="bp__ico bp__ico--time"></span>No change staged yet<br><span class="bp__mute">Claude&rsquo;s changes wait here for your review.</span></div>
+              <div data-c2b-review hidden>
+                <div class="bp__row"><span class="bp__ico bp__ico--info"></span>Claude staged a change</div>
+                <div class="bp__btns">
+                  <button type="button" class="bp__btn" data-c2b-preview>Preview</button>
+                  <button type="button" class="bp__btn bp__btn--primary" data-c2b-apply>Apply</button>
+                </div>
+                <div class="bp__seg bp__seg--live" data-c2b-compare hidden role="group" aria-label="Compare">
+                  <button type="button" data-compare="original">Original</button>
+                  <button type="button" class="is-on" data-compare="proposed">Proposed</button>
+                </div>
+                <div class="bp__mute bp__hint" data-c2b-preview-hint hidden><span class="bp__ico bp__ico--eye"></span>Previewing: not saved into your file until Apply</div>
+              </div>
+              <div data-c2b-applied hidden>
+                <div class="bp__row"><span class="bp__ico bp__ico--check"></span>Applied successfully</div>
+                <div class="bp__mute bp__hint">Undo and Redo below, versions in History</div>
+              </div>
+            </div>
+            <div class="bp__head bp__head--sub"><span class="bp__chev"></span>History</div>
+            <div class="bp__body">
+              <ol class="bp__history" data-c2b-history><li class="bp__mute bp__history-empty">Applied changes appear here</li></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real results -->
+    <section class="uc-section" aria-labelledby="results-title">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="results-title">Real runs</h2>
+          <p class="uc-label">Claude&rsquo;s actual results from the add-on&rsquo;s test suite, at test size. The references are renders too.</p>
+        </header>
+        <div class="c2b-runs">
+          <div class="c2b-run uc-reveal">
+            <h3 class="c2b-run__title"><span>01</span>Environment match</h3>
+            <div class="c2b-run__row">
+              <figure><img src="images/web/real-ref-environment-480.webp" width="480" height="360" alt="Reference: a light product on a gray floor with soft light" loading="lazy"><figcaption>Reference</figcaption></figure>
+              <figure><img src="images/web/real-work-before-480.webp" width="480" height="360" alt="Before: the test scene in default gray on black" loading="lazy"><figcaption>Before</figcaption></figure>
+              <figure><img src="images/web/real-work-environment-480.webp" width="480" height="360" alt="After: Claude's lights, world and floor recreate the reference" loading="lazy"><figcaption>After</figcaption></figure>
+              <figure><img src="images/web/real-work-environment-softer-480.webp" width="480" height="360" alt="Follow-up: softer shadows" loading="lazy"><figcaption>&ldquo;Make the shadows softer&rdquo;</figcaption></figure>
+            </div>
+          </div>
+          <div class="c2b-run uc-reveal">
+            <h3 class="c2b-run__title"><span>02</span>Composition match</h3>
+            <div class="c2b-run__row">
+              <figure><img src="images/web/real-ref-composition-480.webp" width="480" height="360" alt="Reference: an exploded view from a high three-quarter angle" loading="lazy"><figcaption>Reference</figcaption></figure>
+              <figure><img src="images/web/real-work-before-480.webp" width="480" height="360" alt="Before: the assembled test scene" loading="lazy"><figcaption>Before</figcaption></figure>
+              <figure><img src="images/web/real-work-composition-480.webp" width="480" height="360" alt="After: Claude moved the existing parts and camera to match" loading="lazy"><figcaption>After</figcaption></figure>
+              <figure><img src="images/web/real-work-composition-spaced-480.webp" width="480" height="360" alt="Follow-up: more space between the parts" loading="lazy"><figcaption>&ldquo;Increase the spacing&rdquo;</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Material mode -->
+    <section class="uc-section" aria-labelledby="mat-title">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="mat-title">Material match</h2>
+          <p class="uc-label">The kind of material Material mode builds: procedural, so CAD parts without UVs work</p>
+        </header>
+        <div class="uc-grid c2b-mats">
+          <figure class="c2b-mat uc-reveal"><div class="uc-figure__frame"><img src="images/web/mat-aluminium-960.webp" srcset="images/web/mat-aluminium-960.webp 960w, images/web/mat-aluminium-1600.webp 1600w" sizes="(max-width: 767px) 92vw, 31vw" width="1600" height="1000" alt="The base in brushed aluminium" loading="lazy"></div><figcaption><p class="uc-screen__title"><span>01</span>Brushed aluminium</p></figcaption></figure>
+          <figure class="c2b-mat uc-reveal"><div class="uc-figure__frame"><img src="images/web/mat-walnut-960.webp" srcset="images/web/mat-walnut-960.webp 960w, images/web/mat-walnut-1600.webp 1600w" sizes="(max-width: 767px) 92vw, 31vw" width="1600" height="1000" alt="The base in oiled walnut" loading="lazy"></div><figcaption><p class="uc-screen__title"><span>02</span>Oiled walnut</p></figcaption></figure>
+          <figure class="c2b-mat uc-reveal"><div class="uc-figure__frame"><img src="images/web/mat-ceramic-960.webp" srcset="images/web/mat-ceramic-960.webp 960w, images/web/mat-ceramic-1600.webp 1600w" sizes="(max-width: 767px) 92vw, 31vw" width="1600" height="1000" alt="The base in black ceramic" loading="lazy"></div><figcaption><p class="uc-screen__title"><span>03</span>Black ceramic</p></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guardrails -->
+    <section class="uc-section" aria-labelledby="safe-title">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="safe-title">Designed so you stay in charge</h2>
+          <p class="uc-label">The decisions that make AI changes safe to try</p>
+        </header>
+        <dl class="c2b-rules uc-reveal">
+          <div><dt>Nothing runs until you press Apply</dt><dd>Claude&rsquo;s answer is Python code that waits in Review &amp; Apply. You can read it, preview it or throw it away.</dd></div>
+          <div><dt>Allowed changes</dt><dd>Toggles decide what Claude may touch, like lighting but not the camera. Anything outside them is taken back automatically, and the panel says what was blocked.</dd></div>
+          <div><dt>Preserve Geometry</dt><dd>On by default. If a change edits meshes, UVs, scale or modifiers, it&rsquo;s rolled back and the proposal stays for another try.</dd></div>
+          <div><dt>History like a design app</dt><dd>Every Apply is one undo step. Undo, Redo and Go to This Version restore exactly what a change touched, without asking Claude again.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="uc-closing">
+      <div class="ex-shell">
+        <div class="uc-grid">
+          <div class="uc-closing__text uc-reveal">
+            <h2 class="uc-label">Where it is now</h2>
+            <p class="uc-intro">Version 0.5, with Material, Environment and Composition matching.</p>
+            <p class="uc-body">It runs on your own Claude subscription through the official CLI, so there&rsquo;s no separate API key. The automated tests pass headless on Blender 4.2 LTS and 5.3.</p>
+          </div>
+          <div class="uc-closing__figure uc-figure__frame uc-figure__frame--3x2 uc-reveal">
+            <img src="images/web/comp-exploded-960.webp" srcset="images/web/comp-exploded-960.webp 960w, images/web/comp-exploded-1600.webp 1600w" sizes="(max-width: 767px) 92vw, 46vw" width="1600" height="1000" alt="An exploded view of the product's base, deck and platter" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Next project -->
+    <section class="uc-next" aria-label="Next project">
+      <div class="ex-shell">
+        <div class="uc-next__top">
+          <span>Next project</span>
+          <a class="uc-next__back" href="../index.html">All UX work&nbsp;&nbsp;&uarr;</a>
+        </div>
+        <a class="uc-grid uc-next__card" href="../adaptive-recovery-wear/index.html">
+          <div class="uc-next__title">
+            <span class="uc-next__index">05 / 05</span>
+            <span class="uc-intro uc-next__name">Adaptive Recovery Wear <span class="uc-next__arrow" aria-hidden="true">&rarr;</span></span>
+          </div>
+          <div class="uc-next__media">
+            <div class="uc-wordmark" aria-hidden="true"><b>ARW</b><span>Adaptive Recovery Wear</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="ex-foot">
+    <div class="ex-shell ex-foot__inner">
+      <span class="ex-annot ex-annot--ink">Keegan O&rsquo;Neill</span>
+      <span class="ex-annot">Industrial, product &amp; UX design</span>
+      <span class="ex-annot">2026</span>
+    </div>
+  </footer>
+
+  <script src="../../js/museum.js"></script>
+  <script src="../../js/ux-case.js"></script>
+  <script src="../../js/ux-c2b.js"></script>
+</body>
+</html>

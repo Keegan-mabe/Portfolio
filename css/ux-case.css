@@ -1636,3 +1636,13 @@ a.ux-card:focus-visible .ux-lock { opacity: 1; transform: none; }
   .saa-panel { transition: none; }
   a.uc-next__card:hover .uc-next__media img { transform: none; }
 }
+
+/* Index thumbnail for Hush (the real popup) and icon plates */
+.ux-media--hush { display: grid; place-items: center; }
+.ux-media--hush::after { display: none; }
+.ux-media--hush .hush-ui { transform: scale(var(--hush-card-scale, 1)); transition: transform var(--dur-3) var(--uc-ease); }
+a.ux-card:hover .ux-media--hush .hush-ui,
+a.ux-card:focus-visible .ux-media--hush .hush-ui { transform: scale(calc(var(--hush-card-scale, 1) * 1.03)); }
+@media (max-width: 1100px) { .ux-media--hush { --hush-card-scale: 0.8; } }
+@media (max-width: 767px) { .ux-media--hush { --hush-card-scale: 0.85; } }
+.uc-wordmark--icon svg { width: clamp(72px, 9vw, 128px); height: auto; }
