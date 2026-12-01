@@ -100,14 +100,13 @@
          UI/UX leads by default; ?lead=physical opens with products.
          ======================================================== -->
     <div class="ex-shell">
-      <div class="home-lead" data-home-lead>
-        <span class="home-lead__label" id="home-lead-label">Show first</span>
-        <div class="home-lead__switch" role="radiogroup" aria-labelledby="home-lead-label">
-          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-lead="physical">Physical</button>
-          <button type="button" role="radio" aria-checked="true" tabindex="0" data-lead="digital">Digital</button>
-          <i class="home-lead__knob" aria-hidden="true"></i>
+      <div class="ex-head home-lead" data-home-lead>
+        <span class="ex-annot ex-annot--ink">Selected work</span>
+        <div class="home-lead__switch" role="radiogroup" aria-label="Show first">
+          <button type="button" class="ex-annot" role="radio" aria-checked="false" tabindex="-1" data-lead="physical">Physical</button>
+          <span class="ex-annot home-lead__sep" aria-hidden="true">/</span>
+          <button type="button" class="ex-annot" role="radio" aria-checked="true" tabindex="0" data-lead="digital">Digital</button>
         </div>
-        <span class="home-lead__hint">Product design and UI/UX, in the order you want</span>
         <span class="home-sr" aria-live="polite" data-home-status></span>
       </div>
     </div>

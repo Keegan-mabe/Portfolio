@@ -6,52 +6,36 @@
    switch that decides which of the two the page opens with.
    ============================================================ */
 
-/* ---- Lead switch -------------------------------------------- */
-.home-lead {
-  display: flex;
-  align-items: center;
-  gap: var(--s-4);
-  margin-top: var(--s-6);
-  padding: 16px 0;
-  border-top: 1px solid var(--ink, #000);
-  border-bottom: 1px solid var(--rule);
-  font-size: 14px;
-}
-.home-lead__hint { margin-left: auto; color: #767676; }
 
-.home-lead__switch {
+/* ---- Lead switch --------------------------------------------
+   Sits in the original "Selected work" header: same hairline,
+   same spacing, a quiet text switch on the right.            */
+.home-lead {
   position: relative;
-  display: inline-grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 3px;
-  border: 1px solid #000;
+  margin-top: var(--s-6);   /* the old .ex-work leading */
 }
+.home-lead__switch { display: flex; align-items: baseline; gap: 10px; }
 .home-lead__switch button {
-  position: relative;
-  z-index: 1;
-  min-width: 104px;
-  padding: 7px 0;
+  padding: 0;
   border: 0;
   background: none;
-  font: inherit;
-  font-size: 13px;
-  color: #000;
+  font-family: inherit;
+  color: var(--ink-3);
   cursor: pointer;
-  transition: color var(--dur-1, 200ms) var(--ease);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  transition: color var(--dur-1, 200ms) var(--ease), text-decoration-color var(--dur-1, 200ms) var(--ease);
 }
-.home-lead__switch button[aria-checked="true"] { color: #fff; cursor: default; }
-.home-lead__switch button:focus-visible { outline: 2px solid #fa5000; outline-offset: 2px; }
-
-.home-lead__knob {
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 50%;
-  width: calc(50% - 3px);
-  background: #000;
-  transition: left 200ms var(--ease);
+.home-lead__switch button:hover { color: var(--ink); }
+.home-lead__switch button[aria-checked="true"] {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+  cursor: default;
 }
-.home-lead[data-on="physical"] .home-lead__knob { left: 3px; }
+.home-lead__switch button:focus-visible { outline: 1px solid var(--accent, #fa5000); outline-offset: 4px; }
+.home-lead__sep { color: var(--rule-strong, #c8c8c8); }
 
 .home-sr {
   position: absolute;
@@ -91,16 +75,11 @@
 
 
 @media (max-width: 768px) {
-  .home-lead { flex-wrap: wrap; gap: var(--s-3) var(--s-4); }
-  .home-lead__hint { display: none; }
-  .home-lead__switch { margin-left: auto; }
-  .home-lead__switch button { min-width: 88px; }
 
   .home-ux { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-lead__knob,
   .home-lead__switch button { transition: none; }
   .home-sec.is-entering { animation: none; }
 }
