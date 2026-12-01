@@ -190,6 +190,9 @@
       z-index: 2;
       padding-block: var(--s-8);
     }
+    /* Case-study index: sits above Areas of Focus, sharing its rhythm */
+    .ux-work { padding-bottom: 0; }
+    .ux-work .ex-list__name { font-weight: var(--fw-regular); }
 
     @media (max-width: 768px) {
       .ux-hero { min-height: auto; padding-bottom: var(--s-7); }
@@ -430,6 +433,28 @@
     <!-- ========================================================
          Areas of Focus
          ======================================================== -->
+    <section class="ex-shell ux-focus ux-work" aria-labelledby="ux-work-title">
+      <div class="ex-head">
+        <h2 class="ex-annot ex-annot--ink" id="ux-work-title">Selected work</h2>
+        <span class="ex-annot">Case studies</span>
+      </div>
+
+      <a class="ex-list__row" href="study-abroad-assistant/index.html">
+        <span class="ex-annot">01</span>
+        <span class="ex-list__name">Study Abroad Assistant</span>
+        <span class="ex-annot ex-list__discipline">UX / AI</span>
+        <span class="ex-annot">2026</span>
+        <span class="ex-list__cue" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="ex-list__row" href="smart-steps/index.html">
+        <span class="ex-annot">02</span>
+        <span class="ex-list__name">Smart Steps</span>
+        <span class="ex-annot ex-list__discipline">UI/UX + hardware</span>
+        <span class="ex-annot">2026</span>
+        <span class="ex-list__cue" aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
+
     <section class="ex-shell ux-focus ex-reveal">
       <div class="ex-head">
         <span class="ex-annot ex-annot--ink">Disciplines</span>
