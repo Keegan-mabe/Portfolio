@@ -59,7 +59,7 @@ window.KO_PROJECTS = [
     name: 'Stark Watch',
     slug: 'stark-watch',
     category: 'Product Design',
-    year: '2023',
+    year: '2026',
     note: 'In development',
     surface: 'panel',
     drawing: true
