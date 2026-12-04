@@ -397,6 +397,39 @@
 .pc-spec__foot { display: flex; flex-direction: column; gap: 6px; }
 .pc-spec__foot::before { content: ''; width: 24px; height: 1px; background: var(--uc-accent); margin-bottom: 10px; }
 
+/* Material: the ABS tile beside the two reasons */
+.pc-material__tile {
+  background: #000;
+  color: #fff;
+  padding: 28px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pc-material__tile .uc-label { color: var(--pc-mute); }
+.pc-material__tile .uc-small { color: #cfcfcd !important; }
+.pc-material__name {
+  margin-top: auto;
+  font-size: clamp(96px, 10vw, 152px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-weight: var(--fw-bold);
+}
+.pc-material__props { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.pc-material__props li {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 15px;
+  border: 1px solid #3a3a3a;
+  font-size: var(--uc-small);
+}
+.pc-material__props li:nth-child(2) { border-color: var(--uc-accent); color: var(--uc-accent); }
+.uc-js .pc-material .pc-material__tile { opacity: 0; transform: translateY(18px); transition: opacity 800ms var(--uc-ease), transform 900ms var(--uc-ease); }
+.uc-js .pc-material.is-visible .pc-material__tile { opacity: 1; transform: none; }
+
 /* System callouts */
 .pc-callouts { position: relative; outline: 1px solid var(--uc-rule); outline-offset: -1px; background: #fff; }
 .pc-callouts img { width: 100%; height: auto; display: block; }
@@ -428,7 +461,7 @@
 
 /* Grill render band + diagrams */
 .pc-grillband { position: relative; background: #000; color: #fff; }
-.pc-grillband img { width: 100%; height: clamp(420px, 50vw, 720px); object-fit: cover; display: block; }
+.pc-grillband img { width: 100%; max-width: 1440px; height: auto; margin: 0 auto; display: block; }
 .pc-grillband__head { position: absolute; inset: 56px 0 auto; }
 .pc-grillband__head .ex-shell { display: flex; justify-content: space-between; gap: 24px; align-items: baseline; }
 .pc-grillband__head .uc-small { color: #a0a09e; }
@@ -838,6 +871,7 @@
   .uc-js .pc-bars .pc-bar__val,
   .uc-js .pc-callouts .pc-callout,
   .uc-js .pc-spec .pc-spec__art > *,
+  .uc-js .pc-material .pc-material__tile,
   .uc-js .pc-spec .pc-batt rect.cell,
   .uc-js .pc-grills .pc-grill__plate svg,
   .uc-js .pc-how .pc-pen,
