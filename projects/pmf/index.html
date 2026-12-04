@@ -1,44 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="museum" data-page="case" data-ground="paper">
+<html lang="en" data-theme="museum">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pure Mountain Fun — Keegan O'Neill</title>
-  <meta name="description" content="Pure Mountain Fun — a one-week sponsored design sprint. The SnowDay Play Pack, a modular screen-free snow activity kit. 2nd place overall.">
+  <meta name="description" content="Pure Mountain Fun: the SnowDay Play Pack, a one-week sponsored team sprint that took 2nd place out of 200+ participants. Product design case study, 2025.">
   <link rel="stylesheet" href="../../css/museum.css">
-  <link rel="stylesheet" href="../../css/case.css">
-
-  <!-- The reveal is an enhancement: without script nothing would
-       ever be told to arrive, so the page starts arrived. -->
-  <noscript>
-    <style>
-      [data-page='case'] .ex-reveal img,
-      [data-page='case'] .ex-reveal .cs-text__label,
-      [data-page='case'] .ex-reveal .ex-copy,
-      [data-page='case'] .ex-reveal .cs-award__mark,
-      [data-page='case'] .ex-reveal .cs-award__result,
-      [data-page='case'] .ex-reveal .cs-mark__label {
-        opacity: 1;
-        filter: none;
-        transform: none;
-      }
-      [data-page='case'] .ex-reveal .cs-mark__rule { transform: none; }
-    </style>
-  </noscript>
+  <link rel="stylesheet" href="../../css/ux-case.css">
+  <link rel="stylesheet" href="../../css/product-case.css">
+  <script>document.documentElement.classList.add('uc-js');</script>
 </head>
-<body>
+<body class="uc pc">
 
-  <!-- ============================================================
-       Navigation
-       ============================================================ -->
   <nav class="ex-nav">
     <div class="ex-nav__inner">
       <a href="../../index.html" class="ex-nav__mark">K.O.</a>
-
-      <button class="ex-nav__toggle" aria-label="Menu" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-
+      <button class="ex-nav__toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
       <ul class="ex-nav__links">
         <li><a href="../index.html" class="ex-nav__link" aria-current="page">Products</a></li>
         <li><a href="../../ux/index.html" class="ex-nav__link">UX</a></li>
@@ -50,183 +27,297 @@
 
   <main>
 
-    <!-- ========================================================
-         Hero — the kit on snow, the competition above the name
-         ======================================================== -->
-    <header class="cs-hero">
-      <img src="images/web/main-1395.webp"
-           alt="The SnowDay Play Pack laid out on fresh snow"
-           class="cs-hero__img cs-hero__img--cutout"
-           width="1395" height="2397"
-           fetchpriority="high" decoding="async">
-
-      <div class="cs-hero__block">
+    <!-- Hero: the flat lay, softened into the page -->
+    <header class="pc-hero pc-hero--masked">
+      <div class="pc-hero__media">
+        <img class="pc-hero__img" src="images/web/pc-main-1395.webp"
+             srcset="images/web/pc-main-800.webp 800w, images/web/pc-main-1395.webp 1395w"
+             sizes="78vw" width="1395" height="1066"
+             alt="The SnowDay Play Pack laid out on snow: three rings, two toppers, a ball, six balls and two straps"
+             fetchpriority="high" decoding="async">
+      </div>
+      <div class="pc-hero__block">
         <div class="ex-shell">
-          <span class="ex-annot cs-hero__eyebrow">Sponsored design challenge — 2025</span>
-          <h1 class="cs-hero__title">Pure Mountain Fun</h1>
-          <div class="cs-hero__meta">
-            <span class="ex-annot">2025</span>
-            <i aria-hidden="true"></i>
-            <span class="ex-annot">Product design</span>
-            <i aria-hidden="true"></i>
-            <span class="ex-annot">Team project</span>
-            <i aria-hidden="true"></i>
-            <span class="ex-annot">1 week design sprint</span>
+          <p class="ex-annot pc-hero__eyebrow">Sponsored design challenge &mdash; 2025</p>
+          <h1 class="pc-hero__title">Pure Mountain Fun</h1>
+          <div class="pc-hero__meta">
+            <span class="ex-annot">2025</span><i aria-hidden="true"></i>
+            <span class="ex-annot">Product design</span><i aria-hidden="true"></i>
+            <span class="ex-annot">Team project</span><i aria-hidden="true"></i>
+            <span class="ex-annot">1 week sprint</span>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- ========================================================
-         The brief
-         ======================================================== -->
-    <section class="cs-mark ex-reveal">
+    <!-- Intro -->
+    <section class="pc-intro">
       <div class="ex-shell">
-        <div class="cs-mark__rule"></div>
-        <span class="ex-annot ex-annot--ink cs-mark__label">Project brief</span>
-      </div>
-    </section>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/3-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/3-960.webp 960w, images/web/3-1440.webp 1440w, images/web/3-1920.webp 1920w" alt="Challenge 4: Snow Day Fun — the competition brief" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <!-- ========================================================
-         Research
-         ======================================================== -->
-    <section class="cs-mark ex-reveal">
-      <div class="ex-shell">
-        <div class="cs-mark__rule"></div>
-        <span class="ex-annot ex-annot--ink cs-mark__label">Research</span>
-      </div>
-    </section>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/14-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/14-960.webp 960w, images/web/14-1440.webp 1440w, images/web/14-1920.webp 1920w" alt="Market analysis: existing outdoor games and the gaps in cold, wet conditions" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/5-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/5-960.webp 960w, images/web/5-1440.webp 1440w, images/web/5-1920.webp 1920w" alt="Goals and design criteria: lightweight, compact, snow compatible, easy setup" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <!-- ========================================================
-         Ideation
-         ======================================================== -->
-    <section class="cs-mark ex-reveal">
-      <div class="ex-shell">
-        <div class="cs-mark__rule"></div>
-        <span class="ex-annot ex-annot--ink cs-mark__label">Ideation</span>
-      </div>
-    </section>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/4-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/4-960.webp 960w, images/web/4-1440.webp 1440w, images/web/4-1920.webp 1920w" alt="Ideation sketches: collapsible rings, ski pole toppers, packable forms" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <!-- ========================================================
-         The concept
-         ======================================================== -->
-    <section class="cs-mark ex-reveal">
-      <div class="ex-shell">
-        <div class="cs-mark__rule"></div>
-        <span class="ex-annot ex-annot--ink cs-mark__label">The SnowDay Play Pack</span>
-      </div>
-    </section>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/1-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/1-960.webp 960w, images/web/1-1440.webp 1440w, images/web/1-1920.webp 1920w" alt="SnowDay Play Pack, the kit laid out on snow" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/6-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/6-960.webp 960w, images/web/6-1440.webp 1440w, images/web/6-1920.webp 1920w" alt="What the pack contains: rings, balls, Frisball, ski pole toppers, straps, cards, bag" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/7-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/7-960.webp 960w, images/web/7-1440.webp 1440w, images/web/7-1920.webp 1920w" alt="Ski pole topper, rings and compression bag" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/8-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/8-960.webp 960w, images/web/8-1440.webp 1440w, images/web/8-1920.webp 1920w" alt="Balls, Frisball, velcro straps and instruction cards" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/9-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/9-960.webp 960w, images/web/9-1440.webp 1440w, images/web/9-1920.webp 1920w" alt="Game variations: Ringshot, Snowcap Knockout, Polar Point, Glacier Disc, Frostline" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/10-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/10-960.webp 960w, images/web/10-1440.webp 1440w, images/web/10-1920.webp 1920w" alt="Challenge cards that add twists to each game" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/12-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/12-960.webp 960w, images/web/12-1440.webp 1440w, images/web/12-1920.webp 1920w" alt="Tech pack: dimensions and quantities for every component" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/13-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/13-960.webp 960w, images/web/13-1440.webp 1440w, images/web/13-1920.webp 1920w" alt="CMF-T: recycled TPU, silicone, hook and loop, nylon, and the colour palette" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/11-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/11-960.webp 960w, images/web/11-1440.webp 1440w, images/web/11-1920.webp 1920w" alt="Storyboard: a family opens the pack at 4:30 PM and plays until sunset" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--final ex-reveal">
-      <img src="images/web/15-1920.webp" sizes="100vw" srcset="images/web/15-960.webp 960w, images/web/15-1440.webp 1440w, images/web/15-1920.webp 1920w" alt="SnowDay Play Pack, the finished kit and bag on snow" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <!-- ========================================================
-         Outcome — the payoff, and the only display type on the
-         page after the hero
-         ======================================================== -->
-    <section class="cs-award ex-reveal">
-      <div class="ex-shell">
-
-        <div class="cs-award__mark">
-          <i class="cs-award__tick" aria-hidden="true"></i>
-          <span class="ex-annot ex-annot--accent">Outcome</span>
+        <div class="uc-grid">
+          <p class="uc-intro pc-intro__lede pc-fog">The SnowDay Play Pack. One small bag of rings, balls and toppers for games in the snow after the lifts close.</p>
         </div>
-
-        <div class="cs-award__body">
-          <p class="cs-award__result">2nd place<br>overall</p>
-          <p class="ex-copy ex-copy--prose cs-award__note">
-            Awarded 2nd place out of more than 200 participants, for its visual identity, collaborative execution, and a product experience that stayed connected to the brief.
-          </p>
+        <div class="uc-grid uc-pillars pc-stagger">
+          <div class="uc-pillar"><h2 class="uc-label">The brief</h2><p class="uc-body">A screen-free snow game for after the slopes.</p></div>
+          <div class="uc-pillar"><h2 class="uc-label">The kit</h2><p class="uc-body">Mix-and-match parts, plus the ski poles you already have.</p></div>
+          <div class="uc-pillar"><h2 class="uc-label">How we worked</h2><p class="uc-body">A one-week team sprint, research to tech pack.</p></div>
         </div>
-
       </div>
     </section>
 
-    <!-- ========================================================
-         Onward
-         ======================================================== -->
-    <section class="cs-onward">
+    <!-- Key numbers -->
+    <section class="uc-section">
       <div class="ex-shell">
-        <div class="ex-onward">
-          <a href="../index.html" class="ex-link">
-            All products <span class="ex-link__cue" aria-hidden="true">&rarr;</span>
-          </a>
-          <a href="../../ux/index.html" class="ex-link">
-            UX <span class="ex-link__cue" aria-hidden="true">&rarr;</span>
-          </a>
-          <a href="../../index.html" class="ex-link">
-            Home <span class="ex-link__cue" aria-hidden="true">&rarr;</span>
-          </a>
+        <div class="pc-stats">
+          <div class="pc-stat"><span class="pc-num pc-accent">2nd</span><span class="uc-small">place overall</span></div>
+          <div class="pc-stat"><span class="pc-num" data-count="200" data-suf="+">200+</span><span class="uc-small">participants</span></div>
+          <div class="pc-stat"><span class="pc-num" data-count="1">1</span><span class="uc-small">week</span></div>
+          <div class="pc-stat"><span class="pc-num" data-count="10">10</span><span class="uc-small">parts in the pack</span></div>
+          <div class="pc-stat"><span class="pc-num" data-count="5">5</span><span class="uc-small">games, plus your own</span></div>
         </div>
+      </div>
+    </section>
+
+    <!-- In use -->
+    <section class="uc-section">
+      <div class="ex-shell">
+        <div class="uc-grid pc-tiles">
+          <div class="pc-tile__frame pc-span-8 pc-wipe" style="height: clamp(360px, 42vw, 600px)"><img src="images/web/pc-play-960.webp" srcset="images/web/pc-play-800.webp 800w, images/web/pc-play-960.webp 960w" sizes="(max-width: 767px) 92vw, 62vw" width="960" height="984" loading="lazy" decoding="async" alt="Kids playing a SnowDay game with ski poles and a frisbee in front of the mountains"></div>
+          <div class="pc-tile__frame pc-span-4 pc-wipe" style="height: clamp(360px, 42vw, 600px)"><img src="images/web/pc-carry-573.webp" width="573" height="684" loading="lazy" decoding="async" style="object-position: right center" alt="The Pure Mountain Fun bag clipped to a belt loop"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Goals -->
+    <section class="uc-section" aria-labelledby="goal">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="goal">The goal.</h2>
+          <p class="uc-label">Set before we sketched anything.</p>
+        </header>
+        <div class="uc-grid pc-goals pc-stagger">
+          <div class="pc-goal"><span class="uc-small">What</span><p class="uc-intro">A lightweight play pack.</p></div>
+          <div class="pc-goal"><span class="uc-small">Why</span><p class="uc-intro">Legs tire before the fun does.</p></div>
+          <div class="pc-goal"><span class="uc-small">When</span><p class="uc-intro">After the lifts close.</p></div>
+          <div class="pc-goal"><span class="uc-small">How</span><p class="uc-intro">Modular, weatherproof pieces.</p></div>
+          <div class="pc-goal"><span class="uc-small">Where</span><p class="uc-intro">Any open, snowy spot.</p></div>
+          <div class="pc-goal"><span class="uc-small">Who</span><p class="uc-intro">Families and friends.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gaps to criteria -->
+    <section class="uc-section" aria-labelledby="gaps">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="gaps">What the market was missing.</h2>
+          <p class="uc-label">Market analysis of portable outdoor games.</p>
+        </header>
+        <div class="pc-cols pc-stagger" style="--n: 4">
+          <div class="pc-col pc-col--rule"><span class="uc-small" style="color: var(--uc-fg-3)">01</span><span class="pc-title-s">Built for warm weather</span></div>
+          <div class="pc-col pc-col--rule"><span class="uc-small" style="color: var(--uc-fg-3)">02</span><span class="pc-title-s">Too bulky to carry</span></div>
+          <div class="pc-col pc-col--rule"><span class="uc-small" style="color: var(--uc-fg-3)">03</span><span class="pc-title-s">Materials fail in the cold</span></div>
+          <div class="pc-col pc-col--rule"><span class="uc-small" style="color: var(--uc-fg-3)">04</span><span class="pc-title-s">One game, one way</span></div>
+        </div>
+        <p class="uc-label" style="margin-top: 56px">So the pack had to be</p>
+        <ul class="pc-tags pc-stagger" style="margin-top: 16px; gap: 12px">
+          <li class="pc-tag pc-tag--lg">Lightweight and compact</li>
+          <li class="pc-tag pc-tag--lg">Multipurpose</li>
+          <li class="pc-tag pc-tag--lg">Snow compatible</li>
+          <li class="pc-tag pc-tag--lg">Easy to set up</li>
+          <li class="pc-tag pc-tag--lg">Creative</li>
+          <li class="pc-tag pc-tag--lg">Family friendly</li>
+          <li class="pc-tag pc-tag--lg">Active</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Ideation -->
+    <section class="uc-section" aria-labelledby="idea">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="idea">Collapsible everything.</h2>
+          <p class="uc-label">Team ideation sketches.</p>
+        </header>
+        <div class="pc-tile__frame pc-tile__frame--line pc-wipe" style="aspect-ratio: 1853 / 826"><img src="images/web/pc-ideation-1600.webp" srcset="images/web/pc-ideation-800.webp 800w, images/web/pc-ideation-1600.webp 1600w, images/web/pc-ideation-1853.webp 1853w" sizes="92vw" width="1853" height="826" loading="lazy" decoding="async" alt="Ideation sketches: a ski pole topper, collapsing balls, a card, ring layouts and folding pieces"></div>
+      </div>
+    </section>
+
+    <!-- Kit -->
+    <section class="uc-section" aria-labelledby="bag">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="bag">What&rsquo;s in the bag.</h2>
+          <p class="uc-label">Ten parts that mix and match.</p>
+        </header>
+        <div class="uc-grid pc-kit">
+          <figure class="pc-kit__item"><div class="pc-tile__frame pc-wipe"><img src="images/web/pc-rings-439.webp" width="439" height="399" loading="lazy" decoding="async" alt="A foldable ring on snow"></div><figcaption class="pc-kit__cap"><span class="pc-title-s">6</span><span class="uc-small pc-bold">Rings</span><span class="uc-small">12 in. and 9 in., link together.</span></figcaption></figure>
+          <figure class="pc-kit__item"><div class="pc-tile__frame pc-wipe"><img src="images/web/pc-topper-325.webp" width="325" height="984" loading="lazy" decoding="async" alt="An orange silicone topper on a ski pole"></div><figcaption class="pc-kit__cap"><span class="pc-title-s">2</span><span class="uc-small pc-bold">Ski pole toppers</span><span class="uc-small">Silicone, fits any pole.</span></figcaption></figure>
+          <figure class="pc-kit__item"><div class="pc-tile__frame pc-wipe"><img src="images/web/pc-balls-415.webp" width="415" height="367" loading="lazy" decoding="async" alt="Blue and orange balls on snow"></div><figcaption class="pc-kit__cap"><span class="pc-title-s">6</span><span class="uc-small pc-bold">Balls</span><span class="uc-small">TPU, squish to pack.</span></figcaption></figure>
+          <figure class="pc-kit__item"><div class="pc-tile__frame pc-wipe"><img src="images/web/pc-frisball-415.webp" width="415" height="561" loading="lazy" decoding="async" alt="The green Frisball on snow"></div><figcaption class="pc-kit__cap"><span class="pc-title-s">1</span><span class="uc-small pc-bold">Frisball</span><span class="uc-small">Folds flat into a disc.</span></figcaption></figure>
+          <figure class="pc-kit__item"><div class="pc-tile__frame pc-wipe"><img src="images/web/pc-straps-417.webp" width="417" height="367" loading="lazy" decoding="async" alt="A red hook and loop strap on snow"></div><figcaption class="pc-kit__cap"><span class="pc-title-s">2</span><span class="uc-small pc-bold">Velcro straps</span><span class="uc-small">72 in. hook and loop.</span></figcaption></figure>
+          <figure class="pc-kit__item"><div class="pc-tile__frame pc-wipe"><img src="images/web/pc-cards-417.webp" width="417" height="561" loading="lazy" decoding="async" alt="The instruction card deck on a keyring clip"></div><figcaption class="pc-kit__cap"><span class="pc-title-s">35</span><span class="uc-small pc-bold">Cards</span><span class="uc-small">5 how-to, 30 challenge.</span></figcaption></figure>
+          <figure class="pc-kit__item"><div class="pc-tile__frame pc-wipe"><img src="images/web/pc-bag-439.webp" width="439" height="504" loading="lazy" decoding="async" alt="The compression bag clipped to a belt"></div><figcaption class="pc-kit__cap"><span class="pc-title-s">1</span><span class="uc-small pc-bold">Compression bag</span><span class="uc-small">Squeezes down to carry.</span></figcaption></figure>
+          <div class="pc-kit__item"><div class="pc-kit__packed pc-fog"><span class="uc-small">Packed</span><span class="pc-num">12 &times; 9 in.</span><span class="uc-small">3 in. thick, compressed.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sizes -->
+    <section class="uc-section" aria-labelledby="sizes">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="sizes">Sized to pack.</h2>
+          <p class="uc-label">Largest dimension, inches. From the tech pack.</p>
+        </header>
+        <div class="pc-bars" style="--label-w: 25%; --value-w: 17%" role="img" aria-label="Largest dimension of each part in inches: velcro strap 72, large ring 12, compression bag 12, small ring 9, Frisball 9, challenge card 5.25, ball 3, ski pole topper 3.">
+          <div class="pc-bars__grid" aria-hidden="true">
+            <span style="--at: 0%"><em>0</em></span><span style="--at: 14.29%"><em>2</em></span><span style="--at: 28.57%"><em>4</em></span><span style="--at: 42.86%"><em>6</em></span><span style="--at: 57.14%"><em>8</em></span><span style="--at: 71.43%"><em>10</em></span><span style="--at: 85.71%"><em>12</em></span><span style="--at: 100%"><em>14</em></span>
+          </div>
+          <ol class="pc-bars__list" aria-hidden="true">
+            <li class="pc-bar"><span class="pc-bar__label">Velcro strap</span><span class="pc-bar__track" style="--v: 104%"><span class="pc-bar__fill pc-bar__fill--acc"></span><span class="pc-bar__break"></span><span class="pc-bar__val">72 &times; 2 in.</span></span></li>
+            <li class="pc-bar"><span class="pc-bar__label">Large ring</span><span class="pc-bar__track" style="--v: 85.71%"><span class="pc-bar__fill"></span><span class="pc-bar__val">12 in.</span></span></li>
+            <li class="pc-bar"><span class="pc-bar__label">Compression bag</span><span class="pc-bar__track" style="--v: 85.71%"><span class="pc-bar__fill"></span><span class="pc-bar__val">12 &times; 9 in.</span></span></li>
+            <li class="pc-bar"><span class="pc-bar__label">Small ring</span><span class="pc-bar__track" style="--v: 64.29%"><span class="pc-bar__fill"></span><span class="pc-bar__val">9 in.</span></span></li>
+            <li class="pc-bar"><span class="pc-bar__label">Frisball</span><span class="pc-bar__track" style="--v: 64.29%"><span class="pc-bar__fill"></span><span class="pc-bar__val">9 in.</span></span></li>
+            <li class="pc-bar"><span class="pc-bar__label">Challenge card</span><span class="pc-bar__track" style="--v: 37.5%"><span class="pc-bar__fill"></span><span class="pc-bar__val">5.25 in.</span></span></li>
+            <li class="pc-bar"><span class="pc-bar__label">Ball</span><span class="pc-bar__track" style="--v: 21.43%"><span class="pc-bar__fill"></span><span class="pc-bar__val">3 in.</span></span></li>
+            <li class="pc-bar"><span class="pc-bar__label">Ski pole topper</span><span class="pc-bar__track" style="--v: 21.43%"><span class="pc-bar__fill"></span><span class="pc-bar__val">3 in.</span></span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Games -->
+    <section class="uc-section" aria-labelledby="games">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="games">Five games, then make up your own.</h2>
+          <p class="uc-label">All use your own ski poles.</p>
+        </header>
+        <div class="uc-grid pc-games">
+          <ol class="pc-rows pc-games__list pc-stagger">
+            <li class="pc-row"><span class="pc-row__n">01</span><span class="uc-body">Ringshot</span><span class="uc-small" style="color: var(--uc-fg-2)">Poles</span></li>
+            <li class="pc-row"><span class="pc-row__n">02</span><span class="uc-body">Ringshot</span><span class="uc-small is-ground">Ground</span></li>
+            <li class="pc-row"><span class="pc-row__n">03</span><span class="uc-body">Snowcap Knockout</span><span class="uc-small" style="color: var(--uc-fg-2)">Poles</span></li>
+            <li class="pc-row"><span class="pc-row__n">04</span><span class="uc-body">Polar Point</span><span class="uc-small" style="color: var(--uc-fg-2)">Poles</span></li>
+            <li class="pc-row"><span class="pc-row__n">05</span><span class="uc-body">Glacier Disc</span><span class="uc-small" style="color: var(--uc-fg-2)">Poles</span></li>
+            <li class="pc-row"><span class="pc-row__n">06</span><span class="uc-body">Frostline</span><span class="uc-small" style="color: var(--uc-fg-2)">Poles</span></li>
+            <li class="pc-row"><span class="pc-row__n">07</span><span class="uc-body">Frostline</span><span class="uc-small is-ground">Ground</span></li>
+          </ol>
+          <div class="pc-games__cards">
+            <div class="pc-tile__frame pc-wipe" style="aspect-ratio: 1824 / 508"><img src="images/web/pc-challenge-1600.webp" srcset="images/web/pc-challenge-800.webp 800w, images/web/pc-challenge-1600.webp 1600w, images/web/pc-challenge-1824.webp 1824w" sizes="(max-width: 1023px) 92vw, 56vw" width="1824" height="508" loading="lazy" decoding="async" alt="Four challenge cards: the deck back, Frenzy, Blind Barrage and a blank write-your-own card"></div>
+            <div class="pc-cols">
+              <div class="pc-col pc-col--center"><span class="pc-title-s" data-count="20">20</span><span class="uc-small" style="color: var(--uc-fg-2)">challenge cards</span></div>
+              <div class="pc-col pc-col--center"><span class="pc-title-s" data-count="10">10</span><span class="uc-small" style="color: var(--uc-fg-2)">blank, write your own</span></div>
+              <div class="pc-col pc-col--center"><span class="pc-title-s">3.75 &times; 5.25 in.</span><span class="uc-small" style="color: var(--uc-fg-2)">card size</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Storyboard -->
+    <section class="uc-section" aria-labelledby="evening">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="evening">4:30 to 6:30 PM.</h2>
+          <p class="uc-label">One evening with the pack.</p>
+        </header>
+        <div class="pc-timeline">
+          <span class="pc-timeline__time">4:30 PM</span>
+          <span class="pc-timeline__time pc-timeline__time--r">6:30 PM</span>
+          <span class="pc-timeline__line" aria-hidden="true"></span>
+          <ol>
+            <li class="is-end" style="--at: 0%"><i aria-hidden="true"></i><span>Lifts close</span></li>
+            <li style="--at: 20%"><i aria-hidden="true"></i><span>Open the pack</span></li>
+            <li style="--at: 40%"><i aria-hidden="true"></i><span>Snowcap Knockout</span></li>
+            <li style="--at: 60%"><i aria-hidden="true"></i><span>Switch to Frostline</span></li>
+            <li style="--at: 80%"><i aria-hidden="true"></i><span>Challenge cards</span></li>
+            <li class="is-end" style="--at: 100%"><i aria-hidden="true"></i><span>Sunset, pack up</span></li>
+          </ol>
+        </div>
+        <div class="pc-tile__frame pc-tile__frame--line pc-wipe" style="aspect-ratio: 1920 / 799"><img src="images/web/pc-storyboard-1600.webp" srcset="images/web/pc-storyboard-800.webp 800w, images/web/pc-storyboard-1600.webp 1600w, images/web/pc-storyboard-1920.webp 1920w" sizes="92vw" width="1920" height="799" loading="lazy" decoding="async" alt="Twelve-panel storyboard of a family opening the pack after skiing and playing until sunset"></div>
+      </div>
+    </section>
+
+    <!-- CMF -->
+    <section class="uc-section" aria-labelledby="cmf">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="cmf">Color, material, finish.</h2>
+          <p class="uc-label">Bright enough to find in the snow.</p>
+        </header>
+        <ul class="pc-palette">
+          <li><b style="background: #8338ec"></b>#8338EC</li>
+          <li><b style="background: #ffff00"></b>#FFFF00</li>
+          <li><b style="background: #ff006e"></b>#FF006E</li>
+          <li><b style="background: #40fa07"></b>#40FA07</li>
+          <li><b style="background: #ff6a00"></b>#FF6A00</li>
+          <li><b style="background: #3a86ff"></b>#3A86FF</li>
+          <li><b style="background: #fc2f00"></b>#FC2F00</li>
+        </ul>
+        <div class="pc-cols pc-stagger" style="--n: 4; margin-top: 64px; border-top: 1px solid var(--uc-fg); padding-top: 20px">
+          <div class="pc-col pc-col--center"><span class="pc-title-s">Recycled TPU</span><span class="uc-small" style="color: var(--uc-fg-2)">Balls and rings.</span></div>
+          <div class="pc-col pc-col--center"><span class="pc-title-s">Silicone</span><span class="uc-small" style="color: var(--uc-fg-2)">Grip in the cold.</span></div>
+          <div class="pc-col pc-col--center"><span class="pc-title-s">Hook and loop</span><span class="uc-small" style="color: var(--uc-fg-2)">Works with gloves.</span></div>
+          <div class="pc-col pc-col--center"><span class="pc-title-s">Nylon</span><span class="uc-small" style="color: var(--uc-fg-2)">Bag and straps.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final -->
+    <section class="uc-section">
+      <div class="ex-shell">
+        <div class="pc-tile__frame pc-wipe" style="max-width: 1000px; margin: 0 auto; aspect-ratio: 1162 / 984"><img src="images/web/pc-final-1162.webp" srcset="images/web/pc-final-800.webp 800w, images/web/pc-final-1162.webp 1162w" sizes="(max-width: 1100px) 92vw, 1000px" width="1162" height="984" loading="lazy" decoding="async" alt="The finished pack: the teal bag, six balls, two red straps, the green Frisball and two orange toppers on snow"></div>
+      </div>
+    </section>
+
+    <!-- Outcome -->
+    <section class="uc-section uc-section--xl">
+      <div class="ex-shell">
+        <div class="pc-closing">
+          <p class="uc-label">Outcome</p>
+          <div class="uc-grid pc-fog">
+            <div style="grid-column: 1 / span 5">
+              <p class="pc-outcome__big"><span>2nd</span></p>
+              <p class="uc-body" style="color: var(--uc-fg-2); margin-top: 12px">out of 200+ participants</p>
+            </div>
+            <p class="uc-intro" style="grid-column: 7 / span 6">Judged on visual identity, teamwork, and how well the product fit the brief.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Next project -->
+    <section class="uc-next" aria-label="Next project">
+      <div class="ex-shell">
+        <div class="uc-next__top">
+          <span>Next project</span>
+          <a class="uc-next__back" href="../index.html">All products&nbsp;&nbsp;&uarr;</a>
+        </div>
+        <a class="uc-grid uc-next__card" href="../basics-packaging/index.html">
+          <div class="uc-next__title">
+            <span class="uc-next__index">04 / 04</span>
+            <span class="uc-intro uc-next__name">Basics Packaging <span class="uc-next__arrow" aria-hidden="true">&rarr;</span></span>
+          </div>
+          <div class="uc-next__media">
+            <img src="../basics-packaging/images/web/1-1444.webp" width="1444" height="1089" loading="lazy" decoding="async" alt="">
+          </div>
+        </a>
       </div>
     </section>
 
   </main>
 
-  <!-- ============================================================
-       Footer
-       ============================================================ -->
   <footer class="ex-foot">
     <div class="ex-shell ex-foot__inner">
       <span class="ex-annot ex-annot--ink">Keegan O&rsquo;Neill</span>
-      <span class="ex-annot">Industrial &amp; product design</span>
+      <span class="ex-annot">Industrial, product &amp; UX design</span>
       <span class="ex-annot">2026</span>
     </div>
   </footer>
 
   <script src="../../js/museum.js"></script>
+  <script src="../../js/product-case.js"></script>
 </body>
 </html>

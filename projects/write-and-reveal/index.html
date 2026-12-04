@@ -1,43 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="museum" data-page="case">
+<html lang="en" data-theme="museum">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Write and Reveal Wand — Keegan O'Neill</title>
-  <meta name="description" content="Write and Reveal Wand — a misting wand and wax pen that turn reading and writing practice into something kids reveal. Industrial design case study, 2025.">
+  <meta name="description" content="Write and Reveal Wand: a misting wand and a clear wax pen that turn writing practice into a reveal. Kids toy design case study, 2025.">
   <link rel="stylesheet" href="../../css/museum.css">
-  <link rel="stylesheet" href="../../css/case.css">
-
-  <!-- The reveal is an enhancement: without script nothing would
-       ever be told to arrive, so the page starts arrived. -->
-  <noscript>
-    <style>
-      [data-page='case'] .ex-reveal img,
-      [data-page='case'] .ex-reveal .cs-text__label,
-      [data-page='case'] .ex-reveal .ex-copy,
-      [data-page='case'] .ex-reveal .cs-mark__label {
-        opacity: 1;
-        filter: none;
-        transform: none;
-      }
-      [data-page='case'] .ex-reveal .cs-mark__rule { transform: none; }
-    </style>
-  </noscript>
+  <link rel="stylesheet" href="../../css/ux-case.css">
+  <link rel="stylesheet" href="../../css/product-case.css">
+  <script>document.documentElement.classList.add('uc-js');</script>
 </head>
-<body>
+<body class="uc pc">
 
-  <!-- ============================================================
-       Navigation — the theme's, unchanged. The palette flip in
-       css/case.css inverts it for the dark ground.
-       ============================================================ -->
   <nav class="ex-nav">
     <div class="ex-nav__inner">
       <a href="../../index.html" class="ex-nav__mark">K.O.</a>
-
-      <button class="ex-nav__toggle" aria-label="Menu" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-
+      <button class="ex-nav__toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
       <ul class="ex-nav__links">
         <li><a href="../index.html" class="ex-nav__link" aria-current="page">Products</a></li>
         <li><a href="../../ux/index.html" class="ex-nav__link">UX</a></li>
@@ -49,201 +27,326 @@
 
   <main>
 
-    <!-- ========================================================
-         Hero
-         ======================================================== -->
-    <header class="cs-hero">
-      <img src="images/web/hero-1920.webp" sizes="(max-aspect-ratio: 16/9) 188vh, 104vw" srcset="images/web/hero-960.webp 960w, images/web/hero-1440.webp 1440w, images/web/hero-1920.webp 1920w"
-           alt="The Write and Reveal Wand held in a hand"
-           class="cs-hero__img"
-           width="1920" height="1080"
-           fetchpriority="high" decoding="async">
-
-      <div class="cs-hero__block">
+    <!-- Hero: the photograph carries the name -->
+    <header class="pc-hero pc-hero--photo">
+      <div class="pc-hero__media">
+        <img class="pc-hero__img" src="images/web/hero-1920.webp"
+             srcset="images/web/hero-960.webp 960w, images/web/hero-1440.webp 1440w, images/web/hero-1920.webp 1920w"
+             sizes="100vw" width="1920" height="1080"
+             alt="The Write and Reveal Wand held in a hand, with the words Write and Reveal"
+             fetchpriority="high" decoding="async">
+      </div>
+      <div class="pc-hero__ramp pc-hero__ramp--dark"></div>
+      <div class="pc-hero__block">
         <div class="ex-shell">
-          <h1 class="cs-hero__title cs-hero__title--quiet">Write and Reveal Wand</h1>
-          <div class="cs-hero__meta">
-            <span class="ex-annot">2025</span>
-            <i aria-hidden="true"></i>
-            <span class="ex-annot">Kids toy</span>
-            <i aria-hidden="true"></i>
-            <span class="ex-annot">6 week project</span>
+          <h1 class="uc-sr">Write and Reveal Wand</h1>
+          <div class="pc-hero__meta">
+            <span class="ex-annot">2025</span><i aria-hidden="true"></i>
+            <span class="ex-annot">Kids toy</span><i aria-hidden="true"></i>
+            <span class="ex-annot">6 weeks</span>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- ========================================================
-         Project brief
-         ======================================================== -->
-    <section class="cs-text ex-reveal">
+    <!-- Intro -->
+    <section class="pc-intro">
       <div class="ex-shell">
-        <span class="ex-annot ex-annot--ink cs-text__label">Project brief</span>
-        <p class="ex-copy ex-copy--prose">
-          For this project, I was challenged to design a product that used an atomizer in a new way. Instead of creating another basic misting product, I wanted to see how the technology could be used to make learning more fun and interactive for kids. From there, I started exploring different ways mist could become part of play, reading, and writing.
-        </p>
-      </div>
-    </section>
-
-    <!-- ========================================================
-         Research — 01 to 05
-         ======================================================== -->
-    <section class="cs-mark ex-reveal">
-      <div class="ex-shell">
-        <div class="cs-mark__rule"></div>
-        <span class="ex-annot ex-annot--ink cs-mark__label">Research</span>
-      </div>
-    </section>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/1-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/1-960.webp 960w, images/web/1-1440.webp 1440w, images/web/1-1920.webp 1920w" alt="Component analysis: atomizer, wick, PCB, power bank, wick housing and power cord" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/2-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/2-960.webp 960w, images/web/2-1440.webp 1440w, images/web/2-1920.webp 1920w" alt="Opportunity statement for the misting device" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/3-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/3-960.webp 960w, images/web/3-1440.webp 1440w, images/web/3-1920.webp 1920w" alt="Direct and indirect market: reading toys, bubble wands, kinetic sand" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/4-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/4-960.webp 960w, images/web/4-1440.webp 1440w, images/web/4-1920.webp 1920w" alt="Personal inventory of a three to ten year old: crayons, picture book, water bottle, soft toy" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/5-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/5-960.webp 960w, images/web/5-1440.webp 1440w, images/web/5-1920.webp 1920w" alt="Analogous examples: fog machine, water reveal art, toy wand" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <!-- ========================================================
-         Ideation — 06 to 08
-         ======================================================== -->
-    <section class="cs-mark ex-reveal">
-      <div class="ex-shell">
-        <div class="cs-mark__rule"></div>
-        <span class="ex-annot ex-annot--ink cs-mark__label">Ideation</span>
-      </div>
-    </section>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/6-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/6-960.webp 960w, images/web/6-1440.webp 1440w, images/web/6-1920.webp 1920w" alt="Three sheets of ideation sketches exploring wand and staff forms" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/7-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/7-960.webp 960w, images/web/7-1440.webp 1440w, images/web/7-1920.webp 1920w" alt="First and second CAD models, from a flat housing to a turned wand form" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/8-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/8-960.webp 960w, images/web/8-1440.webp 1440w, images/web/8-1920.webp 1920w" alt="SCAMPER substitution study: coloured and scented water in place of plain mist" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <!-- ========================================================
-         Prototyping — 09 to 10
-         ======================================================== -->
-    <section class="cs-mark ex-reveal">
-      <div class="ex-shell">
-        <div class="cs-mark__rule"></div>
-        <span class="ex-annot ex-annot--ink cs-mark__label">Prototyping</span>
-      </div>
-    </section>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/9-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/9-960.webp 960w, images/web/9-1440.webp 1440w, images/web/9-1920.webp 1920w" alt="Test fitting the electronics, battery and water reservoir inside the printed shells" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/10-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/10-960.webp 960w, images/web/10-1440.webp 1440w, images/web/10-1920.webp 1920w" alt="CMF: sanding the shells and spraying the blue body with its orange button" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <!-- ========================================================
-         My solution — the concept the last boards present
-         ======================================================== -->
-    <section class="cs-text ex-reveal">
-      <div class="ex-shell">
-        <span class="ex-annot ex-annot--ink cs-text__label">My solution</span>
-        <p class="ex-copy ex-copy--prose">
-          The final concept became the Write and Reveal Wand, an interactive toy that pairs a misting wand with a clear wax pen. Kids can draw or write something that is almost invisible, then use the wand to reveal it through fog. Through testing with kids and building multiple prototypes, I refined the form to work better for smaller hands and created an experience that mixes learning with a little bit of magic.
-        </p>
-      </div>
-    </section>
-
-    <!-- ========================================================
-         The product — 11 to 16
-         ======================================================== -->
-    <section class="cs-mark ex-reveal">
-      <div class="ex-shell">
-        <div class="cs-mark__rule"></div>
-        <span class="ex-annot ex-annot--ink cs-mark__label">The product</span>
-      </div>
-    </section>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/11-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/11-960.webp 960w, images/web/11-1440.webp 1440w, images/web/11-1920.webp 1920w" alt="The problem: unengaged learners, frustrated parents, play versus learning" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/12-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/12-960.webp 960w, images/web/12-1440.webp 1440w, images/web/12-1920.webp 1920w" alt="Intended user: children three to ten years old learning to read and write" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/13-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/13-960.webp 960w, images/web/13-1440.webp 1440w, images/web/13-1920.webp 1920w" alt="The wand beside a sheet where wax letters have come up through the mist" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/14-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/14-960.webp 960w, images/web/14-1440.webp 1440w, images/web/14-1920.webp 1920w" alt="Positioned against a water reveal pen and a LeapFrog pen" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/15-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/15-960.webp 960w, images/web/15-1440.webp 1440w, images/web/15-1920.webp 1920w" alt="CMF: lightweight plastic body, smooth finish, orange button, held in a hand" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/16-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/16-960.webp 960w, images/web/16-1440.webp 1440w, images/web/16-1920.webp 1920w" alt="Colourways and the wand boxed on a toy shelf" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <!-- ========================================================
-         Final — the two photographs, edge to edge
-         ======================================================== -->
-    <figure class="cs-plate cs-plate--final ex-reveal">
-      <img src="images/web/wandfinal6-2500.webp" sizes="100vw" srcset="images/web/wandfinal6-960.webp 960w, images/web/wandfinal6-1600.webp 1600w, images/web/wandfinal6-2500.webp 2500w" alt="The finished wand with its wax pen, photographed on black" width="2500" height="2252" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--final ex-reveal">
-      <img src="images/web/wandfinal7-2500.webp" sizes="100vw" srcset="images/web/wandfinal7-960.webp 960w, images/web/wandfinal7-1600.webp 1600w, images/web/wandfinal7-2500.webp 2500w" alt="The wand beside a page of letters revealed in mist" width="2500" height="1663" loading="lazy" decoding="async">
-    </figure>
-
-    <!-- ========================================================
-         Onward
-         ======================================================== -->
-    <section class="cs-onward">
-      <div class="ex-shell">
-        <div class="ex-onward">
-          <a href="../index.html" class="ex-link">
-            All products <span class="ex-link__cue" aria-hidden="true">&rarr;</span>
-          </a>
-          <a href="../../ux/index.html" class="ex-link">
-            UX <span class="ex-link__cue" aria-hidden="true">&rarr;</span>
-          </a>
-          <a href="../../index.html" class="ex-link">
-            Home <span class="ex-link__cue" aria-hidden="true">&rarr;</span>
-          </a>
+        <div class="uc-grid">
+          <p class="uc-intro pc-intro__lede pc-fog">A misting wand and a clear wax pen. Write it invisible, mist the page, watch it appear.</p>
         </div>
+        <div class="uc-grid uc-pillars pc-stagger">
+          <div class="uc-pillar"><h2 class="uc-label">The brief</h2><p class="uc-body">Use an atomizer in a new way.</p></div>
+          <div class="uc-pillar"><h2 class="uc-label">The idea</h2><p class="uc-body">Mist that turns writing practice into a reveal.</p></div>
+          <div class="uc-pillar"><h2 class="uc-label">My part</h2><p class="uc-body">Research, sketching, CAD, prototypes and finishing.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="uc-section pc-how" aria-labelledby="how">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="how">How it works.</h2>
+          <p class="uc-label">No screen.</p>
+        </header>
+        <ol class="uc-grid pc-how__steps" style="list-style: none">
+          <li class="pc-how__step"><span class="uc-small pc-accent">01</span><span class="pc-display">Write</span><span class="uc-body">Clear wax pen. Almost invisible.</span></li>
+          <li class="pc-how__step"><span class="uc-small pc-accent">02</span><span class="pc-display">Mist</span><span class="uc-body">Press the button for a colored mist.</span></li>
+          <li class="pc-how__step"><span class="uc-small pc-accent">03</span><span class="pc-display">Reveal</span><span class="uc-body">The wax resists. Letters appear.</span></li>
+        </ol>
+      </div>
+      <div class="pc-how__band" aria-hidden="true">
+        <div class="ex-shell">
+          <div class="uc-grid">
+            <!-- 01 Write -->
+            <div class="pc-how__art">
+              <svg viewBox="0 0 380 260">
+                <g transform="rotate(3 190 130)">
+                  <rect x="60" y="20" width="250" height="210" fill="#fff" stroke="#e2e2e0"/>
+                  <text x="92" y="150" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="84" letter-spacing="-3" fill="#ebebe9">ABC</text>
+                  <path class="pc-ink" d="M92 172 C130 166 170 178 210 170 S270 166 286 172" fill="none" stroke="#e4e4e2" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <g class="pc-pen"><g transform="translate(256 200) rotate(-28)"><rect x="0" y="-7" width="150" height="14" rx="7" fill="#2a2a2a"/><rect x="0" y="-7" width="24" height="14" rx="7" fill="#f4f4f2"/></g></g>
+              </svg>
+            </div>
+            <!-- 02 Mist -->
+            <div class="pc-how__art">
+              <svg viewBox="0 0 380 260">
+                <defs><filter id="pc-blur-a" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="18"/></filter><filter id="pc-blur-b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+                <ellipse class="pc-puff" style="--o: .2" cx="60" cy="130" rx="62" ry="58" fill="#fa5000" opacity=".2" filter="url(#pc-blur-a)"/>
+                <ellipse class="pc-puff" style="--o: .3" cx="92" cy="130" rx="44" ry="38" fill="#fa5000" opacity=".3" filter="url(#pc-blur-a)"/>
+                <ellipse class="pc-puff" style="--o: .5" cx="118" cy="130" rx="24" ry="20" fill="#fa5000" opacity=".5" filter="url(#pc-blur-b)"/>
+                <g class="pc-wand"><g transform="translate(118 100) scale(0.62)">
+                  <path d="M30 9 C62 7 88 11 104 20 C113 24 119 23 126 23 C133 23 135 14 145 14 C155 14 157 21 164 21 C174 21 180 15 194 15 L386 9 C406 9 416 24 416 42 C416 60 406 75 386 75 L194 69 C180 69 174 63 164 63 C157 63 155 70 145 70 C135 70 133 61 126 61 C119 61 113 60 104 64 C88 73 62 77 30 75 C13 75 4 60 4 42 C4 24 13 9 30 9 Z" fill="#3aa6dc"/>
+                  <circle cx="226" cy="42" r="9" fill="#f4511e"/>
+                </g></g>
+              </svg>
+            </div>
+            <!-- 03 Reveal -->
+            <div class="pc-how__art">
+              <svg viewBox="0 0 380 260">
+                <defs><filter id="pc-blur-c" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="22"/></filter></defs>
+                <g transform="rotate(-3 190 130)">
+                  <rect x="60" y="20" width="250" height="210" fill="#fff" stroke="#e2e2e0"/>
+                  <ellipse class="pc-glow" cx="185" cy="125" rx="100" ry="72" fill="#fa5000" opacity=".6" filter="url(#pc-blur-c)"/>
+                  <text class="pc-reveal" x="92" y="150" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="84" letter-spacing="-3" fill="#fff">ABC</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who it's for -->
+    <section class="uc-section" aria-labelledby="who">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="who">Who it&rsquo;s for.</h2>
+          <p class="uc-label">Kids learning to read and write.</p>
+        </header>
+        <div class="uc-grid pc-who">
+          <div class="pc-who__big pc-fog">
+            <p class="pc-display"><span data-count="3">3</span>&ndash;<span data-count="10">10</span></p>
+            <p class="uc-body" style="color: var(--uc-fg-2); margin-top: 8px">years old</p>
+          </div>
+          <ol class="pc-rows pc-who__rows pc-stagger">
+            <li class="pc-row"><span class="pc-row__n">01</span><span class="pc-title-s">Unengaged learners</span><span class="uc-body" style="color: var(--uc-fg-2)">Practice feels like schoolwork.</span></li>
+            <li class="pc-row"><span class="pc-row__n">02</span><span class="pc-title-s">Frustrated parents</span><span class="uc-body" style="color: var(--uc-fg-2)">Hard to make it fun.</span></li>
+            <li class="pc-row"><span class="pc-row__n">03</span><span class="pc-title-s">Play vs. learning</span><span class="uc-body" style="color: var(--uc-fg-2)">Most toys pick one.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Positioning -->
+    <section class="uc-section" aria-labelledby="pos">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="pos">Between play and learning.</h2>
+          <p class="uc-label">Direct and indirect market.</p>
+        </header>
+        <div class="pc-pos" role="img" aria-label="Market map from built for play to built for learning: bubble wand and kinetic sand on the play side, Water Reveal Pen toward play, LeapFrog Pen toward learning, and the Write and Reveal Wand spanning the middle.">
+          <div class="pc-pos__legend" aria-hidden="true"><span><i class="is-direct"></i>Direct market</span><span><i></i>Indirect market</span></div>
+          <div class="pc-pos__line" aria-hidden="true">
+            <span class="pc-pos__end">Built for play</span>
+            <span class="pc-pos__end pc-pos__end--r">Built for learning</span>
+            <span class="pc-pos__mark" style="--at: 4%"><i></i><span>Bubble wand</span></span>
+            <span class="pc-pos__mark is-down" style="--at: 17%"><i></i><span>Kinetic sand</span></span>
+            <span class="pc-pos__mark is-direct" style="--at: 30%"><i></i><span>Water Reveal Pen</span></span>
+            <span class="pc-pos__mark is-direct" style="--at: 92%"><i></i><span>LeapFrog Pen</span></span>
+            <span class="pc-pos__range"><span>Write and Reveal Wand</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Components -->
+    <section class="uc-section" aria-labelledby="kit">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="kit">What I was handed.</h2>
+          <p class="uc-label">The atomizer kit.</p>
+        </header>
+        <div class="uc-grid pc-split">
+          <div class="pc-span-4 pc-fog">
+            <p class="uc-label">Opportunity</p>
+            <p class="uc-intro" style="margin-top: 12px">Make a boring mister interactive.</p>
+          </div>
+          <ol class="pc-rows pc-who__rows pc-stagger">
+            <li class="pc-row"><span class="pc-row__n">01</span><span class="uc-body">Atomizer</span><span class="uc-body" style="color: var(--uc-fg-2)">Vibrates liquid into mist.</span></li>
+            <li class="pc-row"><span class="pc-row__n">02</span><span class="uc-body">Wick</span><span class="uc-body" style="color: var(--uc-fg-2)">Feeds liquid to the atomizer.</span></li>
+            <li class="pc-row"><span class="pc-row__n">03</span><span class="uc-body">PCB</span><span class="uc-body" style="color: var(--uc-fg-2)">Routes power and signals.</span></li>
+            <li class="pc-row"><span class="pc-row__n">04</span><span class="uc-body">Power bank</span><span class="uc-body" style="color: var(--uc-fg-2)">Stores the power.</span></li>
+            <li class="pc-row"><span class="pc-row__n">05</span><span class="uc-body">Wick housing</span><span class="uc-body" style="color: var(--uc-fg-2)">Holds the wick in place.</span></li>
+            <li class="pc-row"><span class="pc-row__n">06</span><span class="uc-body">Power cord</span><span class="uc-body" style="color: var(--uc-fg-2)">Battery to board.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inputs -->
+    <section class="uc-section" aria-labelledby="inputs">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="inputs">Where the idea came from.</h2>
+          <p class="uc-label">Analogous examples and a personal inventory.</p>
+        </header>
+        <div class="pc-cols pc-inputs pc-stagger" style="--n: 4">
+          <div class="pc-col"><p class="uc-label">Analogous</p><p class="pc-title-s">Fog machine</p><i></i><p class="uc-body" style="color: var(--uc-fg-2)">Mist builds surprise.</p></div>
+          <div class="pc-col"><p class="uc-label">Analogous</p><p class="pc-title-s">Water reveal art</p><i></i><p class="uc-body" style="color: var(--uc-fg-2)">Hidden messages hook kids.</p></div>
+          <div class="pc-col"><p class="uc-label">Analogous</p><p class="pc-title-s">Toy wand</p><i></i><p class="uc-body" style="color: var(--uc-fg-2)">A gesture can feel like magic.</p></div>
+          <div class="pc-col"><p class="uc-label">Personal inventory</p><p class="pc-title-s">Crayons, books, a water bottle</p><i></i><p class="uc-body" style="color: var(--uc-fg-2)">Light, bright, easy to hold.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ideation -->
+    <section class="uc-section" aria-labelledby="staff">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="staff">Leaning toward the staff.</h2>
+          <p class="uc-label">Ideation sketches.</p>
+        </header>
+        <div class="pc-tile__frame pc-tile__frame--line pc-wipe" style="aspect-ratio: 1895 / 429"><img src="images/web/pc-sketches-1600.webp" srcset="images/web/pc-sketches-800.webp 800w, images/web/pc-sketches-1600.webp 1600w, images/web/pc-sketches-1895.webp 1895w" sizes="92vw" width="1895" height="429" loading="lazy" decoding="async" alt="Three sheets of ideation sketches exploring wand and staff forms"></div>
+      </div>
+    </section>
+
+    <!-- Two models -->
+    <section class="uc-section" aria-labelledby="models">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="models">Two models.</h2>
+          <p class="uc-label">Smallest body first, then a wand.</p>
+        </header>
+        <div class="uc-grid pc-tiles">
+          <div class="pc-tile__frame pc-tile__frame--dark pc-span-6 pc-wipe" style="height: clamp(360px, 42vw, 600px)"><img src="images/web/pc-model1-710.webp" width="710" height="713" loading="lazy" decoding="async" alt="First CAD model: a flat housing beside a printed yellow tube held in a hand"></div>
+          <div class="pc-tile__frame pc-tile__frame--dark pc-span-6 pc-wipe" style="height: clamp(360px, 42vw, 600px)"><img src="images/web/pc-model2-672.webp" width="672" height="713" loading="lazy" decoding="async" alt="Second CAD model: a turned wand form in section and in full"></div>
+        </div>
+        <table class="pc-compare pc-fog" style="margin-top: 40px">
+          <thead><tr><th></th><th>1st model</th><th>2nd model</th></tr></thead>
+          <tbody>
+            <tr><td>Form</td><td class="is-old">Smallest possible tube</td><td class="is-new">Turned wand shape</td></tr>
+            <tr><td>Inside</td><td class="is-old">Everything crammed in</td><td class="is-new">Planned path, tank to wick</td></tr>
+            <tr><td>Verdict</td><td class="is-old">Worked, but boring</td><td class="is-new">Fun to hold, easier to build</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SCAMPER -->
+    <section class="uc-section">
+      <div class="ex-shell">
+        <div class="uc-grid pc-split">
+          <div class="pc-split__media pc-tile__frame pc-tile__frame--dark pc-wipe" style="aspect-ratio: 1190 / 518"><img src="images/web/pc-scamper-1190.webp" srcset="images/web/pc-scamper-800.webp 800w, images/web/pc-scamper-1190.webp 1190w" sizes="(max-width: 1023px) 92vw, 56vw" width="1190" height="518" loading="lazy" decoding="async" alt="The blue wand releasing an orange-tinted mist"></div>
+          <div class="pc-split__text pc-fog">
+            <p class="uc-label">SCAMPER &mdash; Substitute</p>
+            <h2 class="uc-intro">What if the mist had color?</h2>
+            <p class="uc-body" style="color: var(--uc-fg-2)">Colored water made the reveal feel like magic.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Test fitting -->
+    <section class="uc-section" aria-labelledby="fit">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="fit">Test fitting.</h2>
+          <p class="uc-label">First fit worked, but cramped and hard to assemble.</p>
+        </header>
+        <div class="uc-grid pc-tiles">
+          <div class="pc-tile__frame pc-span-7 pc-wipe" style="height: clamp(320px, 33vw, 480px)"><img src="images/web/pc-testfit-open-528.webp" width="528" height="394" loading="lazy" decoding="async" alt="Printed shells opened up with the electronics, battery and reservoir inside"></div>
+          <div class="pc-tile__frame pc-span-5 pc-wipe" style="height: clamp(320px, 33vw, 480px)"><img src="images/web/pc-testfit-hand-590.webp" width="590" height="783" loading="lazy" decoding="async" alt="A hand holding the open shell with the board fitted inside"></div>
+        </div>
+        <p class="uc-label" style="margin-top: 40px">What changed</p>
+        <div class="pc-cols pc-stagger" style="--n: 4; margin-top: 12px">
+          <div class="pc-col pc-col--rule"><span class="pc-col__n">01</span><span class="uc-body">Cleaner wire paths</span></div>
+          <div class="pc-col pc-col--rule"><span class="pc-col__n">02</span><span class="uc-body">Better airflow for the mist</span></div>
+          <div class="pc-col pc-col--rule"><span class="pc-col__n">03</span><span class="uc-body">Easier to assemble</span></div>
+          <div class="pc-col pc-col--rule"><span class="pc-col__n">04</span><span class="uc-body">Walls sized to stay sealed</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CMF -->
+    <section class="uc-section" aria-labelledby="cmf">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="cmf">Color, material, finish.</h2>
+          <p class="uc-label">Sanded, primed and sprayed by hand.</p>
+        </header>
+        <div class="uc-grid pc-tiles" style="align-items: stretch">
+          <ul class="pc-swatches pc-span-6 pc-stagger">
+            <li class="pc-swatch"><b style="background: #3aa6dc"></b><span><span class="uc-label">Body</span><br><span class="uc-body">Bright blue</span></span><span class="uc-small">Calm, friendly, easy to spot.</span></li>
+            <li class="pc-swatch"><b style="background: #f4511e"></b><span><span class="uc-label">Button</span><br><span class="uc-body">Orange</span></span><span class="uc-small">The one control, made obvious.</span></li>
+            <li class="pc-swatch"><b style="background: #f7f7f5"></b><span><span class="uc-label">Finish</span><br><span class="uc-body">Smooth gloss</span></span><span class="uc-small">Easy to hold and wipe.</span></li>
+            <li class="pc-swatch"><b style="background: #d9d9d6"></b><span><span class="uc-label">Material</span><br><span class="uc-body">Lightweight plastic</span></span><span class="uc-small">Light enough for small hands.</span></li>
+          </ul>
+          <div class="pc-tile__frame pc-span-3 pc-wipe" style="min-height: 384px"><img src="images/web/pc-sanding-659.webp" width="659" height="879" loading="lazy" decoding="async" alt="Sanding a printed shell"></div>
+          <div class="pc-tile__frame pc-span-3 pc-wipe" style="min-height: 384px"><img src="images/web/pc-spray-659.webp" width="659" height="879" loading="lazy" decoding="async" alt="Spray cans of primer, color and clear coat beside painted blue shells"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Colorways -->
+    <section class="uc-section">
+      <div class="ex-shell">
+        <div class="pc-colorways">
+          <figure class="pc-tile__frame pc-tile__frame--dark pc-wipe"><img src="images/web/pc-colorways2-580.webp" width="580" height="510" loading="lazy" decoding="async" alt="The wand in purple, green and blue"></figure>
+          <figure class="pc-tile__frame pc-wipe"><img src="images/web/pc-shelf-528.webp" width="528" height="540" loading="lazy" decoding="async" alt="The boxed wand on a toy store shelf"></figure>
+          <div class="pc-colorways__text pc-fog">
+            <div>
+              <p class="uc-label">Colorways</p>
+              <ul class="pc-rows" style="margin-top: 12px">
+                <li class="pc-row pc-row--kv"><span class="uc-body"><i class="pc-dot" style="background: #3aa6dc"></i>Blue</span><span></span></li>
+                <li class="pc-row pc-row--kv"><span class="uc-body"><i class="pc-dot" style="background: #3e9a3a"></i>Green</span><span></span></li>
+                <li class="pc-row pc-row--kv"><span class="uc-body"><i class="pc-dot" style="background: #7a3fc4"></i>Purple</span><span></span></li>
+              </ul>
+              <p class="uc-small" style="margin-top: 16px; color: var(--uc-fg-2)">Every color keeps the orange button.</p>
+            </div>
+            <div><p class="uc-label">Packaged</p><p class="uc-body">Boxed for the toy aisle.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final -->
+    <figure class="pc-bleed pc-fog">
+      <img src="images/web/wandfinal7-1600.webp" srcset="images/web/wandfinal7-960.webp 960w, images/web/wandfinal7-1600.webp 1600w, images/web/wandfinal7-2500.webp 2500w" sizes="100vw" width="2500" height="1663" loading="lazy" decoding="async" alt="The finished wand and wax pen on paper, with letters revealed through orange mist">
+    </figure>
+
+    <!-- Next project -->
+    <section class="uc-next" aria-label="Next project">
+      <div class="ex-shell">
+        <div class="uc-next__top">
+          <span>Next project</span>
+          <a class="uc-next__back" href="../index.html">All products&nbsp;&nbsp;&uarr;</a>
+        </div>
+        <a class="uc-grid uc-next__card" href="../pmf/index.html">
+          <div class="uc-next__title">
+            <span class="uc-next__index">03 / 04</span>
+            <span class="uc-intro uc-next__name">Pure Mountain Fun <span class="uc-next__arrow" aria-hidden="true">&rarr;</span></span>
+          </div>
+          <div class="uc-next__media">
+            <img src="../pmf/images/web/pc-final-1162.webp" width="1162" height="984" loading="lazy" decoding="async" alt="">
+          </div>
+        </a>
       </div>
     </section>
 
   </main>
 
-  <!-- ============================================================
-       Footer
-       ============================================================ -->
   <footer class="ex-foot">
     <div class="ex-shell ex-foot__inner">
       <span class="ex-annot ex-annot--ink">Keegan O&rsquo;Neill</span>
-      <span class="ex-annot">Industrial &amp; product design</span>
+      <span class="ex-annot">Industrial, product &amp; UX design</span>
       <span class="ex-annot">2026</span>
     </div>
   </footer>
 
   <script src="../../js/museum.js"></script>
+  <script src="../../js/product-case.js"></script>
 </body>
 </html>

@@ -1,42 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="museum" data-page="case" data-ground="white">
+<html lang="en" data-theme="museum">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Grill Speaker — Keegan O'Neill</title>
-  <meta name="description" content="Grill Speaker — a modular Bluetooth speaker for street vendors, with swappable panels, finishes and mounts. Industrial design case study, 2025.">
+  <meta name="description" content="Grill Speaker: a modular Bluetooth speaker for street vendors, with magnetic grills, modular clips and five buttons. Industrial design case study, 2025.">
   <link rel="stylesheet" href="../../css/museum.css">
-  <link rel="stylesheet" href="../../css/case.css">
-
-  <!-- The reveal is an enhancement: without script nothing would
-       ever be told to arrive, so the page starts arrived. -->
-  <noscript>
-    <style>
-      [data-page='case'] .ex-reveal img,
-      [data-page='case'] .ex-reveal .cs-text__label,
-      [data-page='case'] .ex-reveal .ex-copy,
-      [data-page='case'] .ex-reveal .cs-mark__label {
-        opacity: 1;
-        filter: none;
-        transform: none;
-      }
-      [data-page='case'] .ex-reveal .cs-mark__rule { transform: none; }
-    </style>
-  </noscript>
+  <link rel="stylesheet" href="../../css/ux-case.css">
+  <link rel="stylesheet" href="../../css/product-case.css">
+  <script>document.documentElement.classList.add('uc-js');</script>
 </head>
-<body>
+<body class="uc pc">
 
-  <!-- ============================================================
-       Navigation
-       ============================================================ -->
   <nav class="ex-nav">
     <div class="ex-nav__inner">
       <a href="../../index.html" class="ex-nav__mark">K.O.</a>
-
-      <button class="ex-nav__toggle" aria-label="Menu" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-
+      <button class="ex-nav__toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
       <ul class="ex-nav__links">
         <li><a href="../index.html" class="ex-nav__link" aria-current="page">Products</a></li>
         <li><a href="../../ux/index.html" class="ex-nav__link">UX</a></li>
@@ -48,139 +27,338 @@
 
   <main>
 
-    <!-- ========================================================
-         Hero — the render centred on white, its name set over
-         the field around it.
-         ======================================================== -->
-    <header class="cs-hero cs-hero--object">
-      <img src="images/web/main-3840.webp" sizes="(max-width: 768px) 120vw, 125vh" srcset="images/web/main-960.webp 960w, images/web/main-1600.webp 1600w, images/web/main-2400.webp 2400w, images/web/main-3840.webp 3840w"
-           alt="Grill Speaker, its swappable panels fanned out from the body"
-           class="cs-hero__img"
-           width="3840" height="6091"
-           fetchpriority="high" decoding="async">
-
-      <div class="cs-hero__block">
+    <!-- Hero: the exploded render, larger than the frame -->
+    <header class="pc-hero pc-hero--object">
+      <div class="pc-hero__media">
+        <img class="pc-hero__img" src="images/web/main-2400.webp"
+             srcset="images/web/main-1600.webp 1600w, images/web/main-2400.webp 2400w, images/web/main-3840.webp 3840w"
+             sizes="(max-width: 767px) 160vw, 128vh" width="3840" height="6091"
+             alt="Grill Speaker exploded: three magnetic grills, the body and two modular clips"
+             fetchpriority="high" decoding="async">
+      </div>
+      <div class="pc-hero__ramp pc-hero__ramp--light"></div>
+      <div class="pc-hero__block">
         <div class="ex-shell">
-          <h1 class="cs-hero__title">Grill Speaker</h1>
-          <div class="cs-hero__meta">
-            <span class="ex-annot">2025</span>
-            <i aria-hidden="true"></i>
-            <span class="ex-annot">Consumer electronics</span>
-            <i aria-hidden="true"></i>
-            <span class="ex-annot">6 week project</span>
+          <h1 class="pc-hero__title">Grill Speaker</h1>
+          <div class="pc-hero__meta">
+            <span class="ex-annot">2025</span><i aria-hidden="true"></i>
+            <span class="ex-annot">Consumer electronics</span><i aria-hidden="true"></i>
+            <span class="ex-annot">6 weeks</span>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- ========================================================
-         Overview
-         ======================================================== -->
-    <section class="cs-text ex-reveal">
+    <!-- Intro -->
+    <section class="pc-intro">
       <div class="ex-shell">
-        <span class="ex-annot ex-annot--ink cs-text__label">Overview</span>
-        <p class="ex-copy ex-copy--prose">
-          A modular Bluetooth speaker built to be personalized. Panels, finishes and components swap out, so each owner builds a setup that fits their style, and the platform grows with new add-ons over time.
-        </p>
-      </div>
-    </section>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/8-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/8-960.webp 960w, images/web/8-1440.webp 1440w, images/web/8-1920.webp 1920w" alt="Competitors: JBL Flip 6, Beats Pill, Bose SoundLink Flex, Marshall Kilburn III, Tribit StormBox 2, B&amp;O Beoplay A2" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/7-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/7-960.webp 960w, images/web/7-1440.webp 1440w, images/web/7-1920.webp 1920w" alt="Exploded view sketch of a disassembled Bluetooth speaker, components labelled" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <!-- ========================================================
-         Research
-         ======================================================== -->
-    <section class="cs-text ex-reveal">
-      <div class="ex-shell">
-        <span class="ex-annot ex-annot--ink cs-text__label">Research</span>
-        <p class="ex-copy ex-copy--prose">
-          It started with a full teardown of an existing speaker, then turned to the assigned users: street vendors. How they move, set up and work through a day shaped every decision on portability, durability and flexibility.
-        </p>
-      </div>
-    </section>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/11-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/11-960.webp 960w, images/web/11-1440.webp 1440w, images/web/11-1920.webp 1920w" alt="User research: street vendors, with quotes on margins, tariffs and health regulation" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/13-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/13-960.webp 960w, images/web/13-1440.webp 1440w, images/web/13-1920.webp 1920w" alt="Connected Cloud: problems, keywords and user needs drawn from two vendor stalls" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/16-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/16-960.webp 960w, images/web/16-1440.webp 1440w, images/web/16-1920.webp 1920w" alt="IDEO methods: affinity diagramming of vendor interviews beside a food truck" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <!-- ========================================================
-         Development
-         ======================================================== -->
-    <section class="cs-text ex-reveal">
-      <div class="ex-shell">
-        <span class="ex-annot ex-annot--ink cs-text__label">Development</span>
-        <p class="ex-copy ex-copy--prose">
-          Panels, finishes and mounting were treated as variables, not fixed decisions, so the speaker adapts to the person using it and stays useful as their needs change.
-        </p>
-      </div>
-    </section>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/18-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/18-960.webp 960w, images/web/18-1440.webp 1440w, images/web/18-1920.webp 1920w" alt="Sketch ideation: boxy speaker forms with handles and grilles" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/47-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/47-960.webp 960w, images/web/47-1440.webp 1440w, images/web/47-1920.webp 1920w" alt="Final model tech assembly: speaker, motherboard and battery inside the frame" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="cs-plate cs-plate--board ex-reveal">
-      <img src="images/web/50-1920.webp" sizes="(max-width: 1968px) 100vw, 1920px" srcset="images/web/50-960.webp 960w, images/web/50-1440.webp 1440w, images/web/50-1920.webp 1920w" alt="Packaging: sleeve-style cardstock box, and the speaker on a vendor's counter" width="1920" height="1080" loading="lazy" decoding="async">
-    </figure>
-
-    <!-- ========================================================
-         Final — the expanded render, at object scale, on the
-         white it was made on
-         ======================================================== -->
-    <figure class="cs-plate cs-plate--narrow ex-reveal">
-      <img src="images/web/expandedgrill-1696.webp" sizes="(max-width: 1208px) 100vw, 1120px" srcset="images/web/expandedgrill-960.webp 960w, images/web/expandedgrill-1696.webp 1696w" alt="Grill Speaker with its panels expanded, under the Grill wordmark" width="1696" height="1468" loading="lazy" decoding="async">
-    </figure>
-
-    <!-- ========================================================
-         Onward
-         ======================================================== -->
-    <section class="cs-onward">
-      <div class="ex-shell">
-        <div class="ex-onward">
-          <a href="../index.html" class="ex-link">
-            All products <span class="ex-link__cue" aria-hidden="true">&rarr;</span>
-          </a>
-          <a href="../../ux/index.html" class="ex-link">
-            UX <span class="ex-link__cue" aria-hidden="true">&rarr;</span>
-          </a>
-          <a href="../../index.html" class="ex-link">
-            Home <span class="ex-link__cue" aria-hidden="true">&rarr;</span>
-          </a>
+        <div class="uc-grid">
+          <p class="uc-intro pc-intro__lede pc-fog">A modular Bluetooth speaker for street vendors. Swap the grill to match the stand and the crowd.</p>
         </div>
+        <div class="uc-grid uc-pillars pc-stagger">
+          <div class="uc-pillar"><h2 class="uc-label">The problem</h2><p class="uc-body">Speakers come in one fixed look, built for a living room, not a stall.</p></div>
+          <div class="uc-pillar"><h2 class="uc-label">The idea</h2><p class="uc-body">Magnetic grills, modular clips, five buttons. One body, many setups.</p></div>
+          <div class="uc-pillar"><h2 class="uc-label">My part</h2><p class="uc-body">Teardown, vendor interviews, sketching, CAD, prototype and packaging.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key numbers -->
+    <section class="uc-section">
+      <div class="ex-shell">
+        <div class="pc-stats">
+          <div class="pc-stat"><span class="pc-num" data-count="6">6</span><span class="uc-small">weeks</span></div>
+          <div class="pc-stat"><span class="pc-num" data-count="3">3</span><span class="uc-small">magnetic grills</span></div>
+          <div class="pc-stat"><span class="pc-num" data-count="2">2</span><span class="uc-small">modular clips</span></div>
+          <div class="pc-stat"><span class="pc-num" data-count="5">5</span><span class="uc-small">buttons</span></div>
+          <div class="pc-stat"><span class="pc-num" data-count="2">2</span><span class="uc-small">vendor interviews</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who it's for -->
+    <section class="uc-section" aria-labelledby="who">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="who">Who it&rsquo;s for.</h2>
+          <p class="uc-label">Street vendors.</p>
+        </header>
+        <div class="uc-grid pc-tiles">
+          <figure class="pc-tile pc-span-4">
+            <div class="pc-tile__frame pc-ar-1 pc-wipe"><img src="images/web/pc-v-trailer-1200.webp" srcset="images/web/pc-v-trailer-800.webp 800w, images/web/pc-v-trailer-1200.webp 1200w" sizes="(max-width: 767px) 92vw, 30vw" width="1200" height="1200" loading="lazy" decoding="async" alt="A cream coffee trailer with an orange mural parked on a city street"></div>
+            <figcaption class="uc-caption">Coffee trailer</figcaption>
+          </figure>
+          <figure class="pc-tile pc-span-4">
+            <div class="pc-tile__frame pc-ar-1 pc-wipe"><img src="images/web/pc-v-cart-750.webp" width="750" height="750" loading="lazy" decoding="async" alt="A halal food and hot dog cart under two umbrellas"></div>
+            <figcaption class="uc-caption">Hot dog stand</figcaption>
+          </figure>
+          <figure class="pc-tile pc-span-4">
+            <div class="pc-tile__frame pc-ar-1 pc-wipe"><img src="images/web/pc-v-news-1200.webp" srcset="images/web/pc-v-news-800.webp 800w, images/web/pc-v-news-1200.webp 1200w" sizes="(max-width: 767px) 92vw, 30vw" width="1200" height="1800" loading="lazy" decoding="async" alt="A green newsstand stocked with magazines, drinks and snacks"></div>
+            <figcaption class="uc-caption">Newsstand</figcaption>
+          </figure>
+        </div>
+
+        <div class="uc-grid pc-quotes" style="margin-top: 48px">
+          <div class="pc-quote pc-fog">
+            <p class="uc-label">Dan, food truck owner</p>
+            <blockquote class="uc-intro">&ldquo;I can&rsquo;t hear very well, but I would totally put some 70s rock on a speaker in my stand!&rdquo;</blockquote>
+            <p class="pc-quote__take">Never drown out an order.</p>
+          </div>
+          <div class="pc-quote pc-fog">
+            <p class="uc-label">Tanya, vendor</p>
+            <blockquote class="uc-intro">&ldquo;The music has to sound like the customer.&rdquo;</blockquote>
+            <ul class="pc-tags">
+              <li class="pc-tag pc-tag--on">Match the customer</li>
+              <li class="pc-tag">Small</li>
+              <li class="pc-tag">Blends in with the stand</li>
+              <li class="pc-tag">Long battery life</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Needs to spec -->
+    <section class="uc-section" aria-labelledby="spec">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="spec">From the stand to the spec.</h2>
+          <p class="uc-label">What vendors said, and what the speaker does about it.</p>
+        </header>
+        <div class="uc-grid pc-spec">
+          <article class="pc-spec__card">
+            <div><p class="pc-title-s">&ldquo;Sound like the customer.&rdquo;</p><p class="uc-label">Tanya</p></div>
+            <div class="pc-spec__art" aria-hidden="true">
+              <svg width="122" height="80" viewBox="0 0 122 80"><rect x="0" width="34" height="80" rx="5" fill="#a61c22"/><rect x="44" width="34" height="80" rx="5" fill="#e07a3a"/><rect x="88" width="34" height="80" rx="5" fill="#efb02e"/></svg>
+            </div>
+            <div class="pc-spec__foot"><p class="uc-small pc-bold">Swappable grills</p><p class="uc-small" style="color: var(--uc-fg-2)">Three patterns, three colors.</p></div>
+          </article>
+          <article class="pc-spec__card">
+            <div><p class="pc-title-s">&ldquo;Long battery life.&rdquo;</p><p class="uc-label">Tanya</p></div>
+            <div class="pc-spec__art" aria-hidden="true">
+              <svg width="104" height="56" viewBox="0 0 104 56"><g class="pc-batt"><rect x="1" y="2" width="92" height="52" rx="8" fill="none" stroke="#000" stroke-width="2"/><rect class="cell" x="9" y="10" width="16" height="36" rx="3" fill="#000"/><rect class="cell" x="30" y="10" width="16" height="36" rx="3" fill="#000"/><rect class="cell" x="51" y="10" width="16" height="36" rx="3" fill="#000"/><rect class="cell" x="72" y="10" width="16" height="36" rx="3" fill="#fa5000"/></g><rect x="95" y="18" width="8" height="20" rx="2" fill="#000"/></svg>
+            </div>
+            <div class="pc-spec__foot"><p class="uc-small pc-bold">Rechargeable battery</p><p class="uc-small" style="color: var(--uc-fg-2)">Charges over USB-C.</p></div>
+          </article>
+          <article class="pc-spec__card">
+            <div><p class="pc-title-s">Theft, and stalls that move</p><p class="uc-label">Field notes</p></div>
+            <div class="pc-spec__art" aria-hidden="true">
+              <svg width="90" height="110" viewBox="0 0 90 110"><path d="M10 10 H50 L80 40 V70 L50 100 H10" stroke="#a61c22" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            </div>
+            <div class="pc-spec__foot"><p class="uc-small pc-bold">Two modular clips</p><p class="uc-small" style="color: var(--uc-fg-2)">Mount it, or carry it.</p></div>
+          </article>
+          <article class="pc-spec__card">
+            <div><p class="pc-title-s">&ldquo;I can&rsquo;t hear very well.&rdquo;</p><p class="uc-label">Dan</p></div>
+            <div class="pc-spec__art" aria-hidden="true">
+              <svg width="166" height="32" viewBox="0 0 166 32"><g fill="#2b2b2b"><rect x="0" y="2" width="28" height="28" rx="5"/><rect x="34" y="2" width="28" height="28" rx="5"/><rect x="68" y="2" width="28" height="28" rx="5"/><rect x="102" y="2" width="28" height="28" rx="5"/><rect x="136" y="2" width="28" height="28" rx="5"/></g><rect x="100" y="0" width="66" height="32" rx="7" fill="none" stroke="#fa5000" stroke-width="2"/><path d="M111 16h8M145 16h8M149 12v8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div class="pc-spec__foot"><p class="uc-small pc-bold">Buttons on top</p><p class="uc-small" style="color: var(--uc-fg-2)">Volume within reach.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competitors -->
+    <section class="uc-section" aria-labelledby="sits">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="sits">Where it sits.</h2>
+          <p class="uc-label">Retail prices, 2025.</p>
+        </header>
+        <div class="uc-grid pc-split">
+          <div class="pc-bars pc-span-8" style="--label-w: 26%; --value-w: 10%" role="img" aria-label="Competitor prices: Tribit StormBox 2 $80, Beats Pill $99, JBL Flip 6 $100, Bose SoundLink Flex $149, Marshall Kilburn III $479, B&amp;O Beoplay A2 $479">
+            <div class="pc-bars__grid" aria-hidden="true">
+              <span style="--at: 0%"><em>$0</em></span><span style="--at: 20%"><em>$100</em></span><span style="--at: 40%"><em>$200</em></span><span style="--at: 60%"><em>$300</em></span><span style="--at: 80%"><em>$400</em></span><span style="--at: 100%"><em>$500</em></span>
+            </div>
+            <ol class="pc-bars__list" aria-hidden="true">
+              <li class="pc-bar"><span class="pc-bar__label">Tribit StormBox 2</span><span class="pc-bar__track" style="--v: 16%"><span class="pc-bar__fill pc-bar__fill--soft"></span><span class="pc-bar__val">$80</span></span></li>
+              <li class="pc-bar"><span class="pc-bar__label">Beats Pill</span><span class="pc-bar__track" style="--v: 19.8%"><span class="pc-bar__fill pc-bar__fill--soft"></span><span class="pc-bar__val">$99</span></span></li>
+              <li class="pc-bar"><span class="pc-bar__label">JBL Flip 6</span><span class="pc-bar__track" style="--v: 20%"><span class="pc-bar__fill pc-bar__fill--soft"></span><span class="pc-bar__val">$100</span></span></li>
+              <li class="pc-bar"><span class="pc-bar__label">Bose SoundLink Flex</span><span class="pc-bar__track" style="--v: 29.8%"><span class="pc-bar__fill pc-bar__fill--soft"></span><span class="pc-bar__val">$149</span></span></li>
+              <li class="pc-bar"><span class="pc-bar__label">Marshall Kilburn III</span><span class="pc-bar__track" style="--v: 95.8%"><span class="pc-bar__fill"></span><span class="pc-bar__val">$479</span></span></li>
+              <li class="pc-bar"><span class="pc-bar__label">B&amp;O Beoplay A2</span><span class="pc-bar__track" style="--v: 95.8%"><span class="pc-bar__fill"></span><span class="pc-bar__val">$479</span></span></li>
+            </ol>
+          </div>
+          <div class="pc-span-3 pc-start-10 pc-fog" style="grid-column: 10 / span 3">
+            <p class="uc-label">The gap</p>
+            <p class="uc-intro" style="margin-top: 12px">$80 to $479, and every one is a fixed shell.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teardown -->
+    <section class="uc-section">
+      <div class="ex-shell">
+        <div class="uc-grid pc-split">
+          <figure class="pc-split__media pc-tile">
+            <div class="pc-tile__frame pc-wipe" style="aspect-ratio: 1421 / 680"><img src="images/web/pc-sketch-exploded-1421.webp" srcset="images/web/pc-sketch-exploded-800.webp 800w, images/web/pc-sketch-exploded-1421.webp 1421w" sizes="(max-width: 1023px) 92vw, 56vw" width="1421" height="680" loading="lazy" decoding="async" alt="Exploded sketch of a Bluetooth speaker: drivers, battery, board, buttons and charging port"></div>
+            <figcaption class="uc-caption">Exploded sketch of the speaker I took apart.</figcaption>
+          </figure>
+          <div class="pc-split__text pc-fog">
+            <h2 class="uc-intro">Start by taking one apart.</h2>
+            <p class="uc-body" style="color: var(--uc-fg-2)">What actually has to fit inside a speaker.</p>
+            <ul class="pc-rows">
+              <li class="pc-row pc-row--kv"><span class="uc-small">Drivers</span><span class="uc-small">2</span></li>
+              <li class="pc-row pc-row--kv"><span class="uc-small">Battery</span><span class="uc-small">1</span></li>
+              <li class="pc-row pc-row--kv"><span class="uc-small">Board</span><span class="uc-small">5 buttons</span></li>
+              <li class="pc-row pc-row--kv"><span class="uc-small">Charging</span><span class="uc-small">USB-C</span></li>
+              <li class="pc-row pc-row--kv"><span class="uc-small">Speaker screen</span><span class="uc-small">Front</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ideation -->
+    <section class="uc-section" aria-labelledby="boxy">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="boxy">Boxy on purpose.</h2>
+          <p class="uc-label">Pencil ideation.</p>
+        </header>
+        <figure class="pc-tile">
+          <div class="pc-tile__frame pc-wipe" style="aspect-ratio: 1843 / 697"><img src="images/web/pc-sketches-1600.webp" srcset="images/web/pc-sketches-800.webp 800w, images/web/pc-sketches-1600.webp 1600w, images/web/pc-sketches-1843.webp 1843w" sizes="92vw" width="1843" height="697" loading="lazy" decoding="async" alt="Pencil sheets of boxy speaker forms with handles, grilles and stands"></div>
+          <figcaption class="uc-caption">Simple boxes a vendor can shelve or hang, with the front left open for a grill.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- System -->
+    <section class="uc-section" aria-labelledby="system">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="system">One body, swappable faces.</h2>
+          <p class="uc-label">Exploded render.</p>
+        </header>
+        <div class="pc-callouts">
+          <img src="images/web/pc-system-1600.webp" srcset="images/web/pc-system-1600.webp 1600w, images/web/pc-system-2400.webp 2400w" sizes="92vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Exploded render: grills in front, then the body with five buttons, and the clips behind">
+          <span class="pc-callout" style="--x: 31%; --y: 56%" aria-hidden="true">01</span>
+          <span class="pc-callout" style="--x: 66%; --y: 78%" aria-hidden="true">02</span>
+          <span class="pc-callout" style="--x: 67.2%; --y: 47%" aria-hidden="true">03</span>
+          <span class="pc-callout" style="--x: 70%; --y: 30%" aria-hidden="true">04</span>
+        </div>
+        <div class="pc-cols pc-legend pc-stagger" style="--n: 4">
+          <div class="pc-col"><span class="pc-col__n">01</span><span class="uc-small pc-bold">Magnetic grills</span><span class="uc-small" style="color: var(--uc-fg-2)">Pull off, snap on.</span></div>
+          <div class="pc-col"><span class="pc-col__n">02</span><span class="uc-small pc-bold">Body</span><span class="uc-small" style="color: var(--uc-fg-2)">Drivers, battery, board.</span></div>
+          <div class="pc-col"><span class="pc-col__n">03</span><span class="uc-small pc-bold">Five buttons</span><span class="uc-small" style="color: var(--uc-fg-2)">Power, Bluetooth, play, volume.</span></div>
+          <div class="pc-col"><span class="pc-col__n">04</span><span class="uc-small pc-bold">Modular clips &times;2</span><span class="uc-small" style="color: var(--uc-fg-2)">Mount it or carry it.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grills -->
+    <section class="uc-section" aria-labelledby="grills">
+      <div class="pc-grillband">
+        <img src="images/web/pc-grills1-1600.webp" srcset="images/web/pc-grills1-800.webp 800w, images/web/pc-grills1-1600.webp 1600w, images/web/pc-grills1-2000.webp 2000w" sizes="100vw" width="2000" height="1087" loading="lazy" decoding="async" alt="The red, orange and yellow grills fanned out on black">
+        <div class="pc-grillband__head">
+          <div class="ex-shell">
+            <h2 class="uc-intro" id="grills">Three grills, one body.</h2>
+            <p class="uc-small">Each one pulls off and snaps back on with magnets.</p>
+          </div>
+        </div>
+      </div>
+      <div class="ex-shell">
+        <div class="uc-grid pc-grills">
+          <figure class="pc-grill">
+            <div class="pc-grill__plate"><svg viewBox="0 0 170 350" role="img" aria-label="Red grill with two blocks of diagonal slots"><rect width="170" height="350" rx="12" fill="#a61c22"/><g fill="#f3f3f1"><rect x="17.2" y="127.1" width="56.3" height="14" rx="7.0" transform="rotate(45 45.4 134.1)"/><rect x="20.6" y="79.5" width="33.7" height="14" rx="7.0" transform="rotate(45 37.4 86.5)"/><rect x="51.5" y="124.9" width="62.6" height="14" rx="7.0" transform="rotate(45 82.8 131.9)"/><rect x="10.6" y="64.0" width="101.8" height="14" rx="7.0" transform="rotate(45 61.5 71.0)"/><rect x="101.4" y="129.2" width="50.5" height="14" rx="7.0" transform="rotate(45 126.7 136.2)"/><rect x="55.9" y="50.1" width="62.6" height="14" rx="7.0" transform="rotate(45 87.2 57.1)"/><rect x="115.8" y="95.5" width="33.7" height="14" rx="7.0" transform="rotate(45 132.6 102.5)"/><rect x="96.4" y="47.9" width="56.3" height="14" rx="7.0" transform="rotate(45 124.6 54.9)"/><rect x="17.2" y="208.9" width="56.3" height="14" rx="7.0" transform="rotate(-45 45.4 215.9)"/><rect x="20.6" y="256.5" width="33.7" height="14" rx="7.0" transform="rotate(-45 37.4 263.5)"/><rect x="51.5" y="211.1" width="62.6" height="14" rx="7.0" transform="rotate(-45 82.8 218.1)"/><rect x="10.6" y="272.0" width="101.8" height="14" rx="7.0" transform="rotate(-45 61.5 279.0)"/><rect x="101.4" y="206.8" width="50.5" height="14" rx="7.0" transform="rotate(-45 126.7 213.8)"/><rect x="55.9" y="285.9" width="62.6" height="14" rx="7.0" transform="rotate(-45 87.2 292.9)"/><rect x="115.8" y="240.5" width="33.7" height="14" rx="7.0" transform="rotate(-45 132.6 247.5)"/><rect x="96.4" y="288.1" width="56.3" height="14" rx="7.0" transform="rotate(-45 124.6 295.1)"/></g></svg></div>
+            <figcaption><p class="uc-label">Grill 01</p><p class="uc-small pc-bold">Diagonal slash</p><p class="uc-small" style="color: var(--uc-fg-2)">Red</p></figcaption>
+          </figure>
+          <figure class="pc-grill">
+            <div class="pc-grill__plate"><svg viewBox="0 0 170 350" role="img" aria-label="Orange grill with two hex clusters of round holes"><rect width="170" height="350" rx="12" fill="#e07a3a"/><g fill="#f3f3f1"><circle cx="59.0" cy="53.7" r="7.5"/><circle cx="85.0" cy="53.7" r="7.5"/><circle cx="111.0" cy="53.7" r="7.5"/><circle cx="46.0" cy="76.7" r="7.5"/><circle cx="72.0" cy="76.7" r="7.5"/><circle cx="98.0" cy="76.7" r="7.5"/><circle cx="124.0" cy="76.7" r="7.5"/><circle cx="33.0" cy="99.7" r="7.5"/><circle cx="59.0" cy="99.7" r="7.5"/><circle cx="85.0" cy="99.7" r="7.5"/><circle cx="111.0" cy="99.7" r="7.5"/><circle cx="137.0" cy="99.7" r="7.5"/><circle cx="46.0" cy="122.7" r="7.5"/><circle cx="72.0" cy="122.7" r="7.5"/><circle cx="98.0" cy="122.7" r="7.5"/><circle cx="124.0" cy="122.7" r="7.5"/><circle cx="59.0" cy="145.8" r="7.5"/><circle cx="85.0" cy="145.8" r="7.5"/><circle cx="111.0" cy="145.8" r="7.5"/><circle cx="59.0" cy="204.2" r="7.5"/><circle cx="85.0" cy="204.2" r="7.5"/><circle cx="111.0" cy="204.2" r="7.5"/><circle cx="46.0" cy="227.2" r="7.5"/><circle cx="72.0" cy="227.2" r="7.5"/><circle cx="98.0" cy="227.2" r="7.5"/><circle cx="124.0" cy="227.2" r="7.5"/><circle cx="33.0" cy="250.2" r="7.5"/><circle cx="59.0" cy="250.2" r="7.5"/><circle cx="85.0" cy="250.2" r="7.5"/><circle cx="111.0" cy="250.2" r="7.5"/><circle cx="137.0" cy="250.2" r="7.5"/><circle cx="46.0" cy="273.2" r="7.5"/><circle cx="72.0" cy="273.2" r="7.5"/><circle cx="98.0" cy="273.2" r="7.5"/><circle cx="124.0" cy="273.2" r="7.5"/><circle cx="59.0" cy="296.2" r="7.5"/><circle cx="85.0" cy="296.2" r="7.5"/><circle cx="111.0" cy="296.2" r="7.5"/></g></svg></div>
+            <figcaption><p class="uc-label">Grill 02</p><p class="uc-small pc-bold">Dot perforation</p><p class="uc-small" style="color: var(--uc-fg-2)">Orange</p></figcaption>
+          </figure>
+          <figure class="pc-grill">
+            <div class="pc-grill__plate"><svg viewBox="0 0 170 350" role="img" aria-label="Yellow grill with two groups of horizontal slots"><rect width="170" height="350" rx="12" fill="#efb02e"/><g fill="#f3f3f1"><rect x="24.0" y="45.2" width="122.0" height="13" rx="6.5"/><rect x="24.0" y="69.2" width="36.0" height="13" rx="6.5"/><rect x="74.0" y="69.2" width="72.0" height="13" rx="6.5"/><rect x="24.0" y="93.2" width="122.0" height="13" rx="6.5"/><rect x="24.0" y="117.2" width="72.0" height="13" rx="6.5"/><rect x="110.0" y="117.2" width="36.0" height="13" rx="6.5"/><rect x="24.0" y="141.2" width="122.0" height="13" rx="6.5"/><rect x="24.0" y="195.8" width="122.0" height="13" rx="6.5"/><rect x="24.0" y="219.8" width="36.0" height="13" rx="6.5"/><rect x="74.0" y="219.8" width="72.0" height="13" rx="6.5"/><rect x="24.0" y="243.8" width="122.0" height="13" rx="6.5"/><rect x="24.0" y="267.8" width="72.0" height="13" rx="6.5"/><rect x="110.0" y="267.8" width="36.0" height="13" rx="6.5"/><rect x="24.0" y="291.8" width="122.0" height="13" rx="6.5"/></g></svg></div>
+            <figcaption><p class="uc-label">Grill 03</p><p class="uc-small pc-bold">Slot cut</p><p class="uc-small" style="color: var(--uc-fg-2)">Yellow</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Build -->
+    <section class="uc-section">
+      <div class="ex-shell">
+        <div class="uc-grid pc-split">
+          <figure class="pc-split__media pc-tile">
+            <div class="pc-tile__frame pc-wipe" style="aspect-ratio: 1175 / 639"><img src="images/web/pc-assembly-1175.webp" srcset="images/web/pc-assembly-800.webp 800w, images/web/pc-assembly-1175.webp 1175w" sizes="(max-width: 1023px) 92vw, 56vw" width="1175" height="639" loading="lazy" decoding="async" alt="Final model tech assembly: speakers, motherboard and batteries inside the frame"></div>
+            <figcaption class="uc-caption">Final model tech assembly.</figcaption>
+          </figure>
+          <div class="pc-split__text pc-fog">
+            <h2 class="uc-intro">The working model.</h2>
+            <ol class="pc-rows">
+              <li class="pc-row pc-row--two"><span class="pc-row__n pc-row__n--acc">01</span><p class="uc-small"><b>Fit</b><br><span style="color: var(--uc-fg-2)">Pressure fit into the printed frame.</span></p></li>
+              <li class="pc-row pc-row--two"><span class="pc-row__n pc-row__n--acc">02</span><p class="uc-small"><b>Fix</b><br><span style="color: var(--uc-fg-2)">Glue where pressure wasn&rsquo;t enough.</span></p></li>
+              <li class="pc-row pc-row--two"><span class="pc-row__n pc-row__n--acc">03</span><p class="uc-small"><b>Fill</b><br><span style="color: var(--uc-fg-2)">Foam, so nothing rattles.</span></p></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packaging -->
+    <section class="uc-section" aria-labelledby="pack">
+      <div class="ex-shell">
+        <header class="uc-head">
+          <h2 class="uc-intro" id="pack">Packed like the brand.</h2>
+          <p class="uc-label">Sleeve-style cardstock packaging.</p>
+        </header>
+        <div class="uc-grid pc-tiles">
+          <figure class="pc-tile pc-span-9">
+            <div class="pc-tile__frame pc-wipe" style="height: clamp(320px, 39vw, 560px)"><img src="images/web/pc-pack-photo-1475.webp" srcset="images/web/pc-pack-photo-800.webp 800w, images/web/pc-pack-photo-1475.webp 1475w" sizes="(max-width: 767px) 92vw, 70vw" width="1475" height="724" loading="lazy" decoding="async" alt="The Grill box in its sleeve on a vendor's steel shelf"></div>
+            <figcaption class="uc-caption">The sleeve shows the grills and clips, so it reads modular before it&rsquo;s open.</figcaption>
+          </figure>
+          <figure class="pc-tile pc-span-3">
+            <div class="pc-tile__frame pc-wipe" style="height: clamp(320px, 39vw, 560px)"><img src="images/web/pc-pack-flat-445.webp" width="445" height="1080" loading="lazy" decoding="async" alt="Sleeve artwork: three grill patterns, two clips and the Grill wordmark"></div>
+            <figcaption class="uc-caption">Sleeve artwork.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="uc-section uc-section--xl">
+      <div class="ex-shell">
+        <div class="pc-closing">
+          <p class="uc-label">Reflection</p>
+          <div class="uc-grid pc-fog">
+            <p class="uc-intro" style="grid-column: 1 / span 6">Design for the vendor, and for their customers.</p>
+            <p class="uc-body" style="grid-column: 7 / span 5; color: var(--uc-fg-2)">Treating grills, finishes and mounts as variables let the speaker change with the stand, and leaves room for new add-ons.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Next project -->
+    <section class="uc-next" aria-label="Next project">
+      <div class="ex-shell">
+        <div class="uc-next__top">
+          <span>Next project</span>
+          <a class="uc-next__back" href="../index.html">All products&nbsp;&nbsp;&uarr;</a>
+        </div>
+        <a class="uc-grid uc-next__card" href="../write-and-reveal/index.html">
+          <div class="uc-next__title">
+            <span class="uc-next__index">02 / 04</span>
+            <span class="uc-intro uc-next__name">Write and Reveal Wand <span class="uc-next__arrow" aria-hidden="true">&rarr;</span></span>
+          </div>
+          <div class="uc-next__media">
+            <img src="../write-and-reveal/images/web/wandfinal6-1600.webp" width="1600" height="1441" loading="lazy" decoding="async" alt="">
+          </div>
+        </a>
       </div>
     </section>
 
   </main>
 
-  <!-- ============================================================
-       Footer
-       ============================================================ -->
   <footer class="ex-foot">
     <div class="ex-shell ex-foot__inner">
       <span class="ex-annot ex-annot--ink">Keegan O&rsquo;Neill</span>
-      <span class="ex-annot">Industrial &amp; product design</span>
+      <span class="ex-annot">Industrial, product &amp; UX design</span>
       <span class="ex-annot">2026</span>
     </div>
   </footer>
 
   <script src="../../js/museum.js"></script>
+  <script src="../../js/product-case.js"></script>
 </body>
 </html>
